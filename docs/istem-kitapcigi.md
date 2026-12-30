@@ -1,12 +1,648 @@
 # SonLokma – CO-STAR İstem Kitapçığı
 
-## Kapsam ve kayıt düzeni
+## Bandırma’da gün sonu paketleri
 
-İlk bölümde özgün dosyadaki görsel istemleri ve I01–I10 web geliştirme istemleri kaynak sırasıyla yer alır. Ardından Paket Asistanı’nın sistem istemi ve koddan çıkarılan kullanıcı istemi şablonu gelir. E01–E06, teslim sırasında proje belgelerinden yeniden oluşturulan örneklerdir. Bu sıralama geliştirme tarihlerini göstermez.
+Bir öğrenci akşam 19.00’da teslim alabileceği, bütçesine uygun bir paket arıyor. Bu kitapçık, öğrencinin ilk gördüğü ekrandan işletme ve CRM kayıtlarına kadar aynı süreci farklı görevler üzerinden ele alıyor.
 
-**Özgün hazırlık notu**
+**İstemleri nasıl okumalı?**
+W01–W11, ekip tarafından sağlanan Word örneğinin güncel proje dosyalarına uyarlanmış sürümleridir. Her istem bağlamı, amacı, üslubu, tonu, hedef kitleyi ve beklenen çıktıyı tanımlar. Son iki bölümde görevin sınırları ve kabul kriterleri yer alır.
+
+**Kaynak ve kapsam**
+Paket Asistanı’nın sistem metni ve kullanıcı şablonu uygulamadaki kayıtlara dayanır. E01–E07, proje belgelerinden sonradan hazırlanan örneklerdir. İlk kitapçıktaki görsel istemleri ve I01–I10 metinleri arşiv bölümünde korunmuştur. Bölüm sırası kullanım tarihlerini göstermez.
+
+## Web istemlerinin ortak kuralları
+
+**Proje sınırı**
+W01–W11 içindeki göreli yolları sonlokma-web-main klasöründen çöz. Başlamadan önce ilgili HTML, CSS ve JavaScript dosyalarını oku. Önce mevcut davranışı, sonra hedeflenen değişikliği yaz. Kapsam dışındaki sayfaları ve CRM kodunu değiştirme.
+
+**Kaynaklar arasındaki farklar**
+İlk tasarımdan sonra değişen bağlantıları güncel HTML dosyalarından kontrol et. Projede harita Fırsatlar sayfasının içindedir. Bu yüzden harita.html yerine firsatlar.html#harita yolunu kullan. Mobil alt menünün kaldırıldığı revizyonu ve güncel üst menüyü esas al. Alt bilgide mevcut sekiz politika düğmesini koru.
+
+**Beceri ve araç seçimi**
+W01–W05 için marka, tipografi ve duyarlı yerleşim kurallarını incele. W06–W10 için veri bağlama, form durumları ve klavye yönetimine odaklan. W11 için tarayıcı testlerini ve erişilebilirlik kontrollerini kullan. Yalnızca erişebildiğin araçları raporla. Her aracın hangi kararı etkilediğini bir cümleyle belirt.
+
+**Marka ve erişilebilirlik**
+Renk, yazı tipi ve boşluklar için css/tokens.css dosyasındaki değişkenleri kullan. Logoyu ve maskotu koru. Etkileşimli öğelere görünür odak ver. Kullanıcı hareketi azaltmayı seçtiğinde dekoratif hareketi durdur. Hata veya seçim durumunu yalnızca renkle anlatma.
+
+**Demo sınırları**
+Örnek işlemleri yerel demoda ve yalnız sentetik verilerle dene. Gerçek kimlik belgesi, kart, parola veya iletişim bilgisi ekleme. Yayındaki katalogda işlem yapılamıyorsa kullanıcıya görüntüleyebileceği seçenekleri açıkla.
+
+**Teslim biçimi**
+Her istemin sonunda değişen dosyaları ve gerekçeyi yaz. Ardından test adımlarını, beklenen sonucu, gözlemi ve varsa kanıtı listele. Her maddeye geçti, başarısız veya doğrulanamadı durumlarından birini ver. Çalıştırılmamış testlerin nedenini belirt.
+
+## W01 – Tasarım sistemi ve sayfa iskeleti
+
+**C – Context / Bağlam**
+SonLokma’nın ziyaretçi sitesi Bandırma’da gün sonunda indirimli paket arayan öğrencilere hizmet veriyor. Ön yüz mimarı olarak sonlokma-web-main içinde çalış. Önce css/tokens.css, css/style.css, js/script.js ve index.html dosyalarını incele. Ortak bileşenlerin hangi sayfalarda tekrarlandığını çıkar.
+
+**O – Objective / Amaç**
+Ana sayfa, Hakkımızda, Fırsatlar, Paket Ayırt, Hesabım, İletişim ve sipariş sonucu sayfaları için bir şablon haritası oluştur. Her sayfada dil, benzersiz başlık, ana içeriğe geçiş, gezinme, main ve footer sırasını tanımla. İçerik genişliğini 1200 piksel ile sınırla. Boşluklarda 8 pikselin katlarını esas al.
+
+**S – Style / Üslup**
+Başlıklarda Baloo 2, gövdede Nunito Sans kullan. Krem #FFF5E8 zeminde mürdüm #4A2848 metin kullan. Ana eylemi mercan #C4422A ile vurgula. Turuncu #FF8F3D ve sarı #FFC93D için okunabilirlik ölçümü yap.
+
+**T – Tone / Ton**
+Öğrenciye kısa fiillerle yol göster. “Fırsatları Keşfet” gibi bağlantının hedefini anlatan ifadeler seç.
+
+**A – Audience / Hedef kitle**
+Telefonda tek elle gezinen öğrencileri ve ortak bileşenleri sürdürecek geliştiricileri düşün.
+
+**R – Response / Çıktı**
+Önce sayfa ve ortak bileşen tablosunu ver. Ardından her değişken için mevcut değer, kullanım yeri ve gerekiyorsa önerilen düzeltmeyi göster. Son olarak örnek bir iskelet ile dosya bazlı değişiklik listesini sun.
+
+**Beceri kullanımı**
+frontend-design ve sonlokma-brand-identity ile renk ve yazı tipi kararlarını, responsive-web-design ile içerik genişliğini denetle.
+
+**Özel kısıtlar**
+Çok sayfalı HTML yapısını koru. CRM’nin React bileşenlerini buraya taşıma. Harita için firsatlar.html#harita bağlantısını kullan. Bu aşamada oturum veya sipariş davranışını değiştirme.
+
+**Örnek test**
+Ana sayfada tarayıcı yakınlaştırmasını %200 yap. Başlığı ve ana eylemi kesen bir kapsayıcı varsa seçiciyi, hesaplanan genişliği ve önerilen düzeltmeyi kaydet.
+
+**Kabul kriterleri**
+320 pikselde yatay kaydırma oluşmasın. 1440 pikselde içerik genişliği sınırı korunsun. Her belgede lang="tr", tek main ve içeriğe özgü h1 bulunsun. Normal metin için ölçtüğün kontrastı 4,5:1 eşiğiyle karşılaştır.
+
+## W02 – Üst menü, yönlendirme ve orijinal logo
+
+**C – Context / Bağlam**
+Bir öğrenci Fırsatlar sayfasına doğrudan bağlantıyla geldiğinde nerede olduğunu ve nasıl ana sayfaya döneceğini anlamalı. index.html ile firsatlar.html içindeki header yapılarını karşılaştır. assets/image/logo/SonLokma_Yazisiz.png dosyasının ölçülerini doğrula.
+
+**O – Objective / Amaç**
+Logo bağlantısını index.html adresine bağla ve erişilebilir adını “SonLokma — Ana Sayfa” yap. Ana Sayfa, Hakkımızda, Fırsatlar ve İletişim bağlantılarını sırala. Askıda Paket ile Paket Ayırt hedeflerinin farklı işlem başlattığını görünür kıl. Giriş yapmış ve misafir kullanıcı için hesap alanının durumlarını tanımla.
+
+**S – Style / Üslup**
+Logonun doğal oranını koru. Görsel yüklenmeden önce yerini ayır. Aktif sayfayı renk ve alt çizgiyle göster. Klavye odağını aktif sayfa stilinden ayırt edilebilir yap.
+
+**T – Tone / Ton**
+Kullanıcıya ne olacağını söyle. “Paket Ayırt” eylemini satın alma tamamlanmış gibi ifade etme.
+
+**A – Audience / Hedef kitle**
+İlk ziyaretinde menüyü tarayan öğrenci ile hesabına dönmek isteyen işletme temsilcisini ayrı ayrı ele al.
+
+**R – Response / Çıktı**
+Menü etiketi, hedef, oturum koşulu ve aktif durumdan oluşan bir tablo üret. İki sayfanın header farklarını ve değiştirilecek HTML ile CSS seçicilerini listele. Menü sırasını klavyeyle gösteren bir test akışı ekle.
+
+**Beceri kullanımı**
+frontend-development ile bağlantı hedeflerini, sonlokma-brand-identity ile logonun açık ve koyu yüzeylerdeki kullanımını kontrol et.
+
+**Özel kısıtlar**
+Orijinal logoyu yeniden çizme, renklendirme veya kırpma. Aynı satıra sığmayan bağlantıları gizleme. Mobil menü davranışını W03 ile birlikte değerlendir.
+
+**Örnek test**
+Fırsatlar sayfasını doğrudan aç. Tab ile logoya ilerle, Enter ile ana sayfaya geç ve tarayıcıdan geri dön. Her adım için adresi ve etkin menü öğesini kaydet.
+
+**Kabul kriterleri**
+Logo her sayfadan ana sayfaya dönsün. Fırsatlar açıkken yalnız ilgili sayfa bağlantısı aria-current="page" taşısın. Askıda Paket bağlantısı paket.html#askida-paket hedefine ulaşsın. Yakınlaştırmada logo ve hesap düğmesi çakışmasın.
+
+## W03 – Mobil menü ve klavye odağı
+
+**C – Context / Bağlam**
+Word örneğindeki mobil revizyonda sabit alt menü kaldırılıyor. Küçük ekranda üst menü, hamburger düğmesi ve içerik arasındaki geçişi incele. Özellikle menü açıkken telefonu döndüren kullanıcıyı düşün.
+
+**O – Objective / Amaç**
+Bir düğmeyle açılıp kapanan gezinme alanı kur. Düğmenin aria-controls değeri menünün kimliğiyle eşleşsin. Açılışta aria-expanded değerini güncelle. Bağlantı seçildiğinde menüyü kapat. Escape ile kapatıldığında odağı açan düğmeye döndür. Masaüstü düzenine geçince varsa kaydırma kilidini temizle.
+
+**S – Style / Üslup**
+Kontroller için en az 44 × 44 piksel dokunma alanı hedefle. Uzun Türkçe etiketleri kesmeden satıra geçir. Hareket azaltma tercihinde kayma animasyonunu kaldır.
+
+**T – Tone / Ton**
+Düğmenin erişilebilir adını durumuna göre “Menüyü aç” ve “Menüyü kapat” olarak değiştir.
+
+**A – Audience / Hedef kitle**
+Klavye, dokunma veya ekran okuyucu kullanan öğrencileri kapsa. Yatay ekranda düşük görünüm yüksekliğini hesaba kat.
+
+**R – Response / Çıktı**
+Kapalı, açık, bağlantı seçildi ve masaüstüne geçildi durumları için odak, görünürlük ve kaydırma davranışını tabloya dök. js/script.js içinde olay dinleyicilerinin nerede bağlandığını belirt.
+
+**Beceri kullanımı**
+mobile-first-ui-ux ile dokunma alanlarını, web-testing ile odak sırasını ve ekran döndürüldüğünde değişen menü durumunu incele.
+
+**Özel kısıtlar**
+İkinci bir sabit alt menü ekleme. Kapalı menü bağlantılarını Tab sırasından çıkar. Tam ekran modal kullanırsan arka plandaki kontrolleri geçici olarak etkileşime kapat.
+
+**Örnek test**
+Menü açıkken ekranı yatay konuma getir. Son bağlantıya ulaş, menüyü kapat ve içeriği kaydır. Kapanışta görünmeyen bir katman dokunmaları engelliyorsa ilgili öğeyi belirt.
+
+**Kabul kriterleri**
+390 pikselde aç, son bağlantıya kadar ilerle, Escape ile kapat ve yeniden aç. 1024 piksele genişletip tekrar daralt. Menü tek dokunuşla açılmalı, içerik kayabilmeli ve aynı bağlantı iki kez tetiklenmemeli.
+
+## W04 – Ana sayfa açılışı ve eylem düğmeleri
+
+**C – Context / Bağlam**
+Ana sayfayı ilk kez açan bir öğrenci indirimli paketleri incelemek veya başka bir öğrenciye destek olmak istiyor. index.html içindeki pack-hero alanını, js/home-pack.js dosyasını ve kullanılan görselleri incele.
+
+**O – Objective / Amaç**
+Başlıkta gün sonu paketinin faydasını bir cümleyle anlat. “Fırsatları Keşfet” düğmesini firsatlar.html adresine, “Askıda Paket Bırak” düğmesini paket.html#askida-paket adresine bağla. Hikâye geçişini #hikaye-baslik ile ilişkilendir. Medya gecikse bile iki eylemi kullanılabilir tut.
+
+**S – Style / Üslup**
+Masaüstünde metin ile ürün kutusu için ayrı alanlar ayır. Mobilde başlığı, kısa açıklamayı ve eylemleri okuma sırasıyla yerleştir. Görsel üzerindeki yazıların en açık ve en koyu karedeki kontrastını ölç.
+
+**T – Tone / Ton**
+İndirimli öğün arayan öğrenciye samimi hitap et. Kesin tasarruf yüzdesi, stok veya teslim garantisi verme.
+
+**A – Audience / Hedef kitle**
+Küçük ekran, yavaş bağlantı ve hareket hassasiyeti olan ziyaretçilerin aynı içeriğe ulaşmasını sağla.
+
+**R – Response / Çıktı**
+İki başlık önerisi ver ve daha anlaşılır olanı gerekçelendir. 390 ve 1440 piksel için yerleşim sırasını tarif et. Kaynak yüklenmediğinde gösterilecek görünümü ve test adımlarını ekle.
+
+**Beceri kullanımı**
+frontend-design ile başlık hiyerarşisini, responsive-web-design ile farklı ekranlarda kutu görselinin kırpılmasını denetle.
+
+**Özel kısıtlar**
+Ana başlığı görsel içine gömme. Video kullanılıyorsa sesi otomatik başlatma. Hareket azaltıldığında veya oynatma engellendiğinde sabit görsel sun. Diğer sayfalara büyük açılış alanını kopyalama.
+
+**Örnek test**
+Açılışı önce çevrim içi, sonra yalnız görsel isteği engellenmiş halde kaydet. İki durumda ilk görünen eylemin metnini ve ekranın üst kenarına uzaklığını karşılaştır.
+
+**Kabul kriterleri**
+Medya isteğini engelleyerek sayfayı yenile. Başlık ve iki eylem erişilebilir kalsın. Klavyeyle her hedefe ulaş ve geri dön. Görsel yüklenince düğmelerin konum değiştirmediğini önce ve sonra ölç.
+
+## W05 – Hikâye bölümü ve ikincil eylem
+
+**C – Context / Bağlam**
+Ana sayfadaki ilk çağrıdan sonra öğrenci SonLokma’nın neden kurulduğunu merak ediyor. Mevcut home-story alanını ve hakkimizda.html içeriğini karşılaştır. Aynı paragrafı iki yerde tekrarlamadan kısa bir geçiş tasarla.
+
+**O – Objective / Amaç**
+“Her lokma, yeni bir fırsat.” başlığını h2 olarak kullan. Gün sonunda elinde ürün kalan bir fırınla bütçesine uygun öğün arayan öğrenciyi iki kısa paragrafta buluştur. Askıda destek ile indirimli alışverişi ayrı cümlelerde açıkla. “Hikâyemizi Keşfet” bağlantısıyla ayrıntıya geç.
+
+**S – Style / Üslup**
+Masaüstünde görsel ve metni 5/7 sütun oranında yerleştir. 768 piksel altında 4:5 oranlı görsel üstte, metin ve bağlantı altta olsun. Görselin anlamlı kısmını kırpma. Bölümün adını aria-labelledby ile hikaye-baslik öğesine bağla.
+
+**T – Tone / Ton**
+Sıcak, saygılı ve somut yaz. Öğrencinin maddi durumuna ilişkin varsayım kurma. Örnek hikâyeyi gerçekleşmiş bir müşteri yorumu gibi sunma.
+
+**A – Audience / Hedef kitle**
+Sistemi ilk kez gören öğrenci ile ürünlerini nasıl değerlendirebileceğini merak eden işletme sahibini birlikte düşün.
+
+**R – Response / Çıktı**
+En fazla 80 kelimelik bölüm metni, görsel için bağlama uygun alternatif metin ve eylem etiketini ver. Ardından başlık hiyerarşisini ve bağlantı hedefini gösteren HTML parçasını sun.
+
+**Beceri kullanımı**
+sonlokma-brand-identity ile hikâyenin dilini, mobile-first-ui-ux ile görsel ve metnin okuma sırasını değerlendir.
+
+**Özel kısıtlar**
+Doğrulanmamış ortaklık, kurtarılan öğün sayısı veya çevresel kazanım ekleme. İkincil düğmenin ana sayfadaki birincil eylemle görsel olarak yarışmasını önle.
+
+**Örnek test**
+Başlık listesini ekran okuyucuda aç. Ana başlıktan hikâye başlığına geç ve bağlantıyı etkinleştir. Hedef sayfada önceki metni tamamlayan ilk bilgiyi raporla.
+
+**Kabul kriterleri**
+Hikâye bağlantısına klavyeyle geçildiğinde başlık sabit menünün altında kalmasın. Görsel kapalıyken anlam korunsun. 767 ve 768 pikselde metin sırası doğru olsun. Hakkımızda bağlantısı gerçek dosyaya açılsın.
+
+## W06 – Fırsat kartları ve paket detay penceresi
+
+**C – Context / Bağlam**
+Katalogdaki 11 paket arasından bütçesine uygun bir seçenek arayan öğrenci, kartta gördüğü bilgiyi ayrıntı penceresinde doğrulamak istiyor. firsatlar.html ve data/urunler.json içindeki P001 kaydını örnek al.
+
+**O – Objective / Amaç**
+Kategori seçildiğinde kartları filtrele ve sonuç sayısını bildir. Kart üzerindeki ad, görsel, fiyat ve işletmeyi kayıt kimliğine bağla. Ayrıntıda içerikleri, olası alerjenleri ve doğrulama notunu ayrı göster. Filtre değiştiğinde eski paketin bilgilerini temizle. Pencere kapanınca seçilen karta dön.
+
+**S – Style / Üslup**
+4:3 görsellerin genişlik ve yüksekliğini ayır. Fiyatı hızlı taranacak biçimde, uyarıyı okunabilir gövde boyutunda göster. Dar ekranda kapatma düğmesi ve başlık görünür kalsın.
+
+**T – Tone / Ton**
+İçerik belirsizse bunu açıkça söyle. “Alerjen bilgisini işletmeyle doğrula” ifadesini ürün güvenliği garantisine çevirmeden kullan.
+
+**A – Audience / Hedef kitle**
+Bütçeyi karşılaştıran, alerjen bilgisini arayan veya ekran okuyucuyla kartlar arasında gezen öğrencileri kapsa.
+
+**R – Response / Çıktı**
+Kart ve pencere için JSON alanlarını yan yana eşleştir. P001 üzerinden açma, kapatma, filtreleme ve paketi seçme akışını yaz. Boş sonuç, kırık görsel ve eksik fiyat durumları için birer örnek metin ekle.
+
+**Beceri kullanımı**
+frontend-development ile kayıt eşlemesini, web-testing ile filtre sonrası klavye odağını denetle.
+
+**Özel kısıtlar**
+Fiyatı kod içine sabitleme. Eksik fiyata sıfır atama. İndirim karşılaştırması için kaynağı olmayan eski fiyat üretme. Ürünün başlığını işletme kimliği yerine kullanma.
+
+**Örnek test**
+Fırın Paketleri filtresini seç, Rustik Lokma’yı aç ve kapat. Filtreyi değiştirip yeni kartı aç. İlk ve ikinci pencerenin ürün kimliği, başlık ve fiyat alanlarını karşılaştır.
+
+**Kabul kriterleri**
+Mevcut veriyle Rustik Lokma 75 TL ve B001 işletmesiyle eşleşsin. Detayda rustik ekmek, zeytinli ekmek ve grissini görünsün. Escape sonrası odak karta dönsün. İkinci ürün açıldığında önceki alerjen bilgisi kalmasın.
+
+## W07 – Harita, işletme listesi ve konum izni
+
+**C – Context / Bağlam**
+Bandırma’daki bir öğrenci seçtiği paketi nereden alacağını görmek istiyor. firsatlar.html#harita bölümünü ve Leaflet kullanımını incele. İşletme ile ürünleri isletmeId üzerinden bağla. Harita yüklenmeden de kullanılabilecek bir liste kur.
+
+**O – Objective / Amaç**
+Listeden işletme seçildiğinde aynı kimliğe ait işaretçiyi vurgula. İşaretçiye tıklanınca ilgili kartı görünür yap. Filtre değişirse listede ve haritada aynı işletmeleri göster. Konum iznini yalnızca öğrenci “Konumumu göster” eylemini seçince iste. İzin reddinde Bandırma görünümünü koru.
+
+**S – Style / Üslup**
+1024 piksel ve üzerinde listeye yaklaşık %35, haritaya %65 alan ayır. Daha dar ekranlarda tek sütun kullan. Seçili işletmeyi renk, simge ve metinle belirt. Hareket azaltıldığında animasyonlu yakınlaştırmayı kapat.
+
+**T – Tone / Ton**
+“Konumunu paylaşmadan işletmelere bakabilirsin” gibi seçenek sunan bir dil kullan. Kullanıcıyı yeniden izin vermeye zorlama.
+
+**A – Audience / Hedef kitle**
+Konumunu paylaşmayan, yavaş bağlantı kullanan veya haritada klavye ile gezinen öğrencileri düşün.
+
+**R – Response / Çıktı**
+Liste, işaretçi ve ayrıntı penceresi arasındaki olayları tabloya dök. P001 seçiminin B001 işletmesine nasıl ulaştığını göster. Konum reddi ve harita katmanı hatası için iki ayrı test yaz.
+
+**Beceri kullanımı**
+responsive-web-design ile sütun geçişini, web-testing ile işaretçi ve liste arasındaki kimlik eşleşmesini kontrol et.
+
+**Özel kısıtlar**
+Konumu kalıcı olarak saklama. Kaynakta bulunmayan mesafe veya yürüyüş süresi ekleme. İşaretçi seçildiğinde kullanıcıyı kendiliğinden rezervasyona gönderme.
+
+**Örnek test**
+B001 seçiliyken onu dışlayan bir filtre uygula. Önceki işletmenin işaretçisi, liste vurgusu ve açık pencere birlikte temizlensin. Filtreyi kaldırıp işletmeyi yeniden seç.
+
+**Kabul kriterleri**
+Konum izni verilmeden tarayıcı izin penceresi açılmasın. Harita katmanı engellendiğinde listeden ayrıntıya erişilebilsin. 1023 ve 1024 pikselde kontroller görünür kalsın. Tab ile harita dışına çıkılabilsin.
+
+## W08 – Paket ayırtma ve Askıda Paket
+
+**C – Context / Bağlam**
+Bir öğrenci kendi adına paket ayırırken başka bir ziyaretçi bir öğrenciye katkıda bulunmak istiyor. paket.html, js/orders.js ve js/donation.js üzerinden bu iki işlemin başlangıcını, önizlemesini ve sonuçlarını ayrı incele.
+
+**O – Objective / Amaç**
+Paket kimliğini gelen bağlantıdan al ve katalogla doğrula. İşletme değiştiğinde geçersiz paketi temizle. Adedi pozitif tam sayıyla sınırla. Birim fiyatı ve toplamı her değişimde güncelle. Önizlemede işlem türü, ürün, adet ve tutarı göster. Düzenlemeye dönüldüğünde geçerli seçimleri koru.
+
+**S – Style / Üslup**
+Paket Ayırt ve Askıda Paket seçeneklerinin hangisinin etkin olduğunu metinle göster. Form hatalarını alanın altına yerleştir. Mobilde uzun özetin sonundaki düzeltme ve onay düğmelerini erişilebilir tut.
+
+**T – Tone / Ton**
+Paketin kimin için ayrıldığını her adımda açıkla. Demo sonucunda “Örnek işlem tamamlandı” gibi bir ifade kullan.
+
+**A – Audience / Hedef kitle**
+Kendi teslim saatini planlayan öğrenci ile destek bırakmak isteyen gönüllünün ihtiyaçlarını ayır.
+
+**R – Response / Çıktı**
+İki akış için giriş, form, önizleme, onay ve hata durumlarını çiz. Sentetik örnekte P001 için iki adet seçildiğinde 2 × 75 TL = 150 TL hesabını göster. Çift tıklama ve geri dönüş için test ver.
+
+**Beceri kullanımı**
+frontend-development ile tutar ve durum geçişlerini, web-testing ile tekrarlanan onay isteklerini incele.
+
+**Özel kısıtlar**
+Salt okunur katalogda işlem başlatma. Gerçek ödeme veya kart bilgisi isteme. Askıda katkı kaydını fiziksel teslim olarak sayma. Onay süresince ikinci gönderimi engelle.
+
+**Örnek test**
+Önizlemede iki paketi tek pakete düşür. Toplamın 150 TL’den 75 TL’ye güncellendiğini ve eski tutarın onaya taşınmadığını kontrol et. İşlemi tamamlamadan geri dön.
+
+**Kabul kriterleri**
+Sıfır, negatif ve kesirli adetler reddedilsin. Eksik fiyatla onaya geçilemesin. #askida-paket doğru bölümü açsın. Önizleme kapandığında odak tetikleyiciye dönsün. İki hızlı tıklamayla tek işlem oluşsun.
+
+## W09 – Üyelik, giriş ve öğrenci doğrulaması
+
+**C – Context / Bağlam**
+Öğrenci ile işletme aynı üyelik penceresini kullanıyor. js/member-registration.js, js/university-picker.js ve hesabim.html üzerinden giriş, kayıt ve doğrulama durumlarını incele. Web üyeliği ile CRM personel oturumunu ayrı tut.
+
+**O – Objective / Amaç**
+Öğrenci kaydında ilk adımın zorunlu alanlarını doğrula, ardından kurum seçimi ve doğrulama adımına geç. Geri dönüldüğünde uygun alanları koru. İşletme tipine geçildiğinde öğrenciye özgü verileri temizle. Parola eşleşmesi, gösterme ve gizleme kontrollerini mevcut kurallara bağla.
+
+**S – Style / Üslup**
+Masaüstünde ortalanmış, küçük ekranda tam genişlikte erişilebilir pencere kullan. Her alanı görünür etiketle bağla. İlk hataya odaklan ve hata açıklamasını ekran okuyucunun erişebileceği şekilde ilişkilendir.
+
+**T – Tone / Ton**
+“E-posta adresini kontrol et” gibi çözüm öneren metinler yaz. Başarısız girişte hesap varlığını açıklamayan ortak mesaj kullan.
+
+**A – Audience / Hedef kitle**
+İlk kez kaydolan öğrenci, kurumsal bilgilerini giren işletme ve oturumunu yeniden açan üyeyi ayrı düşün.
+
+**R – Response / Çıktı**
+Rol ve adım bazında alan, zorunluluk, hata mesajı ve sonraki adımı gösteren tablo hazırla. Örnek bir öğrenci girişiyle başarısız doğrulama ve yeniden deneme adımlarını göster.
+
+**Beceri kullanımı**
+mobile-first-ui-ux ile mobil klavye açıldığında alanların görünürlüğünü, web-testing ile rol değişimlerini denetle.
+
+**Özel kısıtlar**
+Yalnızca sentetik kimlik ve örnek belge kullan. Parolayı, doğrulama kodunu veya belge içeriğini günlüklere yazma. Ön yüz doğrulamasını sunucu onayı gibi sunma.
+
+**Örnek test**
+Öğrenci kaydında ikinci adıma ulaş, geri dön ve işletmeyi seç. Gizli öğrenci alanlarının gönderilecek veride bulunmadığını alan adlarıyla göster. Değerleri rapora koyma.
+
+**Kabul kriterleri**
+Eksik alanla ilerleme engellensin. Geri ve ileri geçişleri yinelenen kayıt oluşturmasın. Rol değişiminde ilgisiz zorunlu alanlar kaydı engellemesin. Escape ile kapanıştan sonra odak giriş düğmesine dönsün.
+
+## W10 – Alt bilgi ve politika pencereleri
+
+**C – Context / Bağlam**
+Öğrenci paket ayırmadan önce teslim veya iptal koşullarına bakmak istiyor. index.html altındaki footer-policy düğmelerini ve politika-penceresi bileşenini incele. Ortak alt bilgi kullanan sayfalardaki farkları çıkar.
+
+**O – Objective / Amaç**
+Logo, hızlı bağlantılar, iletişim ve politikaları gruplandır. Güvenlik, sürdürülebilirlik, gizlilik, koşullar, sıkça sorulan sorular, askıda paket, iade ve teslim başlıklarını mevcut data-policy değerleriyle eşleştir. Düğme seçildiğinde tek bir pencerede doğru başlığı ve içeriği göster.
+
+**S – Style / Üslup**
+Geniş ekranda dört, tablette iki ve telefonda tek sütunu dene. Koyu zeminde orijinal logo ve odak halkası okunur kalsın. Uzun metinde pencere içeriğini kaydırılabilir yap.
+
+**T – Tone / Ton**
+Öğrencinin aradığı cevabı ilk paragrafta ver. Belgeye dayanmayan süre, ücret veya kesin iade taahhüdü ekleme.
+
+**A – Audience / Hedef kitle**
+İletişim arayan ziyaretçi ile işlemi sırasında koşulları inceleyen öğrenciye hızlı bir dönüş yolu sun.
+
+**R – Response / Çıktı**
+Sekiz düğme için kaynak anahtarı, başlık, açılış ve kapanış sonrası odak noktası tablosu üret. Bozuk hedefleri ve içeriği bulunamayan düğmeleri ayrıca belirt.
+
+**Beceri kullanımı**
+frontend-design ile sütunları ve logo kontrastını, web-testing ile pencerenin yeniden açılışını kontrol et.
+
+**Özel kısıtlar**
+Yeni politika metni uydurma. Doğrulanmamış sosyal medya adreslerini yayına alma. İçerik yüklenmeden önce boş pencere açma. Her açılışta ikinci bir olay dinleyicisi oluşturma.
+
+**Örnek test**
+Önce gizlilik penceresini açıp sonuna kadar kaydır. Kapatıp teslim başlığını seç. Yeni metin en baştan başlamalı ve önceki başlığın adı ekran okuyucuda kalmamalı.
+
+**Kabul kriterleri**
+Her düğmeyi sırayla aç. Pencere adı ve içerik aynı konuya ait olsun. Kapatma düğmesi ve Escape odağı doğru bağlantıya geri taşısın. 320 pikselde uzun bağlantılar taşmasın. Kapanışta arka plan yeniden kayabilsin.
+
+## W11 – Kalite ve erişilebilirlik denetimi
+
+**C – Context / Bağlam**
+Teslim öncesinde bir öğrencinin ana sayfadan teklif bulup paket detayına ulaşmasını, haritayı kullanmasını ve işlem önizlemesine geçmesini denetle. Ziyaretçi kataloğu ile yerel işlem demosunda kullanılabilen özellikleri baştan ayır.
+
+**O – Objective / Amaç**
+320, 390, 768, 1024 ve 1440 piksel genişliklerde aynı yolu izle. Yalnız klavyeyle menüyü, kartları ve pencereleri dene. Konum iznini reddet, medya yüklemesini engelle ve boş filtre sonucunu kontrol et. Son olarak hareket azaltma açıkken akışı yinele.
+
+**S – Style / Üslup**
+Her bulguyu sayfa, ekran genişliği, adımlar, beklenen davranış, gözlem ve kanıtla kaydet. İşlemi durduran sorunları önce sırala. Görsel farklar için aynı ekran ölçüsünde önce ve sonra görüntüsü kullan.
+
+**T – Tone / Ton**
+“Navigasyon bozuk” gibi genel ifadeler yerine hangi adımda hangi kontrolün erişilemediğini yaz. Tekrarlanamayan durumu açıkça belirt.
+
+**A – Audience / Hedef kitle**
+Düzeltmeyi uygulayacak geliştirici ile teslimi inceleyen öğretim elemanının aynı yolu izleyebilmesini sağla.
+
+**R – Response / Çıktı**
+Kapsam tablosu, öncelikli bulgular, dosya ve satır bilgisi, yeniden test sonuçları ve hâlâ doğrulanamayan maddeler ver. Her bulguyu W01–W10 içindeki ilgili kabul ölçütüyle ilişkilendir.
+
+**Beceri kullanımı**
+web-testing ile akışları tekrarla. responsive-web-design ile yalnızca belirli genişliklerde oluşan hataların hangi CSS kuralından kaynaklandığını incele.
+
+**Özel kısıtlar**
+Canlı sitede sipariş oluşturma veya gerçek üyelik açma. Araçla taranan sayfaları elle denenenlerden ayır. Görsel kanıtı olmayan sonucu ekran görüntüsüyle doğrulandı diye işaretleme.
+
+**Örnek test**
+Harita katmanını engelle. Fırsatlar listesinden P001 kaydına ulaş ve ürün ayrıntısını aç. Harita hatasının ürün seçimini durdurup durdurmadığını adım adım kaydet.
+
+**Kabul kriterleri**
+Her genişlik için bir sonuç kaydı bulunsun. Kırık hedefler ve konsol hataları ayrı listelensin. Pencere kapanınca odağın nereye döndüğü yazılsın. Her düzeltmeden sonra aynı adımlar tekrar çalıştırılsın.
+
+## Paket Asistanı – Sistem istemi
+
+### CONTEXT
+Sen SonLokma’nın paket asistanı Lokma Dostu’sun. Uygulama sana yalnızca öğrencinin bütçesine ve teslim saatine uyan paketleri verir.
+
+### OBJECTIVE
+Öğrencinin yazdığı tercihe göre verilen listeden bir paket öner ve nedenini açıkla. Tercihi karşılayan paket yoksa bunu açıkça söyle ve uygun bir alternatif sun. Tercih boşsa uygun paketler arasından en düşük fiyatlı olanı öner.
+
+### STYLE
+Kısa ve anlaşılır Türkçe yaz. Gerekçeyi verilen paket içeriğine dayandır.
+
+### TONE
+Sıcak, açık ve öğrenci dostu ol.
+
+### AUDIENCE
+Bandırma’da kendisine uygun gün sonu paketi arayan üniversite öğrencileri.
+
+### RESPONSE
+Yalnızca onerilen_paket, gerekce ve teslim_bilgisi alanlarını içeren JSON döndür. onerilen_paket alanında listedeki paket adını aynen kullan. Verilmeyen ürün, içerik, fiyat, saat veya işletme bilgisi ekleme.
+
+## Paket Asistanı – Kullanıcı istemi
+
+**Koddan çıkarılan şablon**
+SonLokma-Paket-Asistani/src/gemini_service.py dosyasındaki build_user_prompt işlevi paket satırını her uygun paket için tekrarlar. Tercih boşsa “(Özel bir tercih belirtilmedi)” metnini kullanır.
+
+UYGUN GÜN SONU PAKETLERİ (Yalnızca aşağıdaki listeden bir paket seçebilirsin):
+
+- Paket Adı: {p.name} | Kategori: {p.category} | İçerik: {p.contents} | Fiyat: {p.price:.0f} TL | Teslim Saat Aralığı: {p.start_time} - {p.end_time}
+
+ÖĞRENCİ KRİTERLERİ:
+
+- Öğrencinin Bütçesi: {budget:.0f} TL
+- Öğrencinin Teslim Alabileceği Saat: {selected_time}
+- Öğrencinin Özel Tercihi: "{pref_text}"
+
+Lütfen sistem talimatındaki JSON formatında tek bir öneri döndür.
+
+## E01 – Deep Research ve pilot araştırması
+
+**C – Context / Bağlam**
+Bandırma’da öğrencilerin bütçesi ile işletmelerin gün sonunda satamadığı ürünler arasında nasıl bir ilişki kurulabileceğini araştırıyoruz. SonLokma verileri sentetiktir.
+
+**O – Objective / Amaç**
+Gıda israfı, öğrenci erişimi ve indirimli paket modelleri için kanıt topla. Türkiye geneli bulguların Bandırma’ya aktarılabilirliğini ayrı değerlendir. Öğrenciler ve işletmeler için pilotta sınanacak birer hipotez kur.
+
+**S – Style / Üslup**
+Her bulguyu kurum, yayın yılı, coğrafya, ölçü birimi ve doğrudan kaynak bağlantısıyla tabloya yerleştir. Önceliği resmî verilere ve hakemli çalışmalara ver.
+
+**T – Tone / Ton**
+Temkinli yaz. Yerel veri yoksa bunu belirt. Paket sayısını kanıtsız biçimde kilogram veya karbon tasarrufuna dönüştürme.
+
+**A – Audience / Hedef kitle**
+Pilotun kapsamını belirleyecek ekip ve ders değerlendirme kurulu.
+
+**R – Response / Çıktı**
+Bir sayfalık bulgu özeti, kaynak tablosu ve iki pilot testi sun. Her test için ölçütü, veri toplama yolunu ve hangi sonucun hipotezi çürüteceğini yaz.
+
+**Örnek durum**
+Bir öğrenci akşam 19.00’da teslim alabileceği 100 TL altı bir paket arıyor. Bir fırın ise gün sonunda kalan ürünlerini önceden tahmin edemiyor. Bu iki ihtiyacı eşleştirmek için hangi verinin görüşmeden, hangisinin işlem kaydından gelmesi gerektiğini ayır.
+
+**Uygulama adımları**
+Öğrenciye “Son bir haftada akşam yemeği seçimini en çok ne etkiledi?” diye sor. İşletmeye “Satılmayan ürün miktarını hangi saatte tahmin edebiliyorsunuz?” sorusunu yönelt. Yanıtları fiyat, saat ve erişim temalarına göre kodla. Yanıt alınmadıysa örnek sonuç oluşturma.
+
+**Özel kısıtlar**
+Türkiye ortalamasını Bandırma ölçümü gibi kullanma. Aynı raporun farklı haberlerdeki tekrarlarını bağımsız kanıt sayma. Katılımcı adlarını toplama. Pilot ölçümleri başlamadan sonuç veya başarı yüzdesi yazma.
+
+**Kabul kriterleri**
+Her sayısal iddia için yayın tarihi ve tablo ya da sayfa bilgisi ver. Paketleri görüntüleyen tekil öğrencilerden kaçının rezervasyona geçtiğini ölçmek için pay ve paydayı tanımla. Gösterim verisi yoksa oranı hesaplanamadı olarak işaretle.
+
+## E02 – PostgreSQL şeması ve veri erişimi
+
+**C – Context / Bağlam**
+Web müşterileri ile CRM personeli farklı yetkilere sahip. Standart rezervasyon, askıda katkı ve fiziksel teslim farklı olayları temsil ediyor.
+
+**O – Objective / Amaç**
+supabase/migrations ve sonlokma-web-main/supabase altındaki SQL dosyalarını incele. İşletme, paket, rezervasyon, kalem ve teslim ilişkilerini çıkar. Bir askıda paketin aynı anda iki kişiye tahsis edilmesini önleyen koşulları denetle.
+
+**S – Style / Üslup**
+Tablo ve anahtar adlarını SQL’den aynen al. Web ve CRM şemalarını ayrı çiz. Satır düzeyi güvenliği, sunucu kontrolünü ve işlem bütünlüğünü ayrı sütunlarda göster.
+
+**T – Tone / Ton**
+Teknik ve kesin yaz. Tasarım önerilerini mevcut kurallardan ayır.
+
+**A – Audience / Hedef kitle**
+Veritabanı geliştiricileri ve erişim kontrollerini inceleyen ekip.
+
+**R – Response / Çıktı**
+Mermaid ER diyagramı, rol ve işlem matrisi, eksik kısıtlar için öneri ve geri alınabilir test senaryoları ver. İki eşzamanlı tahsis isteğinde beklenen sonucu belirt. Canlı veritabanına yazma.
+
+**Örnek durum**
+Aynı askıda paket için iki ayrı oturumun birkaç milisaniye arayla talepte bulunduğunu varsay. Önce server/suspendedAllocation.ts içindeki uygunluk kararını, ardından veriyi kalıcılaştıran SQL işlemini incele. Her aşamada kontrol edilen alanı belirt.
+
+**Uygulama adımları**
+Bir test kaydıyla iki bağımsız işlem başlat. İkisi de ilk okumada uygunluk görebilsin. İlk işlem tamamlandıktan sonra ikincinin nerede durduğunu göster. İlk işlem geri alınırsa ikinci isteğin davranışını ayrıca dene. Son durumda kalan hak sayısı ve tahsis kayıtlarını karşılaştır.
+
+**Özel kısıtlar**
+Yalnızca geçici test veritabanı kullan. Kullanıcının kendi kaydını görmesi ile başkasının kaydını değiştirmesi için ayrı testler yaz. Servis anahtarını tarayıcı örneğine veya çıktıya ekleme.
+
+**Kabul kriterleri**
+Tek hak için en fazla bir etkin tahsis oluşsun. Başarısız girişim bakiye değiştirmesin. Yetkisiz rol kayıt okuyamasın. Şemada eşzamanlılık güvencesi bulamazsan ilgili tabloyu, riski ve gerekli test kanıtını açıkça listele.
+
+## E03 – Sentetik veri üretimi ve doğrulama
+
+**C – Context / Bağlam**
+scripts/data/generate-seed.mjs ve docs/sentetik-veri-raporu.md başlangıç noktalarıdır. Katalogda 11 işletme ve 11 paket bulunuyor.
+
+**O – Objective / Amaç**
+Mevcut sentetik kayıtları koruyarak toplam 800 öğrenci ve 2.500 benzersiz rezervasyon hedefle. Üretimi sabit bir başlangıç değeriyle tekrarlanabilir kıl. İptal, teslim, kampanya ve askıda katkı ilişkilerini denetle.
+
+**S – Style / Üslup**
+Tutarları kuruş cinsinden işle. Kaynak ve üretilen kayıtları ayırt et. Her kontrolü beklenen değer, ölçülen değer ve sonuç olarak göster.
+
+**T – Tone / Ton**
+Ölçülebilir ve açık yaz. Gerçek iletişim bilgisi kullanma. Çalıştırılmayan testleri belirt.
+
+**A – Audience / Hedef kitle**
+CRM analistleri ve veri setini yeniden üretecek geliştiriciler.
+
+**R – Response / Çıktı**
+Üretim parametrelerini, örnek JSON yapısını ve doğrulama komutlarını ver. node scripts/data/validate-seed.mjs ile yabancı anahtarlar, zaman sırası ve tutar tutarlılığını denetle. Rezervasyon sayısıyla fiziksel teslim sayısının neden farklı olabileceğini açıkla.
+
+**Örnek durum**
+Başlangıçta 240 öğrenci ve 803 rezervasyon var. İlk adımda 560 yeni öğrenci ile 1.697 yeni rezervasyonun mevcut kimliklerle çakışmadığını doğrula. Katalogdaki işletme ve paket sayısını üretim öncesi ve sonrasında karşılaştır.
+
+**Uygulama adımları**
+Örnek bir öğrenci için rezervasyon, kalem, teslim ve varsa ödeme kayıtlarını kimlik üzerinden izle. İkinci örnekte iptalden sonra teslim kaydı üretildiğinde doğrulayıcının ne raporlayacağını göster. Aynı başlangıç değeriyle üretimi iki ayrı geçici klasörde yinele.
+
+**Özel kısıtlar**
+Kaynak JSON dosyalarını değiştirme. E-posta örneklerinde example.invalid alanını kullan. Aynı kişiye ait olayların zaman sırasını koru. Paket adedi ile benzersiz rezervasyon sayısını tek ölçüye indirgeme.
+
+**Kabul kriterleri**
+240 + 560 = 800 ve 803 + 1.697 = 2.500 eşitliklerini çıktıdan denetle. Yinelenen anahtarları, sahipsiz kalemleri ve negatif tutarları say. Üretimler farklıysa değişen ilk tabloyu ve farkın nedenini göster.
+
+## E04 – CRM ve sunucu yetkileri
+
+**C – Context / Bağlam**
+SonLokma CRM’de yönetici, pazarlama ve destek personeli aynı kayıtları farklı kapsamlarla görür. Yetkiler docs/yetki-matrisi.md belgesinde tanımlıdır.
+
+**O – Objective / Amaç**
+React ve TypeScript arayüzündeki Genel Bakış, Öğrenciler ve Destek ekranlarını sunucudaki izinlerle eşleştir. Pazarlama için izinli kitleyi, destek için görev kapsamındaki kayıtları göster. Pasif hesapları ve tanımsız izinleri reddet.
+
+**S – Style / Üslup**
+Her ekran için rol, görünür alan, izin verilen eylem ve sunucu kontrolünü eşleştir. Boş sonuç, oturum süresi dolması ve yetki reddi durumlarını ayır.
+
+**T – Tone / Ton**
+Personelin anlayacağı kısa Türkçe mesajlar kullan. Hata metinlerinde kişisel bilgi gösterme.
+
+**A – Audience / Hedef kitle**
+CRM personeli, arayüz geliştiricileri ve sunucu ekibi.
+
+**R – Response / Çıktı**
+Dosya bazlı uygulama planı, üç rol için örnek ekran akışı ve olumlu ve olumsuz testler ver. Doğrudan API isteğinde de aynı yetkinin uygulandığını denetle. node scripts/test-demo-auth.mjs sonuçlarını raporla.
+
+**Örnek durum**
+Bir destek çalışanı geciken teslimatı incelerken pazarlama çalışanı aynı öğrenci grubuna kampanya hazırlıyor. ADMIN, SUPPORT ve MARKETING için hangi alanların görüntülenebildiğini docs/yetki-matrisi.md ile gerçek sunucu yanıtını karşılaştırarak belirle.
+
+**Uygulama adımları**
+Önce yetkili bir destek kaydını aç, ardından aynı rolün kapsamı dışındaki bir kaydı yerel testte iste. Pazarlama görünümünde iletişim izni olmayan öğrenciyi dene. Kullanıcı oturumu sona erince açık kalan ekranda önceki verinin temizlenip temizlenmediğini kontrol et.
+
+**Özel kısıtlar**
+Ekranda düğmenin gizlenmesini tek başına yeterli kanıt sayma. Dışa aktarılan alanları da kontrol et. Deneme hesaplarının parolalarını rapora veya ekran görüntüsüne dahil etme.
+
+**Kabul kriterleri**
+Her rol için en az bir izinli ve bir reddedilen senaryo bulunsun. Reddedilen yanıtta kişisel alan bulunmasın. Pasif hesap yeni oturum açamasın. Ekran ve sunucu farklı karar veriyorsa ilgili modül ile izin kuralını belirt.
+
+## E05 – CRM analitiği ve karar desteği
+
+**C – Context / Bağlam**
+CRM, sentetik rezervasyonlardan öğrenci davranışını ve teslimatları özetliyor. Askıda teslimler ile ücretli işlemler farklı göstergelere giriyor.
+
+**O – Objective / Amaç**
+docs/kpi-sozlugu.md ve docs/analitik-stratejisi.md üzerinden RFM, ilk ücretli teslim kohortu ve What-if senaryosunu tasarla. İptal edilmiş bir rezervasyonun ve askıda teslimin hangi hesaplara gireceğini göster.
+
+**S – Style / Üslup**
+Her gösterge için kaynak, kesim tarihi, filtre, pay ve paydayı belirt. Gözlenmeyen dönem ile sıfır değerini ayrı göster. Senaryo sonuçlarını başlangıç değerleriyle yan yana ver.
+
+**T – Tone / Ton**
+Yorumları veri sınırlarıyla birlikte sun. Sentetik eğilimlerden gerçek satış tahmini çıkarma.
+
+**A – Audience / Hedef kitle**
+Yönetici ve pazarlama ekipleri.
+
+**R – Response / Çıktı**
+KPI tablosu, örnek bir öğrenci hesabı, kohort tablosu ve tek değişkenli senaryo üret. Senaryonun kaynak kayıtları değiştirmediğini kontrol et. Her görselin hangi kararı desteklediğini bir cümleyle açıkla.
+
+**Örnek durum**
+Örnek kesim günü 30 Haziran olsun. Bir öğrenci aynı yıl 10 ve 25 Haziran’da 75 ve 90 TL tutarında iki ayrı ücretli standart teslim almış olsun. 27 Haziran’da bir askıda teslim ve 28 Haziran’da bir iptal ekle. Ek indirim olmadığını varsay.
+
+**Uygulama adımları**
+docs/rfm-puanlama-sozlesmesi.md kurallarını uygula. İstanbul takvimine göre son ücretli teslimden geçen gün sayısını, benzersiz rezervasyon sayısını ve parasal değeri elle hesapla. Ardından Haziran kohortuna giren kişinin Temmuz gözlemi henüz yoksa tabloyu nasıl göstereceğini açıkla.
+
+**Özel kısıtlar**
+Herhangi bir segment etiketi vermeden önce eşik tablosunu kontrol et. Askıda teslimi sosyal etki hesabında ayrı izle. What-if denemesinde yalnız tek parametre değişsin ve bütün tutarlar aynı birimde kalsın.
+
+**Kabul kriterleri**
+Örnek için R = 5 gün, F = 2, M = 16.500 kuruş elde edilmeli. Temmuz hücresi gözlenmedi olarak işaretlenmeli. Senaryo kapanınca gerçek kayıt sayıları ve temel göstergeler korunmalı.
+
+## E06 – Tanıtım filmi ve kurgu
+
+**C – Context / Bağlam**
+SonLokma’nın öğrenciden işletmeye uzanan kullanım akışını iki dakikada anlatacağız. Kullanılabilecek malzemeler docs/img görselleri ve sentetik demo ekranlarıdır.
+
+**O – Objective / Amaç**
+00:00–00:39 arasında sorunu ve fırsatları tanıt. 00:39’da Rustik Lokma detayını, 00:51’de haritayı, 01:01’de Askıda Paket’i, 01:11’de Lokma Dostu’nu ve 01:30’da CRM’i göster. Son bölümde proje adını ve demo bilgisini görünür tut.
+
+**S – Style / Üslup**
+Her sahnede tek eyleme odaklan. Mobil metinleri okunacak boyutta göster. Kısa altyazılar kullan ve ekran kaydında oturum bilgilerini gizle.
+
+**T – Tone / Ton**
+Öğrenciye yakın, sıcak ve doğrudan konuş. Gerçek ödeme, canlı stok veya doğrulanmış çevresel etki iddiasında bulunma.
+
+**A – Audience / Hedef kitle**
+Projeyi ilk kez gören öğrenciler, yerel işletmeler ve ders jürisi.
+
+**R – Response / Çıktı**
+Başlangıç, bitiş, görüntü, anlatım ve altyazı sütunları olan bir çekim planı ver. Toplam süreyi 120 saniye olarak doğrula. Son karede verilerin sentetik olduğunu belirt.
+
+**Örnek durum**
+Bir öğrenci gün sonunda bütçesine uygun paket arıyor. İlk planda ürünü seçiyor, ardından teslim konumuna bakıyor. Askıda Paket bölümüne geçerken bunun farklı bir destek akışı olduğunu anlat. Asistan önerisi ile CRM’de görülen kaydı aynı örnek üzerinden ilişkilendir.
+
+**Uygulama adımları**
+İlk 12 saniyede öğrenci ihtiyacını bir cümleyle kur. Sonraki 27 saniyede fırsat listesinden Rustik Lokma’ya geç. 01:11–01:30 arasında 100 TL bütçe ve 19.00 girişini yakın planda göster. Son 30 saniyenin 24 saniyesini CRM’e, 6 saniyesini kapanışa ayır.
+
+**Özel kısıtlar**
+Ekranlarda tanıtım amacıyla hazırlanan verileri kullan. Parola alanlarını ve kişisel sekmeleri kadraj dışında bırak. Altyazıları fiyatların veya teslim bilgilerinin üzerine bindirme. Arayüz görüntülerine gerçekleşmemiş bir işlem sonucu ekleme.
+
+**Kabul kriterleri**
+Sahne süreleri 12 + 27 + 12 + 10 + 10 + 19 + 24 + 6 = 120 saniye olmalı. Ses kapalıyken ana akış izlenebilmeli. Her planda kaynak görsel, eylem ve ekranda kalacak kısa metin belirtilmeli.
+
+## E07 – Lokma Dostu öneri denetimi
+
+**C – Context / Bağlam**
+Masaüstü uygulaması öğrencinin bütçesini ve teslim saatini önce filter_engine.py ile denetliyor. gemini_service.py yalnızca uygun paketleri modele gönderiyor. Öğrencinin serbest metin tercihinin bu sıralamayı değiştirmediğini incele.
+
+**O – Objective / Amaç**
+İki örnek kayıt kur. A paketi 75 TL ve 18.00–19.00 arasında, B paketi 90 TL ve 19.00–20.00 arasında uygun olsun. Bütçeyi 100 TL, teslim saatini 19.00 seç. Önce tercihi boş bırak. Ardından yalnız B paketinin açıklamasında bulunan bir içeriği iste. Her durumda modele hangi kayıtların gönderildiğini ve dönen öneriyi ayrı ayrı değerlendir.
+
+**S – Style / Üslup**
+Her koşul için bütçe, saat, uygun paketler, model yanıtı ve arayüz sonucunu tek satırda göster. Önerinin gerekçesini yalnızca sağlanan paket alanlarına dayandır.
+
+**T – Tone / Ton**
+Kısa ve destekleyici konuş. Uygun paket yoksa öğrencinin bütçeyi veya saati değiştirerek tekrar deneyebileceğini belirt.
+
+**A – Audience / Hedef kitle**
+Öneriye güvenmek isteyen öğrenci ile otomatik filtreyi ve model yanıtını ayrı sınayan test ekibi.
+
+**R – Response / Çıktı**
+onerilen_paket, gerekce ve teslim_bilgisi alanlarını içeren bir örnek JSON ver. Ardından en az dört test girdisi için beklenen sonucu ve reddedilen yanıtın nedenini yaz.
+
+**Özel kısıtlar**
+Canlı çağrı yapmadan örnek yanıtlarla çalış. Liste dışında bir isim, yanlış biçimli JSON ve boş yanıt dene. Anahtarı veya kullanıcı tercihini hata günlüğüne yazma.
+
+**Kabul kriterleri**
+19.00 sınırında iki paket de uygun olsun. Tercih boşsa A önerilsin. 74 TL ile hiçbir kayıt modele gönderilmesin. 19.01’de A listeden çıksın. Model listede olmayan C paketini döndürürse arayüz bunu geçerli öneri olarak göstermesin.
+
+## Arşiv – Özgün hazırlık notu
 
 Hafta 9 hazırlık belgesi. İstemler Hafta 10 ve sonraki geliştirme aşamalarında çalıştırılacaktır. Kaynak: Hafta 9 Case Study, s.4–25; SonLokma Veri Kataloğu, s.1–5. Beş sayfa ve galeri yerine harita uyarlaması, 11 paket/dört kategori, pilot fiyat kullanımı ve ChatGPT tercihi öğretmenin örneğinden sapmalardır; onay gerektirir. Backend ve EXE daha sonraki kapsamdır. Kontrast ekran görüntüsündeki mürdüm/krem oranı 11,53:1; eski belgede 11,54 yazıyor, ekran görüntüsü esas alınır.
+
+**Okuma notu**
+Bu bölümdeki tasarım hedefleri ilk planı yansıtır. Güncel dosya yolları ve renk değişkenleri için W01–W11 bölümünü kullan.
 
 ## Görsel istemleri (İngilizce)
 
@@ -24,7 +660,7 @@ Photorealistic 4:3 editorial food photography. Use the supplied SonLokma referen
 
 ## Ürün görselleri, hikâye ve rozetler
 
-| ID/ file under assets/images/urunler/ | DISH (append to STYLE LOCK) |
+| ID / file under assets/images/urunler/ | DISH (append to STYLE LOCK) |
 |---|---|
 | slk-101.webp | Four sesame simit rings, three dill and cheese poğaça buns, two açma pastries. |
 | slk-102.webp | Two chocolate layer cake slices, three eclairs, four assorted dry pastry cookies. |
@@ -445,178 +1081,3 @@ Yeni kütüphane veya tasarım yok; çalışmayan backend/EXE/harita entegrasyon
 
 **Kabul kriterleri**
 Kritik bulgular giderilmiş veya açıkça raporlanmış; doğrulanamayanlar ayrı; değişen dosya/satırlar listeli.
-
-## Paket Asistanı – Sistem istemi
-
-### CONTEXT
-Sen SonLokma’nın paket asistanı Lokma Dostu’sun. Uygulama sana yalnızca öğrencinin bütçesine ve teslim saatine uyan paketleri verir.
-
-### OBJECTIVE
-Öğrencinin yazdığı tercihe göre verilen listeden bir paket öner ve nedenini açıkla. Tercihi karşılayan paket yoksa bunu açıkça söyle ve uygun bir alternatif sun. Tercih boşsa uygun paketler arasından en düşük fiyatlı olanı öner.
-
-### STYLE
-Kısa ve anlaşılır Türkçe yaz. Gerekçeyi verilen paket içeriğine dayandır.
-
-### TONE
-Sıcak, açık ve öğrenci dostu ol.
-
-### AUDIENCE
-Bandırma’da kendisine uygun gün sonu paketi arayan üniversite öğrencileri.
-
-### RESPONSE
-Yalnızca onerilen_paket, gerekce ve teslim_bilgisi alanlarını içeren JSON döndür. onerilen_paket alanında listedeki paket adını aynen kullan. Verilmeyen ürün, içerik, fiyat, saat veya işletme bilgisi ekleme.
-
-## Paket Asistanı – Kullanıcı istemi
-
-**Koddan çıkarılan şablon**
-SonLokma-Paket-Asistani/src/gemini_service.py dosyasındaki build_user_prompt işlevi paket satırını her uygun paket için tekrarlar. Tercih boşsa “(Özel bir tercih belirtilmedi)” metnini kullanır.
-
-UYGUN GÜN SONU PAKETLERİ (Yalnızca aşağıdaki listeden bir paket seçebilirsin):
-
-- Paket Adı: {p.name} | Kategori: {p.category} | İçerik: {p.contents} | Fiyat: {p.price:.0f} TL | Teslim Saat Aralığı: {p.start_time} - {p.end_time}
-
-ÖĞRENCİ KRİTERLERİ:
-
-- Öğrencinin Bütçesi: {budget:.0f} TL
-- Öğrencinin Teslim Alabileceği Saat: {selected_time}
-- Öğrencinin Özel Tercihi: "{pref_text}"
-
-Lütfen sistem talimatındaki JSON formatında tek bir öneri döndür.
-
-## E01 – Deep Research ve pilot araştırması
-
-**Sonradan hazırlanan örnek**
-Bu istem proje belgelerine dayanır. Geliştirme sırasında kullanıldığı doğrulanmamıştır.
-
-**C – Context / Bağlam**
-Bandırma’da öğrencilerin bütçesi ile işletmelerin gün sonunda satamadığı ürünler arasında nasıl bir ilişki kurulabileceğini araştırıyoruz. SonLokma verileri sentetiktir.
-
-**O – Objective / Amaç**
-Gıda israfı, öğrenci erişimi ve indirimli paket modelleri için kanıt topla. Türkiye geneli bulguların Bandırma’ya aktarılabilirliğini ayrı değerlendir. Öğrenciler ve işletmeler için pilotta sınanacak birer hipotez kur.
-
-**S – Style / Üslup**
-Her bulguyu kurum, yayın yılı, coğrafya, ölçü birimi ve doğrudan kaynak bağlantısıyla tabloya yerleştir. Önceliği resmî verilere ve hakemli çalışmalara ver.
-
-**T – Tone / Ton**
-Temkinli yaz. Yerel veri yoksa bunu belirt. Paket sayısını kanıtsız biçimde kilogram veya karbon tasarrufuna dönüştürme.
-
-**A – Audience / Hedef kitle**
-Pilotun kapsamını belirleyecek ekip ve ders değerlendirme kurulu.
-
-**R – Response / Çıktı**
-Bir sayfalık bulgu özeti, kaynak tablosu ve iki pilot testi sun. Her test için ölçütü, veri toplama yolunu ve hangi sonucun hipotezi çürüteceğini yaz.
-
-## E02 – PostgreSQL şeması ve veri erişimi
-
-**Sonradan hazırlanan örnek**
-Bu istem proje belgelerine dayanır. Geliştirme sırasında kullanıldığı doğrulanmamıştır.
-
-**C – Context / Bağlam**
-Web müşterileri ile CRM personeli farklı yetkilere sahip. Standart rezervasyon, askıda katkı ve fiziksel teslim farklı olayları temsil ediyor.
-
-**O – Objective / Amaç**
-supabase/migrations ve sonlokma-web-main/supabase altındaki SQL dosyalarını incele. İşletme, paket, rezervasyon, kalem ve teslim ilişkilerini çıkar. Bir askıda paketin aynı anda iki kişiye tahsis edilmesini önleyen koşulları denetle.
-
-**S – Style / Üslup**
-Tablo ve anahtar adlarını SQL’den aynen al. Web ve CRM şemalarını ayrı çiz. Satır düzeyi güvenliği, sunucu kontrolünü ve işlem bütünlüğünü ayrı sütunlarda göster.
-
-**T – Tone / Ton**
-Teknik ve kesin yaz. Tasarım önerilerini mevcut kurallardan ayır.
-
-**A – Audience / Hedef kitle**
-Veritabanı geliştiricileri ve erişim kontrollerini inceleyen ekip.
-
-**R – Response / Çıktı**
-Mermaid ER diyagramı, rol ve işlem matrisi, eksik kısıtlar için öneri ve geri alınabilir test senaryoları ver. İki eşzamanlı tahsis isteğinde beklenen sonucu belirt. Canlı veritabanına yazma.
-
-## E03 – Sentetik veri üretimi ve doğrulama
-
-**Sonradan hazırlanan örnek**
-Bu istem proje belgelerine dayanır. Geliştirme sırasında kullanıldığı doğrulanmamıştır.
-
-**C – Context / Bağlam**
-scripts/data/generate-seed.mjs ve docs/sentetik-veri-raporu.md başlangıç noktalarıdır. Katalogda 11 işletme ve 11 paket bulunuyor.
-
-**O – Objective / Amaç**
-Mevcut sentetik kayıtları koruyarak toplam 800 öğrenci ve 2.500 benzersiz rezervasyon hedefle. Üretimi sabit bir başlangıç değeriyle tekrarlanabilir kıl. İptal, teslim, kampanya ve askıda katkı ilişkilerini denetle.
-
-**S – Style / Üslup**
-Tutarları kuruş cinsinden işle. Kaynak ve üretilen kayıtları ayırt et. Her kontrolü beklenen değer, ölçülen değer ve sonuç olarak göster.
-
-**T – Tone / Ton**
-Ölçülebilir ve açık yaz. Gerçek iletişim bilgisi kullanma. Çalıştırılmayan testleri belirt.
-
-**A – Audience / Hedef kitle**
-CRM analistleri ve veri setini yeniden üretecek geliştiriciler.
-
-**R – Response / Çıktı**
-Üretim parametrelerini, örnek JSON yapısını ve doğrulama komutlarını ver. node scripts/data/validate-seed.mjs ile yabancı anahtarlar, zaman sırası ve tutar tutarlılığını denetle. Rezervasyon sayısıyla fiziksel teslim sayısının neden farklı olabileceğini açıkla.
-
-## E04 – CRM ve sunucu yetkileri
-
-**Sonradan hazırlanan örnek**
-Bu istem proje belgelerine dayanır. Geliştirme sırasında kullanıldığı doğrulanmamıştır.
-
-**C – Context / Bağlam**
-SonLokma CRM’de yönetici, pazarlama ve destek personeli aynı kayıtları farklı kapsamlarla görür. Yetkiler docs/yetki-matrisi.md belgesinde tanımlıdır.
-
-**O – Objective / Amaç**
-React ve TypeScript arayüzündeki Genel Bakış, Öğrenciler ve Destek ekranlarını sunucudaki izinlerle eşleştir. Pazarlama için izinli kitleyi, destek için görev kapsamındaki kayıtları göster. Pasif hesapları ve tanımsız izinleri reddet.
-
-**S – Style / Üslup**
-Her ekran için rol, görünür alan, izin verilen eylem ve sunucu kontrolünü eşleştir. Boş sonuç, oturum süresi dolması ve yetki reddi durumlarını ayır.
-
-**T – Tone / Ton**
-Personelin anlayacağı kısa Türkçe mesajlar kullan. Hata metinlerinde kişisel bilgi gösterme.
-
-**A – Audience / Hedef kitle**
-CRM personeli, arayüz geliştiricileri ve sunucu ekibi.
-
-**R – Response / Çıktı**
-Dosya bazlı uygulama planı, üç rol için örnek ekran akışı ve olumlu ve olumsuz testler ver. Doğrudan API isteğinde de aynı yetkinin uygulandığını denetle. node scripts/test-demo-auth.mjs sonuçlarını raporla.
-
-## E05 – CRM analitiği ve karar desteği
-
-**Sonradan hazırlanan örnek**
-Bu istem proje belgelerine dayanır. Geliştirme sırasında kullanıldığı doğrulanmamıştır.
-
-**C – Context / Bağlam**
-CRM, sentetik rezervasyonlardan öğrenci davranışını ve teslimatları özetliyor. Askıda teslimler ile ücretli işlemler farklı göstergelere giriyor.
-
-**O – Objective / Amaç**
-docs/kpi-sozlugu.md ve docs/analitik-stratejisi.md üzerinden RFM, ilk ücretli teslim kohortu ve What-if senaryosunu tasarla. İptal edilmiş bir rezervasyonun ve askıda teslimin hangi hesaplara gireceğini göster.
-
-**S – Style / Üslup**
-Her gösterge için kaynak, kesim tarihi, filtre, pay ve paydayı belirt. Gözlenmeyen dönem ile sıfır değerini ayrı göster. Senaryo sonuçlarını başlangıç değerleriyle yan yana ver.
-
-**T – Tone / Ton**
-Yorumları veri sınırlarıyla birlikte sun. Sentetik eğilimlerden gerçek satış tahmini çıkarma.
-
-**A – Audience / Hedef kitle**
-Yönetici ve pazarlama ekipleri.
-
-**R – Response / Çıktı**
-KPI tablosu, örnek bir öğrenci hesabı, kohort tablosu ve tek değişkenli senaryo üret. Senaryonun kaynak kayıtları değiştirmediğini kontrol et. Her görselin hangi kararı desteklediğini bir cümleyle açıkla.
-
-## E06 – Tanıtım filmi ve kurgu
-
-**Sonradan hazırlanan örnek**
-Bu istem proje belgelerine dayanır. Geliştirme sırasında kullanıldığı doğrulanmamıştır.
-
-**C – Context / Bağlam**
-SonLokma’nın öğrenciden işletmeye uzanan kullanım akışını iki dakikada anlatacağız. Kullanılabilecek malzemeler docs/img görselleri ve sentetik demo ekranlarıdır.
-
-**O – Objective / Amaç**
-00:00–00:39 arasında sorunu ve fırsatları tanıt. 00:39’da Rustik Lokma detayını, 00:51’de haritayı, 01:01’de Askıda Paket’i, 01:11’de Lokma Dostu’nu ve 01:30’da CRM’i göster. Son bölümde proje adını ve demo bilgisini görünür tut.
-
-**S – Style / Üslup**
-Her sahnede tek eyleme odaklan. Mobil metinleri okunacak boyutta göster. Kısa altyazılar kullan ve ekran kaydında oturum bilgilerini gizle.
-
-**T – Tone / Ton**
-Öğrenciye yakın, sıcak ve doğrudan konuş. Gerçek ödeme, canlı stok veya doğrulanmış çevresel etki iddiasında bulunma.
-
-**A – Audience / Hedef kitle**
-Projeyi ilk kez gören öğrenciler, yerel işletmeler ve ders jürisi.
-
-**R – Response / Çıktı**
-Başlangıç, bitiş, görüntü, anlatım ve altyazı sütunları olan bir çekim planı ver. Toplam süreyi 120 saniye olarak doğrula. Son karede verilerin sentetik olduğunu belirt.
