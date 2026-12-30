@@ -1,0 +1,95 @@
+:root {
+  color-scheme: light;
+  --plum: #4a2848;
+  --cream: #fff5e8;
+  --orange: #ff8f3d;
+  --yellow: #ffc93d;
+  --coral: #c4422a;
+  --canvas: var(--cream);
+  --surface: #fffdfb;
+  --surface-soft: #f9f2eb;
+  --muted: #69566a;
+  --line: #e9dcd9;
+  --line-control: #877286;
+  --tint: #f2e8ef;
+  --sidebar-hover: #5d3859;
+  --sidebar-active: #653c60;
+  --sidebar-muted: #eddae8;
+  --focus: var(--coral);
+  --success-bg: #e6f3e9;
+  --success-fg: #255438;
+  --warning-bg: #fff0c3;
+  --warning-fg: #694508;
+  --error-bg: #fce8e2;
+  --error-fg: #982f20;
+  --info-bg: #eee6f5;
+  --info-fg: #563266;
+  --series-primary: var(--plum);
+  --series-secondary: #785674;
+  --series-accent: var(--coral);
+  --series-highlight: var(--orange);
+  --series-reference: var(--yellow);
+  --shadow: 0 1px 2px rgb(74 40 72 / 6%);
+  --shadow-hover: 0 4px 12px rgb(74 40 72 / 10%);
+  --dialog-shadow: 0 16px 48px rgb(74 40 72 / 20%);
+  --backdrop: rgb(45 24 43 / 48%);
+  --font-heading: 'Baloo 2 Variable', 'Trebuchet MS', sans-serif;
+  --font-body: 'Nunito Sans Variable', system-ui, sans-serif;
+  --type-page: 700 1.75rem / 1.15 var(--font-heading);
+  --type-section: 700 1.25rem / 1.25 var(--font-heading);
+  --type-card: 700 .875rem / 1.35 var(--font-body);
+  --type-kpi: 800 2rem / 1.12 var(--font-body);
+  --type-nav: 600 .875rem / 1.35 var(--font-body);
+  --type-body: 400 .875rem / 1.5 var(--font-body);
+  --type-table: 500 .8125rem / 1.4 var(--font-body);
+  --type-chart: 500 .75rem / 1.4 var(--font-body);
+  --type-tooltip: 500 .75rem / 1.4 var(--font-body);
+  --type-help: 400 .75rem / 1.45 var(--font-body);
+  --type-button: 700 .875rem / 1.35 var(--font-body);
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --radius-sm: .625rem;
+  --radius-control: .75rem;
+  --radius-card: 1rem;
+  --radius-dialog: 1.5rem;
+  --target: 44px;
+  --control: 48px;
+  --sidebar-width: 240px;
+  --sidebar-collapsed: 76px;
+  --header-height: 64px;
+  --content-max: 1680px;
+  --page-gutter: var(--space-6);
+  --card-padding: var(--space-5);
+  --grid-gap: var(--space-4);
+  --chart-body: 140px;
+  --chart-body-wide: 184px;
+  --badge-table: 32px;
+  --badge-card: 56px;
+  --badge-profile: 96px;
+  --duration: 180ms;
+  --ease: cubic-bezier(.2, .65, .3, 1);
+}
+
+@media (max-width: 1100px) {
+  :root { --page-gutter: var(--space-4); }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --page-gutter: var(--space-3);
+    --card-padding: var(--space-4);
+    --grid-gap: var(--space-3);
+    --chart-body-wide: 144px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration: 0ms; }
+}

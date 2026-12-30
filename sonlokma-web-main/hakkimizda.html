@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SonLokma’nın hikâyesi ve Bandırma’da gıda israfını azaltma amacı.">
+  <title>Hakkımızda | SonLokma</title>
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/images/favicon.png">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/box-journey.css">
+  <script src="js/script.js" defer></script>
+  <script src="js/box-journey.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#ana-icerik">Ana içeriğe geç</a>
+  <!-- Ortak üst bilgi. Yalnızca aria-current sayfaya göre değişir. -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="SonLokma — Ana Sayfa"><img src="assets/image/logo/SonLokma_Yazisiz.png" width="1254" height="1254" alt="SonLokma"><span class="brand-name"><span>Son</span>Lokma</span></a>
+      <button type="button" class="button theme-toggle" data-theme-toggle aria-label="Gece modu" aria-pressed="false" hidden></button>
+      <div class="mobile-header-controls">
+        <button class="button mobile-account" type="button" data-account-open aria-haspopup="dialog" aria-label="Hesabım" hidden>
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/></svg>
+        </button>
+        <button class="button menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Menü" hidden>
+          <svg class="nav-icon menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          <svg class="nav-icon close-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <nav class="site-nav" id="primary-navigation" aria-label="Ana menü">
+        <ul class="site-nav-list">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="hakkimizda.html" aria-current="page">Hakkımızda</a></li>
+          <li><a href="firsatlar.html">Fırsatlar</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+          <li><a href="paket.html#askida-paket">Askıda Paket</a></li>
+          <li class="desktop-account-item"><button class="button header-account" type="button" data-account-open aria-haspopup="dialog" hidden>
+            Giriş Yap / Kaydol
+          </button></li>
+          <li><a class="header-reserve" href="paket.html">Paket Ayırt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="box-journey" id="ana-icerik" tabindex="-1">
+    <section class="journey-hero" aria-labelledby="journey-hero-title">
+      <div class="journey-hero__media" aria-hidden="true">
+        <img src="assets/image/hero/sonlokma-about-poster.webp" alt="" width="1280" height="720"
+             fetchpriority="high">
+        <video id="journey-hero-video" autoplay muted loop playsinline preload="none"
+               data-src="assets/video/sonlokma-hero.webm"></video>
+      </div>
+      <div class="container journey-hero__content">
+        <h1 id="journey-hero-title" tabindex="-1">Bir Kutunun <span>Yolculuğu</span></h1>
+      </div>
+      <button class="button journey-hero__toggle" type="button" aria-controls="journey-hero-video"
+              aria-label="Videoyu Oynat" hidden>
+        <svg class="journey-hero__play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+        <svg class="journey-hero__pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+          <path d="M7 5h4v14H7zm6 0h4v14h-4z"/>
+        </svg>
+      </button>
+    </section>
+    <div class="box-journey__story">
+      <div class="box-journey__stage">
+        <div class="journey-art" aria-hidden="true" hidden>
+          <canvas></canvas>
+          <svg class="journey-ink" viewBox="0 0 600 540" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+            <path d="M74 121l-27-10m40-6L68 78m36 18-4-26"/>
+            <path d="M459 79c76-21 74-66 55-60-12 3-14 19-13 25-11-18-27-22-29-11-3 18 47 47 90 9"/>
+            <path d="M507 426q23-1 24-26 3 24 22 26-21 4-22 26-1-23-24-26Z"/>
+          </svg>
+        </div>
+        <section class="box-journey__scene" aria-labelledby="kutu-fikir">
+          <h2 id="kutu-fikir">Pastanede <span>gün biterken…</span></h2>
+          <div class="box-journey__media">
+            <img src="assets/image/hakkımızda/rev20/01-karton-sablon.png" width="1672" height="941" style="--journey-frame-width: 105%"
+                 fetchpriority="high" alt="Katlanmaya hazır renkli kraft kutu şablonu.">
+          </div>
+          <p>Bandırma’da bir pastane kapanmak üzere. Vitrinde iki dilim çikolatalı pasta kaldı. İki sokak ötede bir öğrenci, arkadaşlarıyla paylaşabileceği bir tatlı arıyor.</p>
+        </section>
+        <section class="box-journey__scene" aria-labelledby="kutu-model">
+          <h2 id="kutu-model">İki sokak, <span>bir kutu.</span></h2>
+          <div class="box-journey__media">
+            <img src="assets/image/hakkımızda/rev20/02-bos-kutu.png" width="1448" height="1086"
+                 loading="lazy" alt="Açık ve boş SonLokma kraft kutusu.">
+          </div>
+          <p>SonLokma fikri böyle doğdu. Gün sonunda tüketime uygun yiyecekleri kalan yerel işletmelerle bütçesine uygun lezzetler arayan öğrencileri buluşturmak istedik.</p>
+        </section>
+        <section class="box-journey__scene" aria-labelledby="kutu-surdurulebilirlik">
+          <h2 id="kutu-surdurulebilirlik">Son iki dilim <span>kime kalır?</span></h2>
+          <div class="box-journey__media">
+            <img src="assets/image/hakkımızda/rev20/tatli-acik.webp" width="1090" height="981" style="--journey-frame-width: 84%"
+                 loading="lazy" alt="Çikolatalı pasta, ekler ve kurabiyelerle dolu SonLokma kutusu.">
+          </div>
+          <p>Pastacı, dilimlerin yanına ekler ve reçelli kurabiyeler koyuyor. Paketi SonLokma’da indirimli fiyatıyla paylaşıyor. Öğrenci de yakındaki fırsatları incelerken bu kutuyu görüp ayırtıyor.</p>
+        </section>
+        <section class="box-journey__scene" aria-labelledby="kutu-dayanisma">
+          <h2 id="kutu-dayanisma">Bir paket de <span>askıya.</span></h2>
+          <div class="box-journey__media">
+            <img src="assets/image/hakkımızda/rev20/tatli-paylasim.webp" width="1090" height="981" style="--journey-frame-width: 77%"
+                 loading="lazy" alt="Üzerinde kalpler yükselen tatlı kutusu.">
+          </div>
+          <p>Bu hikâyeye sen de katılabilirsin. Askıda Paket ile bir öğrenciye destek olabilir, hiç tanışmadığın biriyle aynı sofrayı paylaşabilirsin.</p>
+        </section>
+        <section class="box-journey__scene" aria-labelledby="kutu-vizyon">
+          <h2 id="kutu-vizyon">Bir kutu, <span>dört çatal.</span></h2>
+          <div class="box-journey__media">
+            <img src="assets/image/hakkımızda/rev20/06-kapali-kutu-slogan.png" width="1448" height="1086" style="--journey-frame-width: 69%"
+                 loading="lazy" alt="Kapalı SonLokma kutusunun üzerinde Günün sonunda, güzel bir fırsat yazıyor.">
+          </div>
+          <p>Öğrenci kutuyu pastaneden alıp arkadaşlarının yanına dönüyor. Vitrinde kalan son iki dilim şimdi dört kişilik bir sofrada. Bandırma’da çoğaltmak istediğimiz hikâye bu.</p>
+        </section>
+      </div>
+    </div>
+    <div class="container box-journey__end">
+      <a class="button button--primary" href="firsatlar.html">Fırsatları Keşfet</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-brand">
+      <a class="footer-logo" href="index.html"><img src="assets/image/logo/SonLokma_Yazisiz.png" width="1254" height="1254" alt="SonLokma ana sayfası"></a>
+      <p class="footer-brand__slogan">Günün sonunda, güzel bir fırsat.</p>
+    </div>
+    <div class="container footer-inner">
+      <nav aria-labelledby="footer-baglantilar">
+        <h2 id="footer-baglantilar">Hızlı Bağlantılar</h2>
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="firsatlar.html">Fırsatlar</a></li>
+          <li><a href="paket.html#paket-ayirt">Paket Ayırt</a></li>
+          <li><a href="iletisim.html#is-ortakligi">İş Ortağımız Ol</a></li>
+        </ul>
+      </nav>
+      <section aria-labelledby="footer-iletisim">
+        <h2 id="footer-iletisim">İletişim ve Sosyal Medya</h2>
+        <ul class="footer-contact">
+          <li><a href="mailto:demo@example.invalid">demo@example.invalid</a></li>
+          <li>Bandırma, Balıkesir</li>
+          <li><a class="instagram-link" href="https://www.instagram.com/sonlokmacom/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @sonlokmacom (yeni sekmede açılır)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5.8"/><circle cx="12" cy="12" r="4.8"/><circle cx="18" cy="6" r="1.25" fill="currentColor" stroke="none"/></svg>@sonlokmacom</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-politikalar">
+        <h2 id="footer-politikalar">Politikalar</h2>
+        <ul>
+          <li><button class="footer-policy" type="button" data-policy="guvenlik" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>Gıda Güvenliği Politikası</button></li>
+          <li><button class="footer-policy" type="button" data-policy="surdurulebilirlik" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>Sürdürülebilirlik Politikası</button></li>
+          <li><button class="footer-policy" type="button" data-policy="gizlilik" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>Gizlilik ve Kişisel Veriler</button></li>
+          <li><button class="footer-policy" type="button" data-policy="kosullar" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>Kullanım Koşulları</button></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-destek">
+        <h2 id="footer-destek">Müşteri Hizmetleri</h2>
+        <ul>
+          <li><button class="footer-policy" type="button" data-policy="sss" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>Sıkça Sorulan Sorular</button></li>
+          <li><button class="footer-policy" type="button" data-policy="askida" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>Askıda Paket</button></li>
+          <li><button class="footer-policy" type="button" data-policy="iade" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>İptal ve İade Talebi</button></li>
+          <li><button class="footer-policy" type="button" data-policy="teslim" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>Sipariş ve Teslim Alma</button></li>
+          <li><a href="iletisim.html#musteri-destek">Yardım ve Destek</a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="container footer-bottom">
+      <p>© SonLokma</p>
+      <p>Gıdaya değer, geleceğe katkı.</p>
+    </div>
+  </footer>
+
+  <dialog class="policy-dialog" id="politika-penceresi" aria-labelledby="politika-baslik">
+    <div class="policy-dialog__header">
+      <h2 id="politika-baslik">SonLokma politikaları</h2>
+      <form method="dialog">
+        <button class="button policy-dialog__close" type="submit" aria-label="Kapat" autofocus>×</button>
+      </form>
+    </div>
+    <p id="politika-notu" hidden></p>
+    <div class="policy-dialog__copy" data-policy-copy></div>
+  </dialog>
+
+  <dialog class="account-dialog" id="hesap" aria-labelledby="hesap-baslik">
+    <div class="account-dialog__header">
+      <img src="assets/image/logo/SonLokma_Yazisiz.png" width="1254" height="1254" alt="">
+      <h2 id="hesap-baslik">SonLokma Hesabı</h2>
+      <button class="button account-dialog__close" type="button" data-account-close aria-label="Kapat" autofocus>×</button>
+    </div>
+    <div class="account-dialog__body" data-account-scroll>
+      <div data-account-content></div>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.env
+.env
+config.json
+user_config.json
+
+# Sanal Ortam
+venv/
+env/
+ENV/
+
+# Derleme ve Dağıtım (.exe)
+build/
+dist/
+*.spec
+
+# IDE ve İşletim Sistemi
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+__pycache__/
+build/
+dist/
+*.spec
+config.json
+.env

@@ -1,0 +1,69 @@
+{
+  "synthetic": true,
+  "parameters": {
+    "seed": 20261224,
+    "periodStart": "2026-01-01",
+    "periodEnd": "2026-12-24",
+    "analysisAsOf": "2026-12-24T12:00:00+03:00",
+    "timeZone": "Europe/Istanbul",
+    "generatorVersion": "1.0.0",
+    "targetStudentCount": 800,
+    "targetReservationCount": 2500,
+    "targetVolunteerCount": 100,
+    "targetContributionCount": 300,
+    "targetCampaignCount": 8,
+    "targetSupportTicketCount": 200,
+    "targetInteractionCount": 800,
+    "targetCampaignEventCount": 1800,
+    "staffCounts": {
+      "ADMIN": 1,
+      "MARKETING": 2,
+      "SUPPORT": 3
+    },
+    "slaClock": "elapsed",
+    "rfmVersion": "demo-rfm-1",
+    "rfmThresholds": {
+      "recency": [
+        14,
+        30,
+        60,
+        120
+      ],
+      "frequency": [
+        1,
+        2,
+        3,
+        5,
+        8
+      ],
+      "monetary": [
+        10000,
+        25000,
+        45000,
+        70000
+      ]
+    }
+  },
+  "sources": [
+    {
+      "source": "main",
+      "path": "data/SonLokma_Web_Veri_Seti.json",
+      "sha256": "7483d5eb48b6833485b862e828643cd29b007754bc9938dad79990e69829f5db"
+    },
+    {
+      "source": "askida",
+      "path": "data/SonLokma_Askida_Paket_Sentetik_Veri.json",
+      "sha256": "2e658878c70668381369fc163e0c5a0c4a6c65c8e1da05ffffa09a4964c09d8d"
+    }
+  ],
+  "coverage": {
+    "archiveStandardEndExclusive": "2026-11-01T00:00:00+03:00",
+    "archiveSuspendedAsOf": "2026-12-24T12:00:00+03:00",
+    "demoStart": "2026-01-01",
+    "demoAsOf": "2026-12-24T12:00:00+03:00"
+  },
+  "clockAssumption": "elapsed",
+  "currency": "TRY",
+  "monetaryUnit": "kurus",
+  "fingerprint": "cdf0e1c3e3df7df27975baf52747d6f511a1c42111a48bfc8b90cfd0d40bfe0c"
+}

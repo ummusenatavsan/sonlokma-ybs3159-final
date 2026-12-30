@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SonLokma’da kendin için paket ayırtma ve bir öğrenciye Askıda Paket bırakma seçenekleri.">
+  <title>Paket Ayırt ve Askıda Paket | SonLokma</title>
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/images/favicon.png">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#ana-icerik">Ana içeriğe geç</a>
+  <!-- Ortak üst bilgi. Yalnızca aria-current sayfaya göre değişir. -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="SonLokma — Ana Sayfa"><img src="assets/image/logo/SonLokma_Yazisiz.png" width="1254" height="1254" alt="SonLokma"><span class="brand-name"><span>Son</span>Lokma</span></a>
+      <button type="button" class="button theme-toggle" data-theme-toggle aria-label="Gece modu" aria-pressed="false" hidden></button>
+      <div class="mobile-header-controls">
+        <button class="button mobile-account" type="button" data-account-open aria-haspopup="dialog" aria-label="Hesabım" hidden>
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/></svg>
+        </button>
+        <button class="button menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Menü" hidden>
+          <svg class="nav-icon menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          <svg class="nav-icon close-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <nav class="site-nav" id="primary-navigation" aria-label="Ana menü">
+        <ul class="site-nav-list">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="firsatlar.html">Fırsatlar</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+          <li><a href="paket.html#askida-paket">Askıda Paket</a></li>
+          <li class="desktop-account-item"><button class="button header-account" type="button" data-account-open aria-haspopup="dialog" hidden>
+            Giriş Yap / Kaydol
+          </button></li>
+          <li><a class="header-reserve" href="paket.html" aria-current="page">Paket Ayırt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-content package-page" id="ana-icerik" tabindex="-1">
+    <header class="package-page__intro">
+      <p class="package-page__eyebrow">SONLOKMA İLE BİR FIRSAT DAHA</p>
+      <h1>Bir paket, güzel bir fırsat.</h1>
+      <p>Kendin için bir paket seç veya dayanışmaya katkıda bulun.</p>
+    </header>
+    <nav class="transaction-selector" aria-label="İşlem türü">
+      <a class="button" href="#paket-ayirt" aria-current="location">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4m-9 4v10"/></svg>
+        Paket Ayırt
+      </a>
+      <a class="button" href="#askida-paket">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12 7.4 7.6a2.8 2.8 0 0 1 4-4l.6.6.6-.6a2.8 2.8 0 0 1 4 4zM3 16h4l3 2h4m-7 3h9l5-4a2 2 0 0 0-3-1l-2 1"/></svg>
+        Askıda Paket
+      </a>
+    </nav>
+    <p class="package-page__status" role="status"></p>
+    <noscript><p>Paket seçimi ve ön izleme için JavaScript’i etkinleştirin.</p></noscript>
+    <section id="paket-ayirt" aria-labelledby="paket-ayirt-baslik">
+      <h2 id="paket-ayirt-baslik">Paket Ayırt</h2>
+      <div data-package-mount></div>
+    </section>
+    <section id="askida-paket" aria-labelledby="askida-paket-baslik">
+      <h2 id="askida-paket-baslik">Bir lokma da senden.</h2>
+      <p>Askıda Paket ile bir öğrencinin yiyeceğe erişimini desteklemeyi amaçlayan dayanışma modelimizi keşfet.</p>
+      <div data-package-mount></div>
+    </section>
+  </main>
+
+  <template id="package-form-template">
+    <form class="package-form" novalidate>
+      <fieldset class="package-form__fields">
+        <legend>Paket seçimi</legend>
+        <div class="package-form__field">
+          <label data-for="business">İşletme</label>
+          <select data-field="business" required><option value="">İşletme seçin</option></select>
+          <p class="package-form__error" data-error="business" hidden></p>
+        </div>
+        <div class="package-form__field">
+          <label data-for="product">Paket</label>
+          <select data-field="product" required disabled><option value="">Önce işletme seçin</option></select>
+          <p class="package-form__error" data-error="product" hidden></p>
+        </div>
+        <div class="package-form__field" data-package-details hidden>
+          <p data-category class="opportunity-category"></p>
+          <h3>Paket içeriği</h3>
+          <p data-description></p>
+          <ul data-contents></ul>
+        </div>
+        <div class="package-form__field">
+          <label data-for="quantity">Paket adedi</label>
+          <div class="quantity-control">
+            <button class="button" type="button" data-quantity="-1" aria-label="Adedi azalt" disabled>−</button>
+            <input type="number" data-field="quantity" inputmode="numeric" min="1" step="1" value="1" required>
+            <button class="button" type="button" data-quantity="1" aria-label="Adedi artır">+</button>
+          </div>
+          <p class="package-form__error" data-error="quantity" hidden></p>
+        </div>
+        <fieldset class="package-form__field package-pickup" data-pickup>
+          <legend>Teslim alma saati</legend>
+          <div class="package-pickup__time">
+            <label>Saat <select data-pickup-hour required disabled aria-describedby="pickup-note pickup-error"><option value="">Saat seçin</option></select></label>
+            <label>Dakika <select data-pickup-minute required disabled aria-describedby="pickup-note pickup-error"><option value="">Dakika seçin</option></select></label>
+          </div>
+          <p id="pickup-note" data-pickup-note role="status" hidden></p>
+          <p id="pickup-error" data-pickup-error class="package-form__error" role="alert" hidden></p>
+          <p><strong data-address-label>İşletme adresi</strong><br><span data-address></span></p>
+        </fieldset>
+      </fieldset>
+      <section class="package-summary" aria-label="İşlem özeti">
+        <img data-summary-image alt="" hidden>
+        <h3>İşlem özeti</h3>
+        <p data-summary-empty>Özeti görmek için bir paket seçin.</p>
+        <dl class="package-summary__values" data-summary-values hidden></dl>
+        <p data-total-status aria-live="polite"></p>
+        <p data-package-notice></p>
+        <button class="button button--primary" type="submit">İşlemi Ön İzle</button>
+      </section>
+    </form>
+  </template>
+
+  <dialog class="product-dialog preview-dialog" aria-labelledby="preview-baslik" aria-describedby="preview-notu">
+    <button class="button product-dialog__close" type="button" aria-label="Kapat" autofocus>×</button>
+    <h2 id="preview-baslik">Askıda katkı simülasyonu</h2>
+    <dl class="package-summary__values" data-preview-values></dl>
+    <p id="preview-notu">Bu katkı yalnızca prototipte gösterilir. Ücret alınmaz ve stok ayrılmaz.</p>
+    <div class="preview-dialog__actions">
+      <button class="button preview-dialog__edit" type="button">Bilgileri Düzenle</button>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-brand">
+      <a class="footer-logo" href="index.html"><img src="assets/image/logo/SonLokma_Yazisiz.png" width="1254" height="1254" alt="SonLokma ana sayfası"></a>
+      <p class="footer-brand__slogan">Günün sonunda, güzel bir fırsat.</p>
+    </div>
+    <div class="container footer-inner">
+      <nav aria-labelledby="footer-baglantilar">
+        <h2 id="footer-baglantilar">Hızlı Bağlantılar</h2>
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="firsatlar.html">Fırsatlar</a></li>
+          <li><a href="paket.html#paket-ayirt">Paket Ayırt</a></li>
+          <li><a href="iletisim.html#is-ortakligi">İş Ortağımız Ol</a></li>
+        </ul>
+      </nav>
+      <section aria-labelledby="footer-iletisim">
+        <h2 id="footer-iletisim">İletişim ve Sosyal Medya</h2>
+        <ul class="footer-contact">
+          <li><a href="mailto:demo@example.invalid">demo@example.invalid</a></li>
+          <li>Bandırma, Balıkesir</li>
+          <li><a class="instagram-link" href="https://www.instagram.com/sonlokmacom/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @sonlokmacom (yeni sekmede açılır)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5.8"/><circle cx="12" cy="12" r="4.8"/><circle cx="18" cy="6" r="1.25" fill="currentColor" stroke="none"/></svg>@sonlokmacom</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-politikalar">
+        <h2 id="footer-politikalar">Politikalar</h2>
+        <ul>
+          <li><button class="footer-policy" type="button" data-policy="guvenlik" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>Gıda Güvenliği Politikası</button></li>
+          <li><button class="footer-policy" type="button" data-policy="surdurulebilirlik" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>Sürdürülebilirlik Politikası</button></li>
+          <li><button class="footer-policy" type="button" data-policy="gizlilik" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>Gizlilik ve Kişisel Veriler</button></li>
+          <li><button class="footer-policy" type="button" data-policy="kosullar" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>Kullanım Koşulları</button></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-destek">
+        <h2 id="footer-destek">Müşteri Hizmetleri</h2>
+        <ul>
+          <li><button class="footer-policy" type="button" data-policy="sss" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>Sıkça Sorulan Sorular</button></li>
+          <li><button class="footer-policy" type="button" data-policy="askida" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>Askıda Paket</button></li>
+          <li><button class="footer-policy" type="button" data-policy="iade" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>İptal ve İade Talebi</button></li>
+          <li><button class="footer-policy" type="button" data-policy="teslim" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>Sipariş ve Teslim Alma</button></li>
+          <li><a href="iletisim.html#musteri-destek">Yardım ve Destek</a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="container footer-bottom">
+      <p>© SonLokma</p>
+      <p>Gıdaya değer, geleceğe katkı.</p>
+    </div>
+  </footer>
+
+  <dialog class="policy-dialog" id="politika-penceresi" aria-labelledby="politika-baslik">
+    <div class="policy-dialog__header">
+      <h2 id="politika-baslik">SonLokma politikaları</h2>
+      <form method="dialog">
+        <button class="button policy-dialog__close" type="submit" aria-label="Kapat" autofocus>×</button>
+      </form>
+    </div>
+    <p id="politika-notu" hidden></p>
+    <div class="policy-dialog__copy" data-policy-copy></div>
+  </dialog>
+
+  <dialog class="account-dialog" id="hesap" aria-labelledby="hesap-baslik">
+    <div class="account-dialog__header">
+      <img src="assets/image/logo/SonLokma_Yazisiz.png" width="1254" height="1254" alt="">
+      <h2 id="hesap-baslik">SonLokma Hesabı</h2>
+      <button class="button account-dialog__close" type="button" data-account-close aria-label="Kapat" autofocus>×</button>
+    </div>
+    <div class="account-dialog__body" data-account-scroll>
+      <div data-account-content></div>
+    </div>
+  </dialog>
+</body>
+</html>

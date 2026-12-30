@@ -1,0 +1,2 @@
+data/**/*.json -text
+*.mp4 binary

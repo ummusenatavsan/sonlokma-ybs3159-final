@@ -1,0 +1,1635 @@
+{
+  "checkedOn": "2026-12-12",
+  "sources": {
+    "Devlet": "https://www.yok.gov.tr/tr/university?type=1",
+    "Vakıf": "https://www.yok.gov.tr/tr/university?type=2",
+    "eDevlet": "https://www.turkiye.gov.tr/universite-hizmet-listesi"
+  },
+  "studentEmailDomainsSource": "Supabase public.student_email_domains",
+  "universities": [
+    {
+      "id": "abdullah-gul-universitesi",
+      "name": "Abdullah Gül Üniversitesi",
+      "type": "Devlet",
+      "city": "Kayseri",
+      "website": "https://www.agu.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "adana-alparslan-turkes-bilim-ve-teknoloji-universitesi",
+      "name": "Adana Alparslan Türkeş Bilim ve Teknoloji Üniversitesi",
+      "type": "Devlet",
+      "city": "Adana",
+      "website": "https://www.atu.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "adiyaman-universitesi",
+      "name": "Adıyaman Üniversitesi",
+      "type": "Devlet",
+      "city": "Adıyaman",
+      "website": "https://www.adiyaman.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "afyon-kocatepe-universitesi",
+      "name": "Afyon Kocatepe Üniversitesi",
+      "type": "Devlet",
+      "city": "Afyonkarahisar",
+      "website": "https://www.aku.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "afyonkarahisar-saglik-bilimleri-universitesi",
+      "name": "Afyonkarahisar Sağlık Bilimleri Üniversitesi",
+      "type": "Devlet",
+      "city": "Afyonkarahisar",
+      "website": "https://www.afsu.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "akdeniz-universitesi",
+      "name": "Akdeniz Üniversitesi",
+      "type": "Devlet",
+      "city": "Antalya",
+      "website": "https://www.akdeniz.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "aksaray-universitesi",
+      "name": "Aksaray Üniversitesi",
+      "type": "Devlet",
+      "city": "Aksaray",
+      "website": "https://www.aksaray.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "alanya-alaaddin-keykubat-universitesi",
+      "name": "Alanya Alaaddin Keykubat Üniversitesi",
+      "type": "Devlet",
+      "city": "Antalya",
+      "website": "https://www.alanya.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "amasya-universitesi",
+      "name": "Amasya Üniversitesi",
+      "type": "Devlet",
+      "city": "Amasya",
+      "website": "https://www.amasya.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "anadolu-universitesi",
+      "name": "Anadolu Üniversitesi",
+      "type": "Devlet",
+      "city": "Eskişehir",
+      "website": "https://www.anadolu.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "ankara-haci-bayram-veli-universitesi",
+      "name": "Ankara Hacı Bayram Veli Üniversitesi",
+      "type": "Devlet",
+      "city": "Ankara",
+      "website": "https://hacibayram.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "ankara-muzik-ve-guzel-sanatlar-universitesi",
+      "name": "Ankara Müzik ve Güzel Sanatlar Üniversitesi",
+      "type": "Devlet",
+      "city": "Ankara",
+      "website": "https://www.mgu.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "ankara-sosyal-bilimler-universitesi",
+      "name": "Ankara Sosyal Bilimler Üniversitesi",
+      "type": "Devlet",
+      "city": "Ankara",
+      "website": "https://www.asbu.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "ankara-yildirim-beyazit-universitesi",
+      "name": "Ankara Yıldırım Beyazıt Üniversitesi",
+      "type": "Devlet",
+      "city": "Ankara",
+      "website": "https://www.aybu.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "ankara-universitesi",
+      "name": "Ankara Üniversitesi",
+      "type": "Devlet",
+      "city": "Ankara",
+      "website": "https://www.ankara.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "ardahan-universitesi",
+      "name": "Ardahan Üniversitesi",
+      "type": "Devlet",
+      "city": "Ardahan",
+      "website": "https://www.ardahan.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "artvin-coruh-universitesi",
+      "name": "Artvin Çoruh Üniversitesi",
+      "type": "Devlet",
+      "city": "Artvin",
+      "website": "https://www.artvin.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "ataturk-universitesi",
+      "name": "Atatürk Üniversitesi",
+      "type": "Devlet",
+      "city": "Erzurum",
+      "website": "https://www.atauni.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "aydin-adnan-menderes-universitesi",
+      "name": "Aydın Adnan Menderes Üniversitesi",
+      "type": "Devlet",
+      "city": "Aydın",
+      "website": "https://www.adu.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "agri-ibrahim-cecen-universitesi",
+      "name": "Ağrı İbrahim Çeçen Üniversitesi",
+      "type": "Devlet",
+      "city": "Ağrı",
+      "website": "https://www.agri.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "balikesir-universitesi",
+      "name": "Balıkesir Üniversitesi",
+      "type": "Devlet",
+      "city": "Balıkesir",
+      "website": "https://www.balikesir.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "bandirma-onyedi-eylul-universitesi",
+      "name": "Bandırma Onyedi Eylül Üniversitesi",
+      "type": "Devlet",
+      "city": "Balıkesir",
+      "website": "https://www.bandirma.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "bartin-universitesi",
+      "name": "Bartın Üniversitesi",
+      "type": "Devlet",
+      "city": "Bartın",
+      "website": "https://www.bartin.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "batman-universitesi",
+      "name": "Batman Üniversitesi",
+      "type": "Devlet",
+      "city": "Batman",
+      "website": "https://www.batman.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "bayburt-universitesi",
+      "name": "Bayburt Üniversitesi",
+      "type": "Devlet",
+      "city": "Bayburt",
+      "website": "https://bayburt.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "bolu-abant-izzet-baysal-universitesi",
+      "name": "Bolu Abant İzzet Baysal Üniversitesi",
+      "type": "Devlet",
+      "city": "Bolu",
+      "website": "https://www.ibu.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "bogazici-universitesi",
+      "name": "Boğaziçi Üniversitesi",
+      "type": "Devlet",
+      "city": "İstanbul",
+      "website": "https://www.bogazici.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "burdur-mehmet-akif-ersoy-universitesi",
+      "name": "Burdur Mehmet Akif Ersoy Üniversitesi",
+      "type": "Devlet",
+      "city": "Burdur",
+      "website": "https://www.mehmetakif.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "bursa-teknik-universitesi",
+      "name": "Bursa Teknik Üniversitesi",
+      "type": "Devlet",
+      "city": "Bursa",
+      "website": "https://btu.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "bursa-uludag-universitesi",
+      "name": "Bursa Uludağ Üniversitesi",
+      "type": "Devlet",
+      "city": "Bursa",
+      "website": "https://www.uludag.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "bilecik-seyh-edebali-universitesi",
+      "name": "Bilecik Şeyh Edebali Üniversitesi",
+      "type": "Devlet",
+      "city": "Bilecik",
+      "website": "https://www.bilecik.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "bingol-universitesi",
+      "name": "Bingöl Üniversitesi",
+      "type": "Devlet",
+      "city": "Bingöl",
+      "website": "https://www.bingol.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "bitlis-eren-universitesi",
+      "name": "Bitlis Eren Üniversitesi",
+      "type": "Devlet",
+      "city": "Bitlis",
+      "website": "https://www.beu.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "dokuz-eylul-universitesi",
+      "name": "Dokuz Eylül Üniversitesi",
+      "type": "Devlet",
+      "city": "İzmir",
+      "website": "https://www.deu.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "duzce-universitesi",
+      "name": "Düzce Üniversitesi",
+      "type": "Devlet",
+      "city": "Düzce",
+      "website": "https://www.duzce.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "dicle-universitesi",
+      "name": "Dicle Üniversitesi",
+      "type": "Devlet",
+      "city": "Diyarbakır",
+      "website": "https://www.dicle.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "ege-universitesi",
+      "name": "Ege Üniversitesi",
+      "type": "Devlet",
+      "city": "İzmir",
+      "website": "https://www.ege.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "erciyes-universitesi",
+      "name": "Erciyes Üniversitesi",
+      "type": "Devlet",
+      "city": "Kayseri",
+      "website": "https://www.erciyes.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "erzurum-teknik-universitesi",
+      "name": "Erzurum Teknik Üniversitesi",
+      "type": "Devlet",
+      "city": "Erzurum",
+      "website": "https://www.erzurum.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "erzincan-binali-yildirim-universitesi",
+      "name": "Erzincan Binali Yıldırım Üniversitesi",
+      "type": "Devlet",
+      "city": "Erzincan",
+      "website": "https://www.ebyu.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "eskisehir-osmangazi-universitesi",
+      "name": "Eskişehir Osmangazi Üniversitesi",
+      "type": "Devlet",
+      "city": "Eskişehir",
+      "website": "https://www.ogu.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "eskisehir-teknik-universitesi",
+      "name": "Eskişehir Teknik Üniversitesi",
+      "type": "Devlet",
+      "city": "Eskişehir",
+      "website": "https://www.eskisehir.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "firat-universitesi",
+      "name": "Fırat Üniversitesi",
+      "type": "Devlet",
+      "city": "Elazığ",
+      "website": "https://www.firat.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "galatasaray-universitesi",
+      "name": "Galatasaray Üniversitesi",
+      "type": "Devlet",
+      "city": "İstanbul",
+      "website": "https://www.gsu.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "gazi-universitesi",
+      "name": "Gazi Üniversitesi",
+      "type": "Devlet",
+      "city": "Ankara",
+      "website": "https://gazi.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "gaziantep-universitesi",
+      "name": "Gaziantep Üniversitesi",
+      "type": "Devlet",
+      "city": "Gaziantep",
+      "website": "https://www.gantep.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "gaziantep-islam-bilim-ve-teknoloji-universitesi",
+      "name": "Gaziantep İslam Bilim ve Teknoloji Üniversitesi",
+      "type": "Devlet",
+      "city": "Gaziantep",
+      "website": "https://www.gibtu.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "gebze-teknik-universitesi",
+      "name": "Gebze Teknik Üniversitesi",
+      "type": "Devlet",
+      "city": "Kocaeli",
+      "website": "https://www.gtu.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "gumushane-universitesi",
+      "name": "Gümüşhane Üniversitesi",
+      "type": "Devlet",
+      "city": "Gümüşhane",
+      "website": "https://www.gumushane.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "giresun-universitesi",
+      "name": "Giresun Üniversitesi",
+      "type": "Devlet",
+      "city": "Giresun",
+      "website": "https://www.giresun.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "hacettepe-universitesi",
+      "name": "Hacettepe Üniversitesi",
+      "type": "Devlet",
+      "city": "Ankara",
+      "website": "https://hacettepe.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "hakkari-universitesi",
+      "name": "Hakkari Üniversitesi",
+      "type": "Devlet",
+      "city": "Hakkari",
+      "website": "https://www.hakkari.edu.tr / www.hu.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "harran-universitesi",
+      "name": "Harran Üniversitesi",
+      "type": "Devlet",
+      "city": "Şanlıurfa",
+      "website": "https://www.harran.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "hatay-mustafa-kemal-universitesi",
+      "name": "Hatay Mustafa Kemal Üniversitesi",
+      "type": "Devlet",
+      "city": "Hatay",
+      "website": "https://www.mku.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "hitit-universitesi",
+      "name": "Hitit Üniversitesi",
+      "type": "Devlet",
+      "city": "Çorum",
+      "website": "https://www.hitit.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "isparta-uygulamali-bilimler-universitesi",
+      "name": "Isparta Uygulamalı Bilimler Üniversitesi",
+      "type": "Devlet",
+      "city": "Isparta",
+      "website": "https://isparta.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "igdir-universitesi",
+      "name": "Iğdır Üniversitesi",
+      "type": "Devlet",
+      "city": "Iğdır",
+      "website": "https://www.igdir.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "kafkas-universitesi",
+      "name": "Kafkas Üniversitesi",
+      "type": "Devlet",
+      "city": "Kars",
+      "website": "https://www.kafkas.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "kahramanmaras-sutcu-imam-universitesi",
+      "name": "Kahramanmaraş Sütçü İmam Üniversitesi",
+      "type": "Devlet",
+      "city": "Kahramanmaraş",
+      "website": "https://www.ksu.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "karabuk-universitesi",
+      "name": "Karabük Üniversitesi",
+      "type": "Devlet",
+      "city": "Karabük",
+      "website": "https://www.karabuk.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "karadeniz-teknik-universitesi",
+      "name": "Karadeniz Teknik Üniversitesi",
+      "type": "Devlet",
+      "city": "Trabzon",
+      "website": "https://www.ktu.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "karamanoglu-mehmetbey-universitesi",
+      "name": "Karamanoğlu Mehmetbey Üniversitesi",
+      "type": "Devlet",
+      "city": "Karaman",
+      "website": "https://www.kmu.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "kastamonu-universitesi",
+      "name": "Kastamonu Üniversitesi",
+      "type": "Devlet",
+      "city": "Kastamonu",
+      "website": "https://www.kastamonu.edu.tr/index.php/tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "kayseri-universitesi",
+      "name": "Kayseri Üniversitesi",
+      "type": "Devlet",
+      "city": "Kayseri",
+      "website": "https://www.kayseri.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "kirikkale-universitesi",
+      "name": "Kırıkkale Üniversitesi",
+      "type": "Devlet",
+      "city": "Kırıkkale",
+      "website": "https://kku.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "kirklareli-universitesi",
+      "name": "Kırklareli Üniversitesi",
+      "type": "Devlet",
+      "city": "Kırklareli",
+      "website": "https://www.klu.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "kirsehir-ahi-evran-universitesi",
+      "name": "Kırşehir Ahi Evran Üniversitesi",
+      "type": "Devlet",
+      "city": "Kırşehir",
+      "website": "https://www.ahievran.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "kocaeli-universitesi",
+      "name": "Kocaeli Üniversitesi",
+      "type": "Devlet",
+      "city": "Kocaeli",
+      "website": "https://www.kocaeli.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "konya-teknik-universitesi",
+      "name": "Konya Teknik Üniversitesi",
+      "type": "Devlet",
+      "city": "Konya",
+      "website": "https://www.ktun.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "kutahya-dumlupinar-universitesi",
+      "name": "Kütahya Dumlupınar Üniversitesi",
+      "type": "Devlet",
+      "city": "Kütahya",
+      "website": "https://dpu.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "kutahya-saglik-bilimleri-universitesi",
+      "name": "Kütahya Sağlık Bilimleri Üniversitesi",
+      "type": "Devlet",
+      "city": "Kütahya",
+      "website": "https://www.ksbu.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "kilis-7-aralik-universitesi",
+      "name": "Kilis 7 Aralık Üniversitesi",
+      "type": "Devlet",
+      "city": "Kilis",
+      "website": "https://www.kilis.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "malatya-turgut-ozal-universitesi",
+      "name": "Malatya Turgut Özal Üniversitesi",
+      "type": "Devlet",
+      "city": "Malatya",
+      "website": "https://www.ozal.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "manisa-celal-bayar-universitesi",
+      "name": "Manisa Celal Bayar Üniversitesi",
+      "type": "Devlet",
+      "city": "Manisa",
+      "website": "https://www.cbu.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "mardin-artuklu-universitesi",
+      "name": "Mardin Artuklu Üniversitesi",
+      "type": "Devlet",
+      "city": "Mardin",
+      "website": "https://www.artuklu.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "marmara-universitesi",
+      "name": "Marmara Üniversitesi",
+      "type": "Devlet",
+      "city": "İstanbul",
+      "website": "https://www.marmara.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "mersin-universitesi",
+      "name": "Mersin Üniversitesi",
+      "type": "Devlet",
+      "city": "Mersin",
+      "website": "https://www.mersin.edu.tr/idari/genel-sekreterlik",
+      "source": "Devlet"
+    },
+    {
+      "id": "munzur-universitesi",
+      "name": "Munzur Üniversitesi",
+      "type": "Devlet",
+      "city": "Tunceli",
+      "website": "https://www.munzur.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "mugla-sitki-kocman-universitesi",
+      "name": "Muğla Sıtkı Koçman Üniversitesi",
+      "type": "Devlet",
+      "city": "Muğla",
+      "website": "https://www.mu.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "mus-alparslan-universitesi",
+      "name": "Muş Alparslan Üniversitesi",
+      "type": "Devlet",
+      "city": "Muş",
+      "website": "https://www.alparslan.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "mimar-sinan-guzel-sanatlar-universitesi",
+      "name": "Mimar Sinan Güzel Sanatlar Üniversitesi",
+      "type": "Devlet",
+      "city": "İstanbul",
+      "website": "https://www.msgsu.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "necmettin-erbakan-universitesi",
+      "name": "Necmettin Erbakan Üniversitesi",
+      "type": "Devlet",
+      "city": "Konya",
+      "website": "https://www.erbakan.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "nevsehir-haci-bektas-veli-universitesi",
+      "name": "Nevşehir Hacı Bektaş Veli Üniversitesi",
+      "type": "Devlet",
+      "city": "Nevşehir",
+      "website": "https://www.nevsehir.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "nigde-omer-halisdemir-universitesi",
+      "name": "Niğde Ömer Halisdemir Üniversitesi",
+      "type": "Devlet",
+      "city": "Niğde",
+      "website": "https://www.ohu.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "ondokuz-mayis-universitesi",
+      "name": "Ondokuz Mayıs Üniversitesi",
+      "type": "Devlet",
+      "city": "Samsun",
+      "website": "https://www.omu.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "ordu-universitesi",
+      "name": "Ordu Üniversitesi",
+      "type": "Devlet",
+      "city": "Ordu",
+      "website": "https://www.odu.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "orta-dogu-teknik-universitesi",
+      "name": "Orta Doğu Teknik Üniversitesi",
+      "type": "Devlet",
+      "city": "Ankara",
+      "website": "https://www.metu.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "osmaniye-korkut-ata-universitesi",
+      "name": "Osmaniye Korkut Ata Üniversitesi",
+      "type": "Devlet",
+      "city": "Osmaniye",
+      "website": "https://www.osmaniye.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "pamukkale-universitesi",
+      "name": "Pamukkale Üniversitesi",
+      "type": "Devlet",
+      "city": "Denizli",
+      "website": "https://www.pau.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "recep-tayyip-erdogan-universitesi",
+      "name": "Recep Tayyip Erdoğan Üniversitesi",
+      "type": "Devlet",
+      "city": "Rize",
+      "website": "https://erdogan.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "sakarya-uygulamali-bilimler-universitesi",
+      "name": "Sakarya Uygulamalı Bilimler Üniversitesi",
+      "type": "Devlet",
+      "city": "Sakarya",
+      "website": "https://www.subu.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "sakarya-universitesi",
+      "name": "Sakarya Üniversitesi",
+      "type": "Devlet",
+      "city": "Sakarya",
+      "website": "https://www.sakarya.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "samsun-universitesi",
+      "name": "Samsun Üniversitesi",
+      "type": "Devlet",
+      "city": "Samsun",
+      "website": "https://www.samsun.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "saglik-bilimleri-universitesi",
+      "name": "Sağlık Bilimleri Üniversitesi",
+      "type": "Devlet",
+      "city": "İstanbul",
+      "website": "https://www.sbu.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "selcuk-universitesi",
+      "name": "Selçuk Üniversitesi",
+      "type": "Devlet",
+      "city": "Konya",
+      "website": "https://www.selcuk.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "suleyman-demirel-universitesi",
+      "name": "Süleyman Demirel Üniversitesi",
+      "type": "Devlet",
+      "city": "Isparta",
+      "website": "https://www.sdu.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "sinop-universitesi",
+      "name": "Sinop Üniversitesi",
+      "type": "Devlet",
+      "city": "Sinop",
+      "website": "https://www.sinop.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "sivas-bilim-ve-teknoloji-universitesi",
+      "name": "Sivas Bilim ve Teknoloji Üniversitesi",
+      "type": "Devlet",
+      "city": "Sivas",
+      "website": "https://www.sivas.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "sivas-cumhuriyet-universitesi",
+      "name": "Sivas Cumhuriyet Üniversitesi",
+      "type": "Devlet",
+      "city": "Sivas",
+      "website": "https://www.cumhuriyet.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "siirt-universitesi",
+      "name": "Siirt Üniversitesi",
+      "type": "Devlet",
+      "city": "Siirt",
+      "website": "https://siirt.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "tarsus-universitesi",
+      "name": "Tarsus Üniversitesi",
+      "type": "Devlet",
+      "city": "Mersin",
+      "website": "https://www.tarsus.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "tekirdag-namik-kemal-universitesi",
+      "name": "Tekirdağ Namık Kemal Üniversitesi",
+      "type": "Devlet",
+      "city": "Tekirdağ",
+      "website": "https://www.nku.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "tokat-gaziosmanpasa-universitesi",
+      "name": "Tokat Gaziosmanpaşa Üniversitesi",
+      "type": "Devlet",
+      "city": "Tokat",
+      "website": "https://www.gop.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "trabzon-universitesi",
+      "name": "Trabzon Üniversitesi",
+      "type": "Devlet",
+      "city": "Trabzon",
+      "website": "https://www.trabzon.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "trakya-universitesi",
+      "name": "Trakya Üniversitesi",
+      "type": "Devlet",
+      "city": "Edirne",
+      "website": "https://www.trakya.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "turk-alman-universitesi",
+      "name": "Türk-Alman Üniversitesi",
+      "type": "Devlet",
+      "city": "İstanbul",
+      "website": "https://www.tau.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "turk-japon-bilim-ve-teknoloji-universitesi",
+      "name": "Türk-Japon Bilim ve Teknoloji Üniversitesi",
+      "type": "Devlet",
+      "city": "Ankara",
+      "website": "https://tju.edu.tr/tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "turkiye-uluslararasi-islam-bilim-ve-teknoloji-universitesi",
+      "name": "Türkiye Uluslararası İslam, Bilim ve Teknoloji Üniversitesi",
+      "type": "Devlet",
+      "city": "İstanbul",
+      "website": "https://www.tibu.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "usak-universitesi",
+      "name": "Uşak Üniversitesi",
+      "type": "Devlet",
+      "city": "Uşak",
+      "website": "https://www.usak.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "van-yuzuncu-yil-universitesi",
+      "name": "Van Yüzüncü Yıl Üniversitesi",
+      "type": "Devlet",
+      "city": "Van",
+      "website": "https://www.yyu.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "yalova-universitesi",
+      "name": "Yalova Üniversitesi",
+      "type": "Devlet",
+      "city": "Yalova",
+      "website": "https://www.yalova.edu.tr/rektorluk",
+      "source": "Devlet"
+    },
+    {
+      "id": "yildiz-teknik-universitesi",
+      "name": "Yıldız Teknik Üniversitesi",
+      "type": "Devlet",
+      "city": "İstanbul",
+      "website": "https://www.yildiz.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "yozgat-bozok-universitesi",
+      "name": "Yozgat Bozok Üniversitesi",
+      "type": "Devlet",
+      "city": "Yozgat",
+      "website": "https://www.bozok.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "zonguldak-bulent-ecevit-universitesi",
+      "name": "Zonguldak Bülent Ecevit Üniversitesi",
+      "type": "Devlet",
+      "city": "Zonguldak",
+      "website": "https://www.beun.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "canakkale-onsekiz-mart-universitesi",
+      "name": "Çanakkale Onsekiz Mart Üniversitesi",
+      "type": "Devlet",
+      "city": "Çanakkale",
+      "website": "https://www.comu.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "cankiri-karatekin-universitesi",
+      "name": "Çankırı Karatekin Üniversitesi",
+      "type": "Devlet",
+      "city": "Çankırı",
+      "website": "https://www.karatekin.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "cukurova-universitesi",
+      "name": "Çukurova Üniversitesi",
+      "type": "Devlet",
+      "city": "Adana",
+      "website": "https://www.cu.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "inonu-universitesi",
+      "name": "İnönü Üniversitesi",
+      "type": "Devlet",
+      "city": "Malatya",
+      "website": "https://www.inonu.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "iskenderun-teknik-universitesi",
+      "name": "İskenderun Teknik Üniversitesi",
+      "type": "Devlet",
+      "city": "Hatay",
+      "website": "https://www.iste.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "istanbul-medeniyet-universitesi",
+      "name": "İstanbul Medeniyet Üniversitesi",
+      "type": "Devlet",
+      "city": "İstanbul",
+      "website": "https://www.medeniyet.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "istanbul-teknik-universitesi",
+      "name": "İstanbul Teknik Üniversitesi",
+      "type": "Devlet",
+      "city": "İstanbul",
+      "website": "https://www.itu.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "istanbul-universitesi",
+      "name": "İstanbul Üniversitesi",
+      "type": "Devlet",
+      "city": "İstanbul",
+      "website": "https://www.istanbul.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "istanbul-universitesi-cerrahpasa",
+      "name": "İstanbul Üniversitesi-Cerrahpaşa",
+      "type": "Devlet",
+      "city": "İstanbul",
+      "website": "https://iuc.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "istiklal-bilim-ve-teknoloji-universitesi",
+      "name": "İstiklal Bilim ve Teknoloji Üniversitesi",
+      "type": "Devlet",
+      "city": "Kahramanmaraş",
+      "website": "https://www.istiklal.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "izmir-bakircay-universitesi",
+      "name": "İzmir Bakırçay Üniversitesi",
+      "type": "Devlet",
+      "city": "İzmir",
+      "website": "https://bakircay.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "izmir-demokrasi-universitesi",
+      "name": "İzmir Demokrasi Üniversitesi",
+      "type": "Devlet",
+      "city": "İzmir",
+      "website": "https://www.idu.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "izmir-katip-celebi-universitesi",
+      "name": "İzmir Katip Çelebi Üniversitesi",
+      "type": "Devlet",
+      "city": "İzmir",
+      "website": "https://www.ikc.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "izmir-yuksek-teknoloji-enstitusu",
+      "name": "İzmir Yüksek Teknoloji Enstitüsü",
+      "type": "Devlet",
+      "city": "İzmir",
+      "website": "https://www.iyte.edu.tr/",
+      "source": "Devlet"
+    },
+    {
+      "id": "sirnak-universitesi",
+      "name": "Şırnak Üniversitesi",
+      "type": "Devlet",
+      "city": "Şırnak",
+      "website": "https://www.sirnak.edu.tr",
+      "source": "Devlet"
+    },
+    {
+      "id": "acibadem-mehmet-ali-aydinlar-universitesi",
+      "name": "Acıbadem Mehmet Ali Aydınlar Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.acibadem.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "alanya-universitesi",
+      "name": "Alanya Üniversitesi",
+      "type": "Vakıf",
+      "city": "Antalya",
+      "website": "https://www.alanyauniversity.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "altinbas-universitesi",
+      "name": "Altınbaş Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.altinbas.edu.tr/tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "ankara-bilim-universitesi",
+      "name": "Ankara Bilim Üniversitesi",
+      "type": "Vakıf",
+      "city": "Ankara",
+      "website": "https://www.ankarabilim.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "ankara-medipol-universitesi",
+      "name": "Ankara Medipol Üniversitesi",
+      "type": "Vakıf",
+      "city": "Ankara",
+      "website": "https://www.ankaramedipol.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "antalya-belek-universitesi",
+      "name": "Antalya Belek Üniversitesi",
+      "type": "Vakıf",
+      "city": "Antalya",
+      "website": "https://www.belek.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "antalya-bilim-universitesi",
+      "name": "Antalya Bilim Üniversitesi",
+      "type": "Vakıf",
+      "city": "Antalya",
+      "website": "https://www.antalya.edu.tr/",
+      "source": "Vakıf"
+    },
+    {
+      "id": "atilim-universitesi",
+      "name": "Atılım Üniversitesi",
+      "type": "Vakıf",
+      "city": "Ankara",
+      "website": "https://www.atilim.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "avrasya-universitesi",
+      "name": "Avrasya Üniversitesi",
+      "type": "Vakıf",
+      "city": "Trabzon",
+      "website": "https://www.avrasya.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "bahcesehir-universitesi",
+      "name": "Bahçeşehir Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.bahcesehir.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "baskent-universitesi",
+      "name": "Başkent Üniversitesi",
+      "type": "Vakıf",
+      "city": "Ankara",
+      "website": "https://www.baskent.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "beykoz-universitesi",
+      "name": "Beykoz Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.beykoz.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "bezm-i-alem-vakif-universitesi",
+      "name": "Bezm-İ Âlem Vakıf Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.bezmialem.edu.tr/",
+      "source": "Vakıf"
+    },
+    {
+      "id": "biruni-universitesi",
+      "name": "Biruni Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.biruni.edu.tr/",
+      "source": "Vakıf"
+    },
+    {
+      "id": "demiroglu-bilim-universitesi",
+      "name": "Demiroğlu Bilim Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.demiroglu.bilim.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "dogus-universitesi",
+      "name": "Doğuş Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.dogus.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "fatih-sultan-mehmet-vakif-universitesi",
+      "name": "Fatih Sultan Mehmet Vakıf Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.fsm.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "fenerbahce-universitesi",
+      "name": "Fenerbahçe Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.fbu.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "halic-universitesi",
+      "name": "Haliç Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.halic.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "hasan-kalyoncu-universitesi",
+      "name": "Hasan Kalyoncu Üniversitesi",
+      "type": "Vakıf",
+      "city": "Gaziantep",
+      "website": "https://www.hku.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "isik-universitesi",
+      "name": "Işık Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.isikun.edu.tr/",
+      "source": "Vakıf"
+    },
+    {
+      "id": "kadir-has-universitesi",
+      "name": "Kadir Has Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.khas.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "kapadokya-universitesi",
+      "name": "Kapadokya Üniversitesi",
+      "type": "Vakıf",
+      "city": "Nevşehir",
+      "website": "https://www.kapadokya.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "kocaeli-saglik-ve-teknoloji-universitesi",
+      "name": "Kocaeli Sağlık ve Teknoloji Üniversitesi",
+      "type": "Vakıf",
+      "city": "Kocaeli",
+      "website": "https://www.kocaelisaglik.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "konya-gida-ve-tarim-universitesi",
+      "name": "Konya Gıda ve Tarım Üniversitesi",
+      "type": "Vakıf",
+      "city": "Konya",
+      "website": "https://www.gidatarim.edu.tr/",
+      "source": "Vakıf"
+    },
+    {
+      "id": "koc-universitesi",
+      "name": "Koç Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.ku.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "kto-karatay-universitesi",
+      "name": "KTO Karatay Üniversitesi",
+      "type": "Vakıf",
+      "city": "Konya",
+      "website": "https://www.karatay.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "lokman-hekim-universitesi",
+      "name": "Lokman Hekim Üniversitesi",
+      "type": "Vakıf",
+      "city": "Ankara",
+      "website": "https://www.lokmanhekim.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "maltepe-universitesi",
+      "name": "Maltepe Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.maltepe.edu.tr/",
+      "source": "Vakıf"
+    },
+    {
+      "id": "mef-universitesi",
+      "name": "MEF Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.mef.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "mudanya-universitesi",
+      "name": "Mudanya Üniversitesi",
+      "type": "Vakıf",
+      "city": "Bursa",
+      "website": "https://mudanya.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "nuh-naci-yazgan-universitesi",
+      "name": "Nuh Naci Yazgan Üniversitesi",
+      "type": "Vakıf",
+      "city": "Kayseri",
+      "website": "https://www.nny.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "ostim-teknik-universitesi",
+      "name": "OSTİM Teknik Üniversitesi",
+      "type": "Vakıf",
+      "city": "Ankara",
+      "website": "https://www.ostimteknik.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "piri-reis-universitesi",
+      "name": "Piri Reis Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.pirireis.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "sabanci-universitesi",
+      "name": "Sabancı Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.sabanciuniv.edu",
+      "source": "Vakıf"
+    },
+    {
+      "id": "sanko-universitesi",
+      "name": "SANKO Üniversitesi",
+      "type": "Vakıf",
+      "city": "Gaziantep",
+      "website": "https://www.sanko.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "ted-universitesi",
+      "name": "TED Üniversitesi",
+      "type": "Vakıf",
+      "city": "Ankara",
+      "website": "https://www.tedu.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "tobb-ekonomi-ve-teknoloji-universitesi",
+      "name": "TOBB Ekonomi ve Teknoloji Üniversitesi",
+      "type": "Vakıf",
+      "city": "Ankara",
+      "website": "https://www.etu.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "toros-universitesi",
+      "name": "Toros Üniversitesi",
+      "type": "Vakıf",
+      "city": "Mersin",
+      "website": "https://www.toros.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "turk-hava-kurumu-universitesi",
+      "name": "Türk Hava Kurumu Üniversitesi",
+      "type": "Vakıf",
+      "city": "Ankara",
+      "website": "https://www.thk.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "ufuk-universitesi",
+      "name": "Ufuk Üniversitesi",
+      "type": "Vakıf",
+      "city": "Ankara",
+      "website": "https://www.ufuk.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "yasar-universitesi",
+      "name": "Yaşar Üniversitesi",
+      "type": "Vakıf",
+      "city": "İzmir",
+      "website": "https://www.yasar.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "yeditepe-universitesi",
+      "name": "Yeditepe Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.yeditepe.edu.tr/",
+      "source": "Vakıf"
+    },
+    {
+      "id": "yuksek-ihtisas-universitesi",
+      "name": "Yüksek İhtisas Üniversitesi",
+      "type": "Vakıf",
+      "city": "Ankara",
+      "website": "https://www.yuksekihtisasuniversitesi.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "cankaya-universitesi",
+      "name": "Çankaya Üniversitesi",
+      "type": "Vakıf",
+      "city": "Ankara",
+      "website": "https://www.cankaya.edu.tr/",
+      "source": "Vakıf"
+    },
+    {
+      "id": "cag-universitesi",
+      "name": "Çağ Üniversitesi",
+      "type": "Vakıf",
+      "city": "Mersin",
+      "website": "https://www.cag.edu.tr/",
+      "source": "Vakıf"
+    },
+    {
+      "id": "ozyegin-universitesi",
+      "name": "Özyeğin Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.ozyegin.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "uskudar-universitesi",
+      "name": "Üsküdar Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.uskudar.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "ibn-haldun-universitesi",
+      "name": "İbn Haldun Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.ihu.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "ihsan-dogramaci-bilkent-universitesi",
+      "name": "İhsan Doğramacı Bilkent Üniversitesi",
+      "type": "Vakıf",
+      "city": "Ankara",
+      "website": "https://www.bilkent.edu.tr/",
+      "source": "Vakıf"
+    },
+    {
+      "id": "istanbul-29-mayis-universitesi",
+      "name": "İstanbul 29 Mayıs Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.29mayis.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "istanbul-arel-universitesi",
+      "name": "İstanbul Arel Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.arel.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "istanbul-atlas-universitesi",
+      "name": "İstanbul Atlas Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.atlas.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "istanbul-aydin-universitesi",
+      "name": "İstanbul Aydın Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.aydin.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "istanbul-beykent-universitesi",
+      "name": "İstanbul Beykent Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.beykent.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "istanbul-bilgi-universitesi",
+      "name": "İstanbul Bilgi Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.bilgi.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "istanbul-esenyurt-universitesi",
+      "name": "İstanbul Esenyurt Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.esenyurt.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "istanbul-galata-universitesi",
+      "name": "İstanbul Galata Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.galata.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "istanbul-gedik-universitesi",
+      "name": "İstanbul Gedik Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.gedik.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "istanbul-gelisim-universitesi",
+      "name": "İstanbul Gelişim Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.gelisim.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "istanbul-kent-universitesi",
+      "name": "İstanbul Kent Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.kent.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "istanbul-kultur-universitesi",
+      "name": "İstanbul Kültür Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.iku.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "istanbul-medipol-universitesi",
+      "name": "İstanbul Medipol Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.medipol.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "istanbul-nisantasi-universitesi",
+      "name": "İstanbul Nişantaşı Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.nisantasi.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "istanbul-okan-universitesi",
+      "name": "İstanbul Okan Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.okan.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "istanbul-rumeli-universitesi",
+      "name": "İstanbul Rumeli Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.rumeli.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "istanbul-sabahattin-zaim-universitesi",
+      "name": "İstanbul Sabahattin Zaim Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.izu.edu.tr/",
+      "source": "Vakıf"
+    },
+    {
+      "id": "istanbul-saglik-ve-teknoloji-universitesi",
+      "name": "İstanbul Sağlık ve Teknoloji Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.istun.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "istanbul-topkapi-universitesi",
+      "name": "İstanbul Topkapı Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.topkapi.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "istanbul-ticaret-universitesi",
+      "name": "İstanbul Ticaret Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.ticaret.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "istanbul-yeni-yuzyil-universitesi",
+      "name": "İstanbul Yeni Yüzyıl Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.yeniyuzyil.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "istinye-universitesi",
+      "name": "İstinye Üniversitesi",
+      "type": "Vakıf",
+      "city": "İstanbul",
+      "website": "https://www.istinye.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "izmir-ekonomi-universitesi",
+      "name": "İzmir Ekonomi Üniversitesi",
+      "type": "Vakıf",
+      "city": "İzmir",
+      "website": "https://www.ieu.edu.tr",
+      "source": "Vakıf"
+    },
+    {
+      "id": "izmir-tinaztepe-universitesi",
+      "name": "İzmir Tınaztepe Üniversitesi",
+      "type": "Vakıf",
+      "city": "İzmir",
+      "website": "https://www.tinaztepe.edu.tr",
+      "source": "Vakıf"
+    }
+  ]
+}

@@ -1,0 +1,2396 @@
+{
+  "tests": [
+    {
+      "id": "B01",
+      "purpose": "JSON ve eş parmak izi",
+      "expected": "Üç JSON okunur, mantıksal parmak izleri eşit",
+      "observed": "cdf0e1c3e3df7df27975baf52747d6f511a1c42111a48bfc8b90cfd0d40bfe0c",
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Aynı üretim çıktısını birlikte yayımla."
+    },
+    {
+      "id": "B02",
+      "purpose": "Hacim hedefleri",
+      "expected": "800/2500/11/11 ve demo hacimleri; 50 tablo, 32210 satır",
+      "observed": {
+        "students": 800,
+        "reservations": 2500,
+        "businesses": 11,
+        "packages": 11,
+        "volunteers": 100,
+        "suspended_contributions": 300,
+        "support_tickets": 200,
+        "campaigns": 8,
+        "campaign_events": 1800,
+        "tables": 50,
+        "records": 32210
+      },
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Kaynak ID eşlemesini denetle."
+    },
+    {
+      "id": "B03",
+      "purpose": "PK ve UUID",
+      "expected": "Her tabloda tekil geçerli UUID",
+      "observed": "Tablo düzeyinde PK tekrarları tarandı.",
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Kimlik üretimini ve eşlemeyi düzelt."
+    },
+    {
+      "id": "B04",
+      "purpose": "Kaynak dosya checksum",
+      "expected": "İki arşiv Aşama 05 ile aynı",
+      "observed": {
+        "data/SonLokma_Web_Veri_Seti.json": "7483d5eb48b6833485b862e828643cd29b007754bc9938dad79990e69829f5db",
+        "data/SonLokma_Askida_Paket_Sentetik_Veri.json": "2e658878c70668381369fc163e0c5a0c4a6c65c8e1da05ffffa09a4964c09d8d"
+      },
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Arşiv sürümünü teyit et."
+    },
+    {
+      "id": "B05",
+      "purpose": "Kalite özeti ve tablo raporu mutabakatı",
+      "expected": "Tüm 50 tablo sayısı eşleşir",
+      "observed": {
+        "campaign_audiences": {
+          "json": 423,
+          "summary": 423,
+          "report": 423
+        }
+      },
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Raporu mevcut JSON sayımlarından güncelle, veri satırını değiştirme."
+    },
+    {
+      "id": "B06",
+      "purpose": "Arşiv eşleme ve FK hedefi",
+      "expected": "Kaynak dizilerinin her satırı eşlenir",
+      "observed": 3352,
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Eksik kanıt için kalite kaydı aç."
+    },
+    {
+      "id": "B07",
+      "purpose": "Arşiv durum ve işlem fiyatı korunumu",
+      "expected": "803 durum, 803 kalem ve 29 legacy ilişki korunur",
+      "observed": {
+        "reservations": 803,
+        "legacy": 29
+      },
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Ham snapshotı koru; askıda efektif fiyat ayrı."
+    },
+    {
+      "id": "B08",
+      "purpose": "Öğrenci ve rezervasyon olası tekrarları",
+      "expected": "Öğrenci eşlemesi ve öğrenci/işletme/açılış/tür kombinasyonu incelendi",
+      "observed": "Aynı kombinasyon tek başına çift kimlik veya sipariş kanıtı değildir.",
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Çarpışma varsa kalem ve paketle birlikte incele."
+    },
+    {
+      "id": "B09",
+      "purpose": "Kuruş ve adet",
+      "expected": "Kuruş tam sayı ve negatif değil; teslim adedi sınır içinde",
+      "observed": "Tüm kuruş alanları ve rezervasyon kalemleri",
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Kaynak değeri koruyarak normalize et."
+    },
+    {
+      "id": "B10",
+      "purpose": "İzinli rezervasyon/destek enumları",
+      "expected": "Yalnız tanımlanmış durum ve tür",
+      "observed": "Rezervasyon ve destek durumları",
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Şema sözlüğündeki enum eşlemesini düzelt."
+    },
+    {
+      "id": "T01",
+      "purpose": "Rezervasyon tarihleri",
+      "expected": "Rezervasyon öğrenci oluşturulduktan, teslim açılıştan sonra",
+      "observed": 2500,
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Kaynak tarihini değiştirme; arşiv kanıtı ve yeni üretim ayrımını kaydet."
+    },
+    {
+      "id": "T02",
+      "purpose": "Kesim ve geçerli gerçekleşme tarihi",
+      "expected": "Tamamlanmış zamanlar ≤ 24 Aralık 12.00 TRT",
+      "observed": {
+        "cutoff": "2026-12-24T12:00:00+03:00",
+        "december": "kısmi"
+      },
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Gelecek planı ve gerçekleşmiş olayı ayır."
+    },
+    {
+      "id": "T03",
+      "purpose": "Yeni işlemlerde doğrulama",
+      "expected": "Rezervasyon anından önce doğrulama var",
+      "observed": 1697,
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Yalnız zamanlı doğrulama kanıtı kullan."
+    },
+    {
+      "id": "T04",
+      "purpose": "Kalem ve işletme bağı",
+      "expected": "Kalem türü, rezervasyon işletmesi, paket işletmesi ve terminal adet tutarlı",
+      "observed": 2500,
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Kalem FK’lerini ve terminal teslim miktarını düzelt."
+    },
+    {
+      "id": "F01",
+      "purpose": "Bağımsız hacim ve komisyon",
+      "expected": "İstenen tutarlar ve rezervasyon düzeyinde özetle eşleşme",
+      "observed": {
+        "gross": 19574300,
+        "fee": 2936154,
+        "businessShare": 16638146,
+        "donations": 2673000,
+        "suspendedFee": 0
+      },
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Standart teslimli kalemden kuruş ve %15 hesapla."
+    },
+    {
+      "id": "F02",
+      "purpose": "Ödeme/promosyon/işlem fiyatı",
+      "expected": "Simüle ödeme = kalem; fiyat farkı promosyon kadar; aktarım yok",
+      "observed": {
+        "payments": 1497,
+        "redemptions": 40,
+        "transfers": 0
+      },
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Ödeme kanıtını ve indirim anlık görüntüsünü ayır."
+    },
+    {
+      "id": "S01",
+      "purpose": "Öğrenci rozet seviyesi",
+      "expected": "800 öğrenci, fiziksel teslim ve dört eşik",
+      "observed": {
+        "yeni-kurtarici": 591,
+        "bilincli-tuketici": 105,
+        "dayanisma-dostu": 36,
+        "sonlokma-elcisi": 68
+      },
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Rozeti ücretli işlem sayısı yerine fiziksel teslimle üret."
+    },
+    {
+      "id": "S02",
+      "purpose": "Ücretli RFM ve 60 gün pasiflik",
+      "expected": "RFM, yaşam döngüsü ve rozet ayrıdır",
+      "observed": {
+        "noPaid": 289,
+        "inactive": 356
+      },
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Dinamik kesim ve geçerli ücretli teslimleri kullan."
+    },
+    {
+      "id": "S03",
+      "purpose": "Rozet değişim zamanı",
+      "expected": "Tarihli olay aynı teslimde ve doğru eşikte",
+      "observed": 238,
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Ara teslimleri tarih ve ID ile izlenebilir tut; geçmiş tarih uydurma."
+    },
+    {
+      "id": "I01",
+      "purpose": "İşletme güveni ve rozet",
+      "expected": "Kaynak baz + tekil hareket; eşikler 97/4,7 ve 94",
+      "observed": {
+        "previous": {
+          "sifir-atik-elcisi": 4,
+          "ogrenci-dostu": 2,
+          "guvenilir-esnaf": 5
+        },
+        "current": {
+          "sifir-atik-elcisi": 1,
+          "ogrenci-dostu": 10
+        }
+      },
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Yalnız hesaplama hatasını düzelt, dağılımı zorla değiştirme."
+    },
+    {
+      "id": "I02",
+      "purpose": "Şikâyet ve tekil telafi",
+      "expected": "Doğrulanmış olay, matris ve bir kez etki",
+      "observed": {
+        "reviews": 26,
+        "moves": 26,
+        "coupons": 26
+      },
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Olay kimliği, kanıt ve telafi matrisi birlikte uygulanır."
+    },
+    {
+      "id": "A01",
+      "purpose": "Askıda fiyat ve komisyon",
+      "expected": "Askıda efektif fiyat sıfır ve satış dışında",
+      "observed": {
+        "items": 294,
+        "legacyPositive": 29
+      },
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Ham fiyat korunur, normalize öğrenci tutarı 0 olur."
+    },
+    {
+      "id": "A02",
+      "purpose": "Tahsis anı uygunluğu ve kaynağı",
+      "expected": "8 fiziksel teslim ve doğrulama; öğrenci isteği, manuel atama yok",
+      "observed": {
+        "new": 182,
+        "legacyUnverified": 35
+      },
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Etkin kural ve istek bağını aynı anda doğrula."
+    },
+    {
+      "id": "A03",
+      "purpose": "Tarihsel 29 askıda bağı",
+      "expected": "Geçmiş uygunluk doğrulanamaz ve yeni kayıt sayılmaz",
+      "observed": {
+        "legacy": 29,
+        "below8": 28,
+        "extraSourceCounterOnly": 83
+      },
+      "affected": 29,
+      "sampleIds": [
+        "db84d932-dbfc-4459-839b-b477d12868e6",
+        "37367622-4c0f-4fbf-8a14-63e260dd32e8",
+        "e344e37b-5941-4538-88cc-a5f5de8ec886",
+        "ffb79e30-ff40-49e6-889e-4931f6062356",
+        "efd5c476-3a29-448d-875a-4cc0549949d0"
+      ],
+      "status": "WARNING",
+      "resolution": "Tarihsel eksikliği etiketle. Yeni üretim kontrollerine arşiv anlık görüntüsü taşınmaz."
+    },
+    {
+      "id": "A04",
+      "purpose": "Birim ve aktif tahsis tekilliği",
+      "expected": "Doğru paket, sıralı aralık ve en fazla tek etkin/teslimli birim",
+      "observed": {
+        "units": 306,
+        "allocations": 300
+      },
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Birimin işlem geçmişi ve aktarım olaylarını doğrula."
+    },
+    {
+      "id": "A05",
+      "purpose": "Yeniden yayın tek ödeme",
+      "expected": "Gelmedi sonrası uygun pencere/kanıt ve tek katkı ödemesi",
+      "observed": 12,
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Önceki tahsis ve orijinal ödeme bağı korunur."
+    },
+    {
+      "id": "A06",
+      "purpose": "Gönüllü pasifleşme",
+      "expected": "Son katkı 90 gün, katkısız ayrı",
+      "observed": {
+        "recent": 84,
+        "inactive": 3,
+        "never_contributed": 13
+      },
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Ödeme olayından hesapla."
+    },
+    {
+      "id": "A07",
+      "purpose": "Gerçek eşzamanlı tahsis",
+      "expected": "İki bağımsız istek/oturum yarışında tek kazanan",
+      "observed": "Servis henüz çalışır değil; kısmi benzersiz indeks ve veri durumu bu testi ikame etmez.",
+      "affected": null,
+      "sampleIds": [],
+      "status": "NOT RUN",
+      "resolution": "Uygun ortam veya veri sağlandığında ayrı doğrula."
+    },
+    {
+      "id": "P01",
+      "purpose": "Kampanya aralığı ve hedef/izin",
+      "expected": "Her demo olay kampanya içinde ve etkin izinli hedefe bağlı",
+      "observed": {
+        "audiences": 423,
+        "raw": 69
+      },
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "İzin ve hedef zamanını kaydet."
+    },
+    {
+      "id": "P02",
+      "purpose": "Kanal ve olay sırası",
+      "expected": "E-posta açılma öncesi gönderim; tıklama öncesi erişim; uygulama erişimi öncesi gösterim",
+      "observed": 1731,
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Her kanala uygun temas dizisi ve ilişki anahtarı kullan."
+    },
+    {
+      "id": "P03",
+      "purpose": "Atıf ve 168 saat",
+      "expected": "Tek geçerli standart dönüşüm; zaman sırası ve güncel izin kanıtı",
+      "observed": 111,
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Atfı kanıta ve son tarihe bağla."
+    },
+    {
+      "id": "P04",
+      "purpose": "Kampanya analitiği yeniden hesaplama",
+      "expected": "Dönüşüm, CPA ve ROAS özetle eşleşir; CTR kanal paydası, ROI N/A",
+      "observed": [
+        {
+          "id": "52a92c56-3774-49c6-88ca-4ce88f215d83",
+          "name": "Kampüse İlk Lokma",
+          "channel": "uygulama",
+          "reached": 98,
+          "converted": 28,
+          "acquired": 9,
+          "cost": 64000,
+          "value": 363750,
+          "rate": 0.2857142857142857,
+          "cpa": 7111.111111111111,
+          "roas": 5.68359375,
+          "ctr": 0.8282208588957055,
+          "ctrDenominator": "impression",
+          "roi": null
+        },
+        {
+          "id": "b211dd35-e1b1-425e-81e8-f3273e2d97f8",
+          "name": "Sınav Haftası Lokmaları",
+          "channel": "e-posta",
+          "reached": 76,
+          "converted": 28,
+          "acquired": 0,
+          "cost": 75000,
+          "value": 246500,
+          "rate": 0.3684210526315789,
+          "cpa": null,
+          "roas": 3.2866666666666666,
+          "ctr": 0.8373983739837398,
+          "ctrDenominator": "sent",
+          "roi": null
+        },
+        {
+          "id": "8b2c9513-f70e-434a-84e6-af8c7898dd0d",
+          "name": "Birlikte Daha Az İsraf",
+          "channel": "uygulama",
+          "reached": 111,
+          "converted": 28,
+          "acquired": 0,
+          "cost": 86000,
+          "value": 265050,
+          "rate": 0.25225225225225223,
+          "cpa": null,
+          "roas": 3.0819767441860466,
+          "ctr": 0.8282208588957055,
+          "ctrDenominator": "impression",
+          "roi": null
+        },
+        {
+          "id": "ecf15e42-9492-4837-8301-1d93700bf5c1",
+          "name": "SonLokma’ya Yeniden",
+          "channel": "e-posta",
+          "reached": 94,
+          "converted": 27,
+          "acquired": 15,
+          "cost": 97000,
+          "value": 232000,
+          "rate": 0.2872340425531915,
+          "cpa": 6466.666666666667,
+          "roas": 2.3917525773195876,
+          "ctr": 0.8373983739837398,
+          "ctrDenominator": "sent",
+          "roi": null
+        }
+      ],
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Uygulama CTR gösterim, e-posta tıklama oranı gönderim paydalı olarak etiketlenir."
+    },
+    {
+      "id": "P05",
+      "purpose": "Aynı zamanlı kampanya olayları",
+      "expected": "Kişi/kampanya/tür/zaman düzeyinde potansiyel tekrarlar işaretlenir",
+      "observed": "Bağımsız gösterim/ileti attempt kimliği yok; tekrarın gerçek olay olup olmadığı kanıtlanamıyor.",
+      "affected": 466,
+      "sampleIds": [
+        "d40a102b-3be6-476d-8bf5-94cc5c41c3f6",
+        "47f6f912-eda6-4de3-8be4-f9592cfd9f9c",
+        "872bade5-1db4-4a96-8e73-eb6f6705efbb",
+        "6dfbf47c-60d4-4cb2-8101-b394aaedae71",
+        "f74a296a-b1f0-4e86-8254-04cd371636da"
+      ],
+      "status": "WARNING",
+      "resolution": "Aşama 06A dışında, onaylı sonraki veri revizyonunda olay örneği anahtarı üret; ham 69 olaya dokunma."
+    },
+    {
+      "id": "D01",
+      "purpose": "Destek kimliği ve atama",
+      "expected": "Tam bir ilişki ve varsa ilgili öğrenci/işletme rezervasyonu; demo SUPPORT",
+      "observed": {
+        "tickets": 200,
+        "assignments": 140
+      },
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Arşiv ilişki ve vaka kapsamını doğrula."
+    },
+    {
+      "id": "D02",
+      "purpose": "Destek tarihleri ve geçişler",
+      "expected": "İlk yanıt/çözüm açılıştan sonra, geçerli geçmiş ve nihai durum",
+      "observed": {
+        "statusEvents": 483,
+        "replies": 126
+      },
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Olay zamanlarını ve geçmişi birlikte düzelt."
+    },
+    {
+      "id": "D03",
+      "purpose": "SLA 2/24 ve yanıtsız vade",
+      "expected": "Acil 2 saat, normal 24 saat; çözüm hedefi ayrı",
+      "observed": {
+        "urgent:overdue_unanswered": 7,
+        "normal:on_time": 65,
+        "normal:late": 33,
+        "urgent:on_time": 19,
+        "normal:overdue_unanswered": 7,
+        "urgent:late": 9
+      },
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Vadesi geçip ilk yanıtı olmayanı ayrı ihlal olarak raporla."
+    },
+    {
+      "id": "D04",
+      "purpose": "SLA üretim özetindeki yanıtsız sınıflama",
+      "expected": "Vadesi geçmiş yanıtsızlar N/A ile aynı görünmez",
+      "observed": "Aşama 05 özetinde yanıtsızlar null. Aşama 06 bağımsız kesit, geç kalmış yanıtsızları ayrı sayıyor.",
+      "affected": 14,
+      "sampleIds": [
+        "f5fb7dc3-49d0-4bde-8fbc-8f420cc5ccbd",
+        "8dcc42e4-14cc-4452-828a-d02d9f913311",
+        "780ce437-a2c5-4d13-8aa6-bb6affe6c4ca",
+        "2b6d6948-15e8-4ea3-8cb6-f15c1f0285d3",
+        "25d086b8-8f7f-48f0-86b7-6c2bfc1f4709"
+      ],
+      "status": "WARNING",
+      "resolution": "Aşama 07 hedef kabulünde kesim bazlı SLA dört durumu kullan; Aşama 05 arşiv baytlarını koru."
+    },
+    {
+      "id": "R01",
+      "purpose": "Aylık rapor mutabakatı",
+      "expected": "Rezervasyon/destek/etkileşim sayıları JSON ile aynı",
+      "observed": [
+        {
+          "month": "2026-01",
+          "standard": 81,
+          "suspended": 2,
+          "enrollment": 170,
+          "support": 2,
+          "campaignEvents": 0
+        },
+        {
+          "month": "2026-02",
+          "standard": 151,
+          "suspended": 4,
+          "enrollment": 85,
+          "support": 3,
+          "campaignEvents": 325
+        },
+        {
+          "month": "2026-03",
+          "standard": 194,
+          "suspended": 1,
+          "enrollment": 68,
+          "support": 5,
+          "campaignEvents": 89
+        },
+        {
+          "month": "2026-04",
+          "standard": 229,
+          "suspended": 2,
+          "enrollment": 64,
+          "support": 9,
+          "campaignEvents": 410
+        },
+        {
+          "month": "2026-05",
+          "standard": 196,
+          "suspended": 1,
+          "enrollment": 69,
+          "support": 6,
+          "campaignEvents": 29
+        },
+        {
+          "month": "2026-06",
+          "standard": 250,
+          "suspended": 6,
+          "enrollment": 72,
+          "support": 13,
+          "campaignEvents": 336
+        },
+        {
+          "month": "2026-07",
+          "standard": 201,
+          "suspended": 2,
+          "enrollment": 59,
+          "support": 23,
+          "campaignEvents": 134
+        },
+        {
+          "month": "2026-08",
+          "standard": 230,
+          "suspended": 6,
+          "enrollment": 50,
+          "support": 30,
+          "campaignEvents": 28
+        },
+        {
+          "month": "2026-09",
+          "standard": 240,
+          "suspended": 3,
+          "enrollment": 36,
+          "support": 33,
+          "campaignEvents": 377
+        },
+        {
+          "month": "2026-10",
+          "standard": 198,
+          "suspended": 2,
+          "enrollment": 52,
+          "support": 26,
+          "campaignEvents": 68
+        },
+        {
+          "month": "2026-11",
+          "standard": 101,
+          "suspended": 118,
+          "enrollment": 43,
+          "support": 22,
+          "campaignEvents": 4
+        },
+        {
+          "month": "2026-12",
+          "standard": 135,
+          "suspended": 147,
+          "enrollment": 32,
+          "support": 28,
+          "campaignEvents": 0
+        }
+      ],
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Aylık tabloyu mevcut dosyadan güncelle."
+    },
+    {
+      "id": "R02",
+      "purpose": "Senaryo gerçekçilik işaretleri",
+      "expected": "Dengesiz dönem ve etki kümeleri görünür",
+      "observed": {
+        "monthly": [
+          {
+            "month": "2026-01",
+            "standard": 81,
+            "suspended": 2,
+            "enrollment": 170,
+            "support": 2,
+            "campaignEvents": 0
+          },
+          {
+            "month": "2026-02",
+            "standard": 151,
+            "suspended": 4,
+            "enrollment": 85,
+            "support": 3,
+            "campaignEvents": 325
+          },
+          {
+            "month": "2026-03",
+            "standard": 194,
+            "suspended": 1,
+            "enrollment": 68,
+            "support": 5,
+            "campaignEvents": 89
+          },
+          {
+            "month": "2026-04",
+            "standard": 229,
+            "suspended": 2,
+            "enrollment": 64,
+            "support": 9,
+            "campaignEvents": 410
+          },
+          {
+            "month": "2026-05",
+            "standard": 196,
+            "suspended": 1,
+            "enrollment": 69,
+            "support": 6,
+            "campaignEvents": 29
+          },
+          {
+            "month": "2026-06",
+            "standard": 250,
+            "suspended": 6,
+            "enrollment": 72,
+            "support": 13,
+            "campaignEvents": 336
+          },
+          {
+            "month": "2026-07",
+            "standard": 201,
+            "suspended": 2,
+            "enrollment": 59,
+            "support": 23,
+            "campaignEvents": 134
+          },
+          {
+            "month": "2026-08",
+            "standard": 230,
+            "suspended": 6,
+            "enrollment": 50,
+            "support": 30,
+            "campaignEvents": 28
+          },
+          {
+            "month": "2026-09",
+            "standard": 240,
+            "suspended": 3,
+            "enrollment": 36,
+            "support": 33,
+            "campaignEvents": 377
+          },
+          {
+            "month": "2026-10",
+            "standard": 198,
+            "suspended": 2,
+            "enrollment": 52,
+            "support": 26,
+            "campaignEvents": 68
+          },
+          {
+            "month": "2026-11",
+            "standard": 101,
+            "suspended": 118,
+            "enrollment": 43,
+            "support": 22,
+            "campaignEvents": 4
+          },
+          {
+            "month": "2026-12",
+            "standard": 135,
+            "suspended": 147,
+            "enrollment": 32,
+            "support": 28,
+            "campaignEvents": 0
+          }
+        ],
+        "distribution": {
+          "sifir-atik-elcisi": 1,
+          "ogrenci-dostu": 10
+        }
+      },
+      "affected": 3,
+      "sampleIds": [
+        "Yaz dönemi standart yoğunluğu",
+        "Kasım/Aralık askıda genişlemesi",
+        "İşletme rozet düşüşü"
+      ],
+      "status": "WARNING",
+      "resolution": "Alternatif planı mevcut setten ayrı sözleşme olarak sun, geçmiş veri üretimini tekrarlama."
+    },
+    {
+      "id": "E01",
+      "purpose": "AOV ve iptal oranı",
+      "expected": "Pozitif ücretli işlem paydası ve tüm rezervasyon iptal paydası",
+      "observed": {
+        "paidDeliveries": 1967,
+        "aovKurus": 9951.347229283172,
+        "cancelled": 120,
+        "reservations": 2500,
+        "cancelRate": 0.048
+      },
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Dönem ve tür seçimini etiketle, sıfır paydayı N/A göster."
+    },
+    {
+      "id": "E02",
+      "purpose": "Sentetik kimlik ve iletişim sınırı",
+      "expected": "Doğrulanmış test alanı, canlı kimlik sırları yok",
+      "observed": {
+        "synthetic": true,
+        "volunteers": 100
+      },
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Yalnız ayrılmış test alanı ve kurgusal veri kullan."
+    },
+    {
+      "id": "B11",
+      "purpose": "Şema alan tipi, default ve zorunluluk",
+      "expected": "Tüm JSON satırları PostgreSQL katalog tiplerine uyar",
+      "observed": {
+        "schemaTables": 59,
+        "checkedRows": 32210
+      },
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Şema ve kaynak izdüşümünü birlikte incele."
+    },
+    {
+      "id": "QL01",
+      "purpose": "FK, CHECK, PK, UNIQUE ve kanıt trigger’ları",
+      "expected": "57 tablolu migration ve 50 dolu tablo commit’i başarılı",
+      "observed": {
+        "rows": 32210,
+        "tables": 50
+      },
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Şema ve kaynak izdüşümünü birlikte incele."
+    },
+    {
+      "id": "QL02",
+      "purpose": "Ham tablolardan bağımsız SQL finans",
+      "expected": "Hacim, komisyon, katkı JSON yeniden hesapla eşleşir",
+      "observed": {
+        "gross": "19574300",
+        "fee": "2936154",
+        "donations": "2673000"
+      },
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Şema ve kaynak izdüşümünü birlikte incele."
+    },
+    {
+      "id": "B12",
+      "purpose": "İzole seed tekrarı",
+      "expected": "Yeniden üretim dosyasının SHA-256 özeti aynı",
+      "observed": {
+        "hash": "de006dda112561b6e699d768eeac90118aea0a59e81aa66414da945366937d49"
+      },
+      "affected": 0,
+      "sampleIds": [],
+      "status": "PASS",
+      "resolution": "Aynı sürüm ve parametreleri tekrarla."
+    }
+  ],
+  "checks": {
+    "totals": {
+      "gross": 19574300,
+      "fee": 2936154,
+      "businessShare": 16638146,
+      "donations": 2673000,
+      "suspendedFee": 0
+    },
+    "lifecycle": {
+      "repeat": 284,
+      "active": 511,
+      "inactive": 356,
+      "neverPaid": 289
+    },
+    "financeKpis": {
+      "K01": 19574300,
+      "K02": 2936154,
+      "K03": 511,
+      "K04": 511,
+      "K05": 2509,
+      "K06": 9951.347229283172,
+      "K07": 0.5557729941291585,
+      "K08": 43
+    },
+    "auditBusiness": [
+      {
+        "id": "B001",
+        "dbId": "b9ef38c2-285f-4957-8452-4d990b05cbd3",
+        "name": "KÖRFEZ ARTİZAN FIRIN",
+        "base": 99,
+        "verified": 0,
+        "moves": [],
+        "score": 99,
+        "rating": 4.9,
+        "previous": "sifir-atik-elcisi",
+        "level": "sifir-atik-elcisi"
+      },
+      {
+        "id": "B002",
+        "dbId": "c6018a35-e639-417d-8830-632bef9410a0",
+        "name": "TRAKYA BÖREK VE PİDE SALONU",
+        "base": 91,
+        "verified": 6,
+        "moves": [
+          -5,
+          -3,
+          -4,
+          -3,
+          -2,
+          -3
+        ],
+        "score": 71,
+        "rating": 4.4,
+        "previous": "ogrenci-dostu",
+        "level": "ogrenci-dostu"
+      },
+      {
+        "id": "B003",
+        "dbId": "de58c110-2c55-471a-8662-55dfc210888d",
+        "name": "MARMARA TAŞ FIRIN",
+        "base": 98,
+        "verified": 2,
+        "moves": [
+          -3,
+          -3
+        ],
+        "score": 92,
+        "rating": 4.7,
+        "previous": "sifir-atik-elcisi",
+        "level": "ogrenci-dostu"
+      },
+      {
+        "id": "B004",
+        "dbId": "b34f5e95-1cd0-4e94-8d96-af767f630066",
+        "name": "EGE ESİNTİSİ MEZE EVİ",
+        "base": 97,
+        "verified": 2,
+        "moves": [
+          -4,
+          -2
+        ],
+        "score": 91,
+        "rating": 4.8,
+        "previous": "sifir-atik-elcisi",
+        "level": "ogrenci-dostu"
+      },
+      {
+        "id": "B005",
+        "dbId": "68cda939-5882-4b4d-800c-f4b6177ba449",
+        "name": "BANDIRMA SOFRA EV YEMEKLERİ",
+        "base": 92,
+        "verified": 1,
+        "moves": [
+          -5
+        ],
+        "score": 87,
+        "rating": 4.5,
+        "previous": "ogrenci-dostu",
+        "level": "ogrenci-dostu"
+      },
+      {
+        "id": "B006",
+        "dbId": "1cffa821-0ed4-492e-8c7f-ebe05478e49a",
+        "name": "FİTBİTE KITCHEN BANDIRMA",
+        "base": 95,
+        "verified": 2,
+        "moves": [
+          -5,
+          -5
+        ],
+        "score": 85,
+        "rating": 4.6,
+        "previous": "guvenilir-esnaf",
+        "level": "ogrenci-dostu"
+      },
+      {
+        "id": "B007",
+        "dbId": "c27bd78f-7366-4f73-81f1-618eed4e325b",
+        "name": "CAMPUS CORNER BITE",
+        "base": 96,
+        "verified": 3,
+        "moves": [
+          -2,
+          -5,
+          -4
+        ],
+        "score": 85,
+        "rating": 4.7,
+        "previous": "guvenilir-esnaf",
+        "level": "ogrenci-dostu"
+      },
+      {
+        "id": "B008",
+        "dbId": "de64ba02-6881-4810-887a-c8bb50090f63",
+        "name": "ROAST AND BITE BANDIRMA",
+        "base": 95,
+        "verified": 2,
+        "moves": [
+          -3,
+          -4
+        ],
+        "score": 88,
+        "rating": 4.6,
+        "previous": "guvenilir-esnaf",
+        "level": "ogrenci-dostu"
+      },
+      {
+        "id": "B009",
+        "dbId": "2ae9358e-3472-4ecf-8fa4-eca6c3d99c7d",
+        "name": "TARİHİ BANDIRMA TATLICISI",
+        "base": 94,
+        "verified": 1,
+        "moves": [
+          -5
+        ],
+        "score": 89,
+        "rating": 4.6,
+        "previous": "guvenilir-esnaf",
+        "level": "ogrenci-dostu"
+      },
+      {
+        "id": "B010",
+        "dbId": "39a4cf62-be2a-4087-874e-d095433a7a9d",
+        "name": "ONYEDİ EYLÜL PASTANESİ",
+        "base": 97,
+        "verified": 5,
+        "moves": [
+          -3,
+          -2,
+          -2,
+          -4,
+          -2
+        ],
+        "score": 84,
+        "rating": 4.8,
+        "previous": "sifir-atik-elcisi",
+        "level": "ogrenci-dostu"
+      },
+      {
+        "id": "B011",
+        "dbId": "b71de2f0-2094-4f41-8fda-b1ccb213ac73",
+        "name": "LİMAN COFFEE",
+        "base": 96,
+        "verified": 2,
+        "moves": [
+          -4,
+          -3
+        ],
+        "score": 89,
+        "rating": 4.7,
+        "previous": "guvenilir-esnaf",
+        "level": "ogrenci-dostu"
+      }
+    ],
+    "monthly": [
+      {
+        "month": "2026-01",
+        "standard": 81,
+        "suspended": 2,
+        "enrollment": 170,
+        "support": 2,
+        "campaignEvents": 0
+      },
+      {
+        "month": "2026-02",
+        "standard": 151,
+        "suspended": 4,
+        "enrollment": 85,
+        "support": 3,
+        "campaignEvents": 325
+      },
+      {
+        "month": "2026-03",
+        "standard": 194,
+        "suspended": 1,
+        "enrollment": 68,
+        "support": 5,
+        "campaignEvents": 89
+      },
+      {
+        "month": "2026-04",
+        "standard": 229,
+        "suspended": 2,
+        "enrollment": 64,
+        "support": 9,
+        "campaignEvents": 410
+      },
+      {
+        "month": "2026-05",
+        "standard": 196,
+        "suspended": 1,
+        "enrollment": 69,
+        "support": 6,
+        "campaignEvents": 29
+      },
+      {
+        "month": "2026-06",
+        "standard": 250,
+        "suspended": 6,
+        "enrollment": 72,
+        "support": 13,
+        "campaignEvents": 336
+      },
+      {
+        "month": "2026-07",
+        "standard": 201,
+        "suspended": 2,
+        "enrollment": 59,
+        "support": 23,
+        "campaignEvents": 134
+      },
+      {
+        "month": "2026-08",
+        "standard": 230,
+        "suspended": 6,
+        "enrollment": 50,
+        "support": 30,
+        "campaignEvents": 28
+      },
+      {
+        "month": "2026-09",
+        "standard": 240,
+        "suspended": 3,
+        "enrollment": 36,
+        "support": 33,
+        "campaignEvents": 377
+      },
+      {
+        "month": "2026-10",
+        "standard": 198,
+        "suspended": 2,
+        "enrollment": 52,
+        "support": 26,
+        "campaignEvents": 68
+      },
+      {
+        "month": "2026-11",
+        "standard": 101,
+        "suspended": 118,
+        "enrollment": 43,
+        "support": 22,
+        "campaignEvents": 4
+      },
+      {
+        "month": "2026-12",
+        "standard": 135,
+        "suspended": 147,
+        "enrollment": 32,
+        "support": 28,
+        "campaignEvents": 0
+      }
+    ],
+    "campaignsByMetrics": [
+      {
+        "id": "52a92c56-3774-49c6-88ca-4ce88f215d83",
+        "name": "Kampüse İlk Lokma",
+        "channel": "uygulama",
+        "reached": 98,
+        "converted": 28,
+        "acquired": 9,
+        "cost": 64000,
+        "value": 363750,
+        "rate": 0.2857142857142857,
+        "cpa": 7111.111111111111,
+        "roas": 5.68359375,
+        "ctr": 0.8282208588957055,
+        "ctrDenominator": "impression",
+        "roi": null
+      },
+      {
+        "id": "b211dd35-e1b1-425e-81e8-f3273e2d97f8",
+        "name": "Sınav Haftası Lokmaları",
+        "channel": "e-posta",
+        "reached": 76,
+        "converted": 28,
+        "acquired": 0,
+        "cost": 75000,
+        "value": 246500,
+        "rate": 0.3684210526315789,
+        "cpa": null,
+        "roas": 3.2866666666666666,
+        "ctr": 0.8373983739837398,
+        "ctrDenominator": "sent",
+        "roi": null
+      },
+      {
+        "id": "8b2c9513-f70e-434a-84e6-af8c7898dd0d",
+        "name": "Birlikte Daha Az İsraf",
+        "channel": "uygulama",
+        "reached": 111,
+        "converted": 28,
+        "acquired": 0,
+        "cost": 86000,
+        "value": 265050,
+        "rate": 0.25225225225225223,
+        "cpa": null,
+        "roas": 3.0819767441860466,
+        "ctr": 0.8282208588957055,
+        "ctrDenominator": "impression",
+        "roi": null
+      },
+      {
+        "id": "ecf15e42-9492-4837-8301-1d93700bf5c1",
+        "name": "SonLokma’ya Yeniden",
+        "channel": "e-posta",
+        "reached": 94,
+        "converted": 27,
+        "acquired": 15,
+        "cost": 97000,
+        "value": 232000,
+        "rate": 0.2872340425531915,
+        "cpa": 6466.666666666667,
+        "roas": 2.3917525773195876,
+        "ctr": 0.8373983739837398,
+        "ctrDenominator": "sent",
+        "roi": null
+      }
+    ],
+    "auditedSla": [
+      {
+        "id": "f5fb7dc3-49d0-4bde-8fbc-8f420cc5ccbd",
+        "priority": "urgent",
+        "storedDue": 1797884700000,
+        "due": 1797884700000,
+        "responseHours": null,
+        "state": "overdue_unanswered"
+      },
+      {
+        "id": "c702a0be-af73-4876-8d66-45902984357f",
+        "priority": "normal",
+        "storedDue": 1797787500000,
+        "due": 1797787500000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "4e3c8f4a-391b-4807-8727-caf02d4b7b70",
+        "priority": "normal",
+        "storedDue": 1797762600000,
+        "due": 1797762600000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "efdc8187-72bb-43b0-81b2-b3f184f82b9c",
+        "priority": "normal",
+        "storedDue": 1797701100000,
+        "due": 1797701100000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "ba829a4d-f29d-48ba-8c0b-63b290a45d62",
+        "priority": "urgent",
+        "storedDue": 1797597000000,
+        "due": 1797597000000,
+        "responseHours": 1,
+        "state": "on_time"
+      },
+      {
+        "id": "7712b526-3c5a-4007-8b23-4c0f6ec7e772",
+        "priority": "normal",
+        "storedDue": 1776885300000,
+        "due": 1776885300000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "8cd3085a-bf3e-4e89-886a-a9e66ab8cb5f",
+        "priority": "normal",
+        "storedDue": 1797528300000,
+        "due": 1797528300000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "a4f87ba8-dc24-43e4-899d-0b90946362d5",
+        "priority": "normal",
+        "storedDue": 1797527700000,
+        "due": 1797527700000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "00ef0c80-02e7-4680-87df-7b28b91573e2",
+        "priority": "urgent",
+        "storedDue": 1797362700000,
+        "due": 1797362700000,
+        "responseHours": 1,
+        "state": "on_time"
+      },
+      {
+        "id": "ef162979-5b8f-4342-819a-c56623ebf2eb",
+        "priority": "normal",
+        "storedDue": 1787992200000,
+        "due": 1787992200000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "8dcc42e4-14cc-4452-828a-d02d9f913311",
+        "priority": "normal",
+        "storedDue": 1797355500000,
+        "due": 1797355500000,
+        "responseHours": null,
+        "state": "overdue_unanswered"
+      },
+      {
+        "id": "9062d324-0212-45f5-8b9e-910d23823511",
+        "priority": "normal",
+        "storedDue": 1797271200000,
+        "due": 1797271200000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "19208dcf-f1ca-4326-89a0-ff4a3ef70c42",
+        "priority": "urgent",
+        "storedDue": 1797186300000,
+        "due": 1797186300000,
+        "responseHours": 4,
+        "state": "late"
+      },
+      {
+        "id": "0628341a-1255-408b-8d7f-1d0dadfb8b7f",
+        "priority": "normal",
+        "storedDue": 1796919900000,
+        "due": 1796919900000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "13a12168-2354-41b8-876f-044f5fd010f1",
+        "priority": "normal",
+        "storedDue": 1797099900000,
+        "due": 1797099900000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "466e4304-9109-45ed-8698-f255f0142f17",
+        "priority": "normal",
+        "storedDue": 1797096300000,
+        "due": 1797096300000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "a4e8100d-bf1e-4ba7-80c5-29cb59f8edf6",
+        "priority": "urgent",
+        "storedDue": 1796930700000,
+        "due": 1796930700000,
+        "responseHours": 1,
+        "state": "on_time"
+      },
+      {
+        "id": "701599da-9586-4643-87d0-4528f7204436",
+        "priority": "normal",
+        "storedDue": 1796664300000,
+        "due": 1796664300000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "e1d75530-273e-4898-83e2-40f8cfcd4648",
+        "priority": "normal",
+        "storedDue": 1796923500000,
+        "due": 1796923500000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "9586bd2a-baa6-4f2c-8303-947291111411",
+        "priority": "normal",
+        "storedDue": 1796840700000,
+        "due": 1796840700000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "780ce437-a2c5-4d13-8aa6-bb6affe6c4ca",
+        "priority": "urgent",
+        "storedDue": 1796757900000,
+        "due": 1796757900000,
+        "responseHours": null,
+        "state": "overdue_unanswered"
+      },
+      {
+        "id": "1cb6045d-5983-4484-877a-6e0cd9221ee5",
+        "priority": "normal",
+        "storedDue": 1769188500000,
+        "due": 1769188500000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "4a45380a-6a1a-40f6-8c6c-ad91b2b5c646",
+        "priority": "normal",
+        "storedDue": 1796747100000,
+        "due": 1796747100000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "978746e2-0459-493d-8e03-02fef00ecb78",
+        "priority": "normal",
+        "storedDue": 1796664300000,
+        "due": 1796664300000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "55a7c8cb-991b-49e3-8460-a532d5049a40",
+        "priority": "urgent",
+        "storedDue": 1796498700000,
+        "due": 1796498700000,
+        "responseHours": 4,
+        "state": "late"
+      },
+      {
+        "id": "86502b40-5a53-41cd-83f0-cb4096abe92f",
+        "priority": "normal",
+        "storedDue": 1795786200000,
+        "due": 1795786200000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "056307ff-2c9c-4746-821c-104076e33009",
+        "priority": "normal",
+        "storedDue": 1796493600000,
+        "due": 1796493600000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "b7238159-0613-4c14-8564-1d309a15c33b",
+        "priority": "normal",
+        "storedDue": 1796487900000,
+        "due": 1796487900000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "fd1f4e3d-9417-4aee-80f9-76427e15c377",
+        "priority": "urgent",
+        "storedDue": 1796325900000,
+        "due": 1796325900000,
+        "responseHours": 1,
+        "state": "on_time"
+      },
+      {
+        "id": "abbf1cef-5665-4779-8687-2f70893f7e18",
+        "priority": "normal",
+        "storedDue": 1795713900000,
+        "due": 1795713900000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "2b6d6948-15e8-4ea3-8cb6-f15c1f0285d3",
+        "priority": "normal",
+        "storedDue": 1796283000000,
+        "due": 1796283000000,
+        "responseHours": null,
+        "state": "overdue_unanswered"
+      },
+      {
+        "id": "e22f5a5f-7053-4a1f-8313-674ad676ad36",
+        "priority": "normal",
+        "storedDue": 1796228700000,
+        "due": 1796228700000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "04f270c8-2df4-4fd7-859b-e8b766a90300",
+        "priority": "urgent",
+        "storedDue": 1796063100000,
+        "due": 1796063100000,
+        "responseHours": 1,
+        "state": "on_time"
+      },
+      {
+        "id": "25ca1a54-e7ed-4a46-8cb4-ca9fa7474ec8",
+        "priority": "normal",
+        "storedDue": 1795454700000,
+        "due": 1795454700000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "03cac964-b926-4ec5-89b6-8ba9a6afbcc1",
+        "priority": "normal",
+        "storedDue": 1795975200000,
+        "due": 1795975200000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "3129370e-cf1a-4c3d-8b52-efe42ebc7fe6",
+        "priority": "normal",
+        "storedDue": 1795973100000,
+        "due": 1795973100000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "bfb6e425-516b-4fa7-81e3-2f6adea1f963",
+        "priority": "urgent",
+        "storedDue": 1795807500000,
+        "due": 1795807500000,
+        "responseHours": 4,
+        "state": "late"
+      },
+      {
+        "id": "9ab7b910-47dc-4e6d-8aac-c22e4df028f5",
+        "priority": "normal",
+        "storedDue": 1790190900000,
+        "due": 1790190900000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "e9bbeb45-f600-41a2-8472-201758c64136",
+        "priority": "normal",
+        "storedDue": 1795786200000,
+        "due": 1795786200000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "173a6302-9f7b-4487-88a1-feb81e9eee04",
+        "priority": "normal",
+        "storedDue": 1795713900000,
+        "due": 1795713900000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "25d086b8-8f7f-48f0-86b7-6c2bfc1f4709",
+        "priority": "urgent",
+        "storedDue": 1795631100000,
+        "due": 1795631100000,
+        "responseHours": null,
+        "state": "overdue_unanswered"
+      },
+      {
+        "id": "b2325c7a-6d76-4c74-807c-6b3564bf4132",
+        "priority": "normal",
+        "storedDue": 1789633800000,
+        "due": 1789633800000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "16ca3248-1430-40ae-89c9-b059f8b721f7",
+        "priority": "normal",
+        "storedDue": 1795541100000,
+        "due": 1795541100000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "d3e56ae1-7a24-4cd9-8e8b-cbbf8db241b1",
+        "priority": "normal",
+        "storedDue": 1795541100000,
+        "due": 1795541100000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "fad90ed9-e2bc-46fc-8394-f2ed10e7a5f2",
+        "priority": "urgent",
+        "storedDue": 1795379100000,
+        "due": 1795379100000,
+        "responseHours": 1,
+        "state": "on_time"
+      },
+      {
+        "id": "219e8edb-7896-477a-84da-1d507499052d",
+        "priority": "normal",
+        "storedDue": 1792088700000,
+        "due": 1792088700000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "ad2101f0-c29a-4569-810f-9347e43f445c",
+        "priority": "normal",
+        "storedDue": 1795454700000,
+        "due": 1795454700000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "947a7bb7-18f4-4b9b-84f4-f8e571550c4a",
+        "priority": "normal",
+        "storedDue": 1795370400000,
+        "due": 1795370400000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "69ac6917-eef6-4a18-8b9d-a55c2b26eb15",
+        "priority": "urgent",
+        "storedDue": 1795119900000,
+        "due": 1795119900000,
+        "responseHours": 4,
+        "state": "late"
+      },
+      {
+        "id": "1760b06d-69aa-4783-8e8a-b403c50b7319",
+        "priority": "normal",
+        "storedDue": 1791307500000,
+        "due": 1791307500000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "8265e6cd-39fc-445c-8f9e-c3b74df5486a",
+        "priority": "normal",
+        "storedDue": 1794932700000,
+        "due": 1794932700000,
+        "responseHours": null,
+        "state": "overdue_unanswered"
+      },
+      {
+        "id": "d6509b01-abfd-4b36-8c02-ad2e43429637",
+        "priority": "normal",
+        "storedDue": 1794677100000,
+        "due": 1794677100000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "8c34bba5-73c4-4dd3-8194-9dcdd7b6badd",
+        "priority": "urgent",
+        "storedDue": 1794396600000,
+        "due": 1794396600000,
+        "responseHours": 1,
+        "state": "on_time"
+      },
+      {
+        "id": "79a6980a-c89f-45f6-8762-0bbce3212c9a",
+        "priority": "normal",
+        "storedDue": 1776366900000,
+        "due": 1776366900000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "86fa5b0f-0084-47d3-8448-e34d099af77a",
+        "priority": "normal",
+        "storedDue": 1794061800000,
+        "due": 1794061800000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "25d7b209-c75c-4516-859f-63d18cfbc4a5",
+        "priority": "normal",
+        "storedDue": 1793809500000,
+        "due": 1793809500000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "05da1f74-b236-42e1-8c37-bb2c0cff5977",
+        "priority": "urgent",
+        "storedDue": 1793471100000,
+        "due": 1793471100000,
+        "responseHours": 1,
+        "state": "on_time"
+      },
+      {
+        "id": "34bf350a-24f1-4b6e-84d6-a112fd4744ff",
+        "priority": "normal",
+        "storedDue": 1793204700000,
+        "due": 1793204700000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "38714e7c-8aab-4ae8-8c7b-7cb08f54d289",
+        "priority": "normal",
+        "storedDue": 1793034000000,
+        "due": 1793034000000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "39007f1d-348e-4a39-8129-43bc2da1245b",
+        "priority": "normal",
+        "storedDue": 1792862700000,
+        "due": 1792862700000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "44bd313d-b242-4ce3-8267-ab4636fea00e",
+        "priority": "urgent",
+        "storedDue": 1792351500000,
+        "due": 1792351500000,
+        "responseHours": null,
+        "state": "overdue_unanswered"
+      },
+      {
+        "id": "b26839fd-edd1-4ed8-833b-76708de2a3dc",
+        "priority": "normal",
+        "storedDue": 1789057500000,
+        "due": 1789057500000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "8427929c-80a1-4640-87a9-d4f512a3fdce",
+        "priority": "normal",
+        "storedDue": 1792157400000,
+        "due": 1792157400000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "9c0253bc-7e4d-4142-8bea-ab4dc928c73c",
+        "priority": "normal",
+        "storedDue": 1792085100000,
+        "due": 1792085100000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "f8f1c3a5-89e7-4484-88c8-39e5f7912515",
+        "priority": "urgent",
+        "storedDue": 1791750300000,
+        "due": 1791750300000,
+        "responseHours": 1,
+        "state": "on_time"
+      },
+      {
+        "id": "39ac8c1a-cfb2-44d3-847d-6468004e43bb",
+        "priority": "normal",
+        "storedDue": 1788719100000,
+        "due": 1788719100000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "f163e596-4b1d-4da4-86cc-7737a939932d",
+        "priority": "normal",
+        "storedDue": 1791653100000,
+        "due": 1791653100000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "1838277e-18b1-4ca2-831c-480057ac4bb8",
+        "priority": "normal",
+        "storedDue": 1791563100000,
+        "due": 1791563100000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "c11fe816-a924-47f9-8359-71ee0c298c81",
+        "priority": "urgent",
+        "storedDue": 1791228300000,
+        "due": 1791228300000,
+        "responseHours": 1,
+        "state": "on_time"
+      },
+      {
+        "id": "944632a7-1205-4a9d-8aab-ad28ae9db52b",
+        "priority": "normal",
+        "storedDue": 1790356500000,
+        "due": 1790356500000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "20f44b5d-2f35-44f3-85cc-e48edb94a6fd",
+        "priority": "normal",
+        "storedDue": 1791131100000,
+        "due": 1791131100000,
+        "responseHours": null,
+        "state": "overdue_unanswered"
+      },
+      {
+        "id": "d3ea72a9-5a01-4a4b-8197-080ee06db529",
+        "priority": "normal",
+        "storedDue": 1791016200000,
+        "due": 1791016200000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "b40f5b4e-36eb-424b-8e14-919a478a628a",
+        "priority": "urgent",
+        "storedDue": 1790796300000,
+        "due": 1790796300000,
+        "responseHours": 4,
+        "state": "late"
+      },
+      {
+        "id": "6b4d0468-2afb-4609-8b5c-abed0be32893",
+        "priority": "normal",
+        "storedDue": 1790065800000,
+        "due": 1790065800000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "dbe20b95-1327-422c-80d1-632a229aecfb",
+        "priority": "normal",
+        "storedDue": 1790584200000,
+        "due": 1790584200000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "57578f04-3395-467d-857e-b23c74bba9b7",
+        "priority": "normal",
+        "storedDue": 1790529900000,
+        "due": 1790529900000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "1a8738a1-0823-485e-83fe-c0686d6869c4",
+        "priority": "urgent",
+        "storedDue": 1790249400000,
+        "due": 1790249400000,
+        "responseHours": 1,
+        "state": "on_time"
+      },
+      {
+        "id": "e32041e9-15a0-460c-8c68-6c1596389810",
+        "priority": "normal",
+        "storedDue": 1787246700000,
+        "due": 1787246700000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "ccbf5d94-6ca0-4edc-8bf8-51fda402c4e4",
+        "priority": "normal",
+        "storedDue": 1790011500000,
+        "due": 1790011500000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "3b9a51d6-9f58-48c1-8978-8a14d6b1fb18",
+        "priority": "normal",
+        "storedDue": 1789925100000,
+        "due": 1789925100000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "27f04b9f-b051-4ca5-8dc0-e65c776c22f7",
+        "priority": "urgent",
+        "storedDue": 1789590300000,
+        "due": 1789590300000,
+        "responseHours": null,
+        "state": "overdue_unanswered"
+      },
+      {
+        "id": "d3f4a6ee-5e75-4568-8b87-8e7f1d6bc84b",
+        "priority": "normal",
+        "storedDue": 1786817700000,
+        "due": 1786817700000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "ea7c20eb-1895-46e5-89ab-9129fd624ec2",
+        "priority": "normal",
+        "storedDue": 1789151100000,
+        "due": 1789151100000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "3e339963-0769-4e31-809b-bd7cf28d0c0c",
+        "priority": "normal",
+        "storedDue": 1789064700000,
+        "due": 1789064700000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "910fba82-96cc-422c-858c-91b64d523a12",
+        "priority": "urgent",
+        "storedDue": 1788978300000,
+        "due": 1788978300000,
+        "responseHours": 4,
+        "state": "late"
+      },
+      {
+        "id": "56fcd22d-b9f3-4f7b-8406-afdffddc1f39",
+        "priority": "normal",
+        "storedDue": 1770578100000,
+        "due": 1770578100000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "87f37af3-3272-4a75-82a0-4a527bc5c6b0",
+        "priority": "normal",
+        "storedDue": 1788891900000,
+        "due": 1788891900000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "f54edcfe-97c2-40e2-8c58-0a954d3af99f",
+        "priority": "normal",
+        "storedDue": 1788884700000,
+        "due": 1788884700000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "2dc6d79a-f212-4198-8022-12e865386420",
+        "priority": "urgent",
+        "storedDue": 1788719100000,
+        "due": 1788719100000,
+        "responseHours": 1,
+        "state": "on_time"
+      },
+      {
+        "id": "6ed4e945-e7f6-42fa-80dc-8c510381ed27",
+        "priority": "normal",
+        "storedDue": 1795516200000,
+        "due": 1795516200000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "020a8157-1b64-42d3-81d0-d64191c25f42",
+        "priority": "normal",
+        "storedDue": 1788629100000,
+        "due": 1788629100000,
+        "responseHours": null,
+        "state": "overdue_unanswered"
+      },
+      {
+        "id": "da19de78-c8a3-4ade-890f-3ccee5d034a8",
+        "priority": "normal",
+        "storedDue": 1788542700000,
+        "due": 1788542700000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "cf83f05a-b8a6-4783-8259-444b2da3c49c",
+        "priority": "urgent",
+        "storedDue": 1788380700000,
+        "due": 1788380700000,
+        "responseHours": 1,
+        "state": "on_time"
+      },
+      {
+        "id": "25142e2a-717a-4718-8bd6-10dda314466b",
+        "priority": "normal",
+        "storedDue": 1785086700000,
+        "due": 1785086700000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "38916d73-1a2a-4bca-850a-4c11a6ec8d35",
+        "priority": "normal",
+        "storedDue": 1788366300000,
+        "due": 1788366300000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "e7b47b39-1fe1-4cff-80d1-8399d5106f9d",
+        "priority": "normal",
+        "storedDue": 1788283500000,
+        "due": 1788283500000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "9e3849e4-bca9-4c47-8f42-a6e76be96e3c",
+        "priority": "urgent",
+        "storedDue": 1788033600000,
+        "due": 1788033600000,
+        "responseHours": 4,
+        "state": "late"
+      },
+      {
+        "id": "a556c01b-e37d-4983-8d31-5d688077bca8",
+        "priority": "normal",
+        "storedDue": 1783959900000,
+        "due": 1783959900000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "f4f3365b-e69f-44fd-853d-d07844c35e45",
+        "priority": "normal",
+        "storedDue": 1787768700000,
+        "due": 1787768700000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "1005a3af-5ff9-47d4-8e45-56f8beb27092",
+        "priority": "normal",
+        "storedDue": 1787664600000,
+        "due": 1787664600000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "f7446d33-725d-4335-8367-becc26644bc2",
+        "priority": "urgent",
+        "storedDue": 1787426700000,
+        "due": 1787426700000,
+        "responseHours": null,
+        "state": "overdue_unanswered"
+      },
+      {
+        "id": "f297695a-f249-4997-8762-6661216fa102",
+        "priority": "normal",
+        "storedDue": 1786817700000,
+        "due": 1786817700000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "84054a9b-f85c-47ee-802c-06d2bcc34f19",
+        "priority": "normal",
+        "storedDue": 1787336700000,
+        "due": 1787336700000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "d4e6a5fb-81df-4ad4-8bfd-412104962130",
+        "priority": "normal",
+        "storedDue": 1787331600000,
+        "due": 1787331600000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "d535cac8-ca6d-48c2-88f1-6efc50709edc",
+        "priority": "urgent",
+        "storedDue": 1787167500000,
+        "due": 1787167500000,
+        "responseHours": 1,
+        "state": "on_time"
+      },
+      {
+        "id": "dc872993-164b-4792-8aa9-dde4e7c0876d",
+        "priority": "normal",
+        "storedDue": 1776591000000,
+        "due": 1776591000000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "1b7f0a14-ddd5-4bba-855c-3df633ac66c1",
+        "priority": "normal",
+        "storedDue": 1787077500000,
+        "due": 1787077500000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "519bc461-1b57-4da5-875b-8ce465c8a922",
+        "priority": "normal",
+        "storedDue": 1786991100000,
+        "due": 1786991100000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "e15c758e-2374-4dcd-8696-49483da90ab7",
+        "priority": "urgent",
+        "storedDue": 1786821900000,
+        "due": 1786821900000,
+        "responseHours": 4,
+        "state": "late"
+      },
+      {
+        "id": "db2a8a20-f700-419d-80eb-7b6eb8d50f73",
+        "priority": "normal",
+        "storedDue": 1782231900000,
+        "due": 1782231900000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "f83ea520-984d-47bb-806f-ba7e30cec9c8",
+        "priority": "normal",
+        "storedDue": 1786731900000,
+        "due": 1786731900000,
+        "responseHours": null,
+        "state": "overdue_unanswered"
+      },
+      {
+        "id": "f3958f2d-d7b0-4470-87ee-75b097f58e41",
+        "priority": "normal",
+        "storedDue": 1786641900000,
+        "due": 1786641900000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "1a2b1773-147b-4371-893c-ef5924cd0e19",
+        "priority": "urgent",
+        "storedDue": 1785788700000,
+        "due": 1785788700000,
+        "responseHours": 1,
+        "state": "on_time"
+      },
+      {
+        "id": "85471349-bfe9-4a66-8b89-25e16bf1915d",
+        "priority": "normal",
+        "storedDue": 1781807100000,
+        "due": 1781807100000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "c23fd620-2775-41b6-8050-65aa537ab333",
+        "priority": "normal",
+        "storedDue": 1785781500000,
+        "due": 1785781500000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "21602fd3-d82d-4c03-8f0d-83affd4d395d",
+        "priority": "normal",
+        "storedDue": 1785695100000,
+        "due": 1785695100000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "f7580b2a-0597-4f93-87ff-68be35e5035e",
+        "priority": "urgent",
+        "storedDue": 1785612300000,
+        "due": 1785612300000,
+        "responseHours": 1,
+        "state": "on_time"
+      },
+      {
+        "id": "701c061c-3cd8-45c7-8578-37a0812ea7c9",
+        "priority": "normal",
+        "storedDue": 1791573300000,
+        "due": 1791573300000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "7fdcf57a-6545-413e-8f5c-42c72de927b2",
+        "priority": "normal",
+        "storedDue": 1785515100000,
+        "due": 1785515100000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "225ba31c-6b38-409e-8983-c38301c686a0",
+        "priority": "normal",
+        "storedDue": 1785432300000,
+        "due": 1785432300000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "3a93c8f1-e611-4e94-822a-9dc3b067e22a",
+        "priority": "urgent",
+        "storedDue": 1785183900000,
+        "due": 1785183900000,
+        "responseHours": null,
+        "state": "overdue_unanswered"
+      },
+      {
+        "id": "d201eb76-f375-4ab2-8b26-3bf09f239506",
+        "priority": "normal",
+        "storedDue": 1793111400000,
+        "due": 1793111400000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "46d738fe-072e-4fd7-8b1c-9c465abef820",
+        "priority": "normal",
+        "storedDue": 1784651100000,
+        "due": 1784651100000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "59829dd6-d6a3-4722-8062-d1bb16d83d61",
+        "priority": "normal",
+        "storedDue": 1784222700000,
+        "due": 1784222700000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "94807a39-d981-45db-83e2-5d6a14f464a2",
+        "priority": "urgent",
+        "storedDue": 1784057100000,
+        "due": 1784057100000,
+        "responseHours": 1,
+        "state": "on_time"
+      },
+      {
+        "id": "eef7aaa5-6d64-446f-80eb-df0d7bfd391b",
+        "priority": "normal",
+        "storedDue": 1779297900000,
+        "due": 1779297900000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "0ebc56ae-034e-43b9-81c1-ef77be8c89c6",
+        "priority": "normal",
+        "storedDue": 1783967100000,
+        "due": 1783967100000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "6f609070-3865-44ac-880c-014ba7bf1a37",
+        "priority": "normal",
+        "storedDue": 1783877100000,
+        "due": 1783877100000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "7d0ee4a8-3ac3-4c94-8ba0-2992a6031e4d",
+        "priority": "urgent",
+        "storedDue": 1783715100000,
+        "due": 1783715100000,
+        "responseHours": 1,
+        "state": "on_time"
+      },
+      {
+        "id": "31d10ebf-6197-490a-8f1e-6127d0a07e31",
+        "priority": "normal",
+        "storedDue": 1778862300000,
+        "due": 1778862300000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "7ba93175-e03f-4dd7-8f42-d0f05b0818af",
+        "priority": "normal",
+        "storedDue": 1783621500000,
+        "due": 1783621500000,
+        "responseHours": null,
+        "state": "overdue_unanswered"
+      },
+      {
+        "id": "394ed843-21c3-4a7d-80ad-1815bbf10299",
+        "priority": "normal",
+        "storedDue": 1783617900000,
+        "due": 1783617900000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "1234929b-5aa4-40f7-8789-db0cf0aec6bb",
+        "priority": "urgent",
+        "storedDue": 1783455900000,
+        "due": 1783455900000,
+        "responseHours": 4,
+        "state": "late"
+      },
+      {
+        "id": "419fd30e-b437-4a8b-8220-543ac9d7868d",
+        "priority": "normal",
+        "storedDue": 1783448700000,
+        "due": 1783448700000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "6e26519c-cc57-4c44-8f01-1ea124d4b387",
+        "priority": "normal",
+        "storedDue": 1782584700000,
+        "due": 1782584700000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "26a92803-b414-4b02-8c13-85ca7de9a543",
+        "priority": "normal",
+        "storedDue": 1782581100000,
+        "due": 1782581100000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "aea76ed4-5ec0-4c73-8b08-a862587cdbf4",
+        "priority": "urgent",
+        "storedDue": 1782411900000,
+        "due": 1782411900000,
+        "responseHours": 1,
+        "state": "on_time"
+      },
+      {
+        "id": "ab43e31e-fb2f-46e0-8c0a-69d60776b39f",
+        "priority": "normal",
+        "storedDue": 1797071400000,
+        "due": 1797071400000,
+        "responseHours": 7,
+        "state": "on_time"
+      },
+      {
+        "id": "42111628-164d-499c-8118-f5083c0ec0ec",
+        "priority": "normal",
+        "storedDue": 1782321900000,
+        "due": 1782321900000,
+        "responseHours": 30,
+        "state": "late"
+      },
+      {
+        "id": "001a0465-3688-4950-8521-ae4600d08ae3",
+        "priority": "normal",
+        "storedDue": 1782238500000,
+        "due": 1782238500000,
+        "responseHours": 7,
+        "state": "on_time"
+      }
+    ],
+    "hashes": {
+      "fileSha256": "de006dda112561b6e699d768eeac90118aea0a59e81aa66414da945366937d49",
+      "logicalFingerprint": "cdf0e1c3e3df7df27975baf52747d6f511a1c42111a48bfc8b90cfd0d40bfe0c"
+    },
+    "counts": {
+      "source_batches": 3,
+      "rule_versions": 6,
+      "businesses": 11,
+      "source_id_map": 3352,
+      "business_badge_history": 22,
+      "packages": 11,
+      "package_contents": 31,
+      "package_price_history": 11,
+      "students": 800,
+      "student_verification_events": 800,
+      "student_badge_history": 478,
+      "communication_consents": 1600,
+      "consent_events": 1600,
+      "volunteers": 100,
+      "volunteer_verification_events": 100,
+      "reservations": 2500,
+      "reservation_status_events": 4975,
+      "reservation_items": 2500,
+      "data_quality_issues": 31,
+      "suspended_contributions": 300,
+      "contribution_payment_records": 300,
+      "suspended_package_units": 306,
+      "suspended_package_allocations": 300,
+      "suspended_package_events": 1496,
+      "customer_interactions": 800,
+      "support_tickets": 200,
+      "support_status_events": 483,
+      "campaigns": 8,
+      "campaign_events": 1800,
+      "roles": 3,
+      "staff_profiles": 6,
+      "staff_roles": 6,
+      "support_sla_policies": 2,
+      "student_activity_events": 1054,
+      "pickup_windows": 1707,
+      "daily_package_availability": 1707,
+      "payment_records": 1497,
+      "allocation_requests": 182,
+      "campaign_costs": 4,
+      "promotion_codes": 4,
+      "campaign_audiences": 423,
+      "campaign_attributions": 111,
+      "promotion_redemptions": 40,
+      "support_assignments": 140,
+      "support_sla_commitments": 140,
+      "support_messages": 126,
+      "complaint_reviews": 26,
+      "business_trust_events": 26,
+      "compensation_coupons": 26,
+      "satisfaction_responses": 56
+    }
+  },
+  "countsByStatus": {
+    "PASS": 40,
+    "WARNING": 4,
+    "NOT RUN": 1
+  }
+}

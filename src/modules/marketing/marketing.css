@@ -1,0 +1,71 @@
+.market-context,.market-actions,.market-panel>header,.market-axis{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.market-context{justify-content:flex-start;margin-block:12px 20px}
+.market-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.market-kpi h2,.market-panel h2{margin:0}
+.market-kpi strong{display:block;margin-top:8px;font-size:var(--type-kpi-size,1.75rem);font-variant-numeric:tabular-nums}
+.market-kpi[data-lead=true]{background:var(--plum);color:white}
+.market-panel{grid-column:span 6;min-width:0}
+.market-rank-panel{grid-column:span 7}
+.market-rank-panel+section{grid-column:span 5}
+.market-opportunities{grid-column:1/-1}
+.market-select,.market-form label{display:grid;gap:4px}
+.market-select select,.market-form input,.market-form textarea,.market-form select{font:inherit;max-width:100%;min-height:40px;border:1px solid #a78a9d;border-radius:8px;background:white;padding:6px 10px;color:var(--plum)}
+.market-rank,.market-funnel{display:grid;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.market-rank button,.market-funnel button,.market-channels button,.market-opportunity-grid button{font:inherit;text-align:left;cursor:pointer;color:var(--plum);border:1px solid #e1cdd9;border-radius:10px;background:white;padding:8px 12px;display:grid;gap:4px;width:100%;min-height:44px}
+.market-rank button,.market-funnel button{grid-template-columns:minmax(0,1fr) auto}
+.market-rank button>i,.market-funnel button>b{grid-column:1/-1;display:block;height:5px;background:#efe4ed;border-radius:5px}
+.market-rank i b,.market-funnel button>b{display:block;height:100%;min-height:5px;background:#714466;border-radius:5px}
+.market-rank small{grid-column:1/-1}
+.market-channels,.market-opportunity-grid,.market-form,.market-distributions,.market-plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-block:12px}
+.market-funnel button[aria-pressed=true],.market-channels button[aria-pressed=true],.market-rank button:hover,.market-opportunity-grid button:hover{background:#fff4e8;border-color:var(--plum)}
+.market-scatter{width:100%;display:block;overflow:visible}
+.market-scatter line{stroke:#dbc9d5}
+.market-scatter text{fill:#4a2848;font:12px sans-serif}
+.market-scatter circle{fill:#714466;stroke:white;cursor:pointer}
+.market-scatter circle[data-channel=e-posta]{fill:#c4422a}
+.market-scatter circle:focus,.market-scatter circle:hover{stroke:#251424;stroke-width:3px}
+.market-scroll{overflow:auto}
+.market-table{border-collapse:collapse;width:100%;text-align:left}
+.market-table :is(th,td){padding:8px;border-bottom:1px solid #e1cdd9}
+.market-wizard,.market-review,.market-message,.market-preview,.market-history{margin-block:12px}
+@media(max-width:1000px){.market-panel,.market-rank-panel+section{grid-column:1/-1}}
+@media(max-width:620px){.market-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.market-form,.market-distributions,.market-plan{grid-template-columns:1fr}.market-panel>header{align-items:flex-start}}
+
+.marketing-page .market-panel{padding:var(--card-padding)}
+.market-kpis .kpi-card{grid-column:auto;min-width:0}
+.market-kpis .kpi-value{overflow-wrap:anywhere}
+.market-kpis .kpi-heading{align-items:flex-start}
+.market-panel>header{margin-bottom:var(--space-3)}
+.marketing-page[data-finance=false] .market-rank-panel,.marketing-page[data-finance=false] .market-rank-panel+section{grid-column:span 6}
+.marketing-page[data-finance=false] .market-panel[aria-label="Kanal performansı"]{grid-column:1/-1}
+.market-source{display:block;color:var(--muted);margin-top:3px}
+.market-unmeasured{margin-top:var(--space-3);padding:10px;border:1px solid var(--line-control);border-radius:10px}
+.market-unmeasured summary{cursor:pointer}
+.market-coverage,.market-mini meter{width:100%;accent-color:var(--plum)}
+.market-mini{display:grid;gap:5px}
+.market-mini button{display:grid;grid-template-columns:minmax(0,1fr) auto;justify-items:start;gap:3px}
+.market-mini :is(meter,small){grid-column:1/-1}
+.market-progress{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;padding:0;gap:4px}
+.market-progress li{display:grid;justify-items:center;align-content:start;text-align:center;color:var(--muted)}
+.market-progress span{display:grid;place-items:center;border:1px solid var(--line-control);border-radius:50%;width:26px;height:26px}
+.market-progress [aria-current=step] span,.market-progress [data-done=true] span{background:var(--plum);color:var(--cream)}
+.market-progress small{font:var(--type-chart)}
+.market-wizard .market-actions{justify-content:flex-end}
+.market-funnel button{position:relative;isolation:isolate}
+.market-funnel button>b{position:absolute;inset:0 auto 0 0;height:auto;z-index:-1;background:#ead8e6;pointer-events:none}
+.market-funnel button[aria-pressed=true]>b{background:#f4d4be}
+@media(max-width:1000px){.marketing-page[data-finance=false] .market-rank-panel,.marketing-page[data-finance=false] .market-rank-panel+section{grid-column:1/-1}}
+.market-funnel-shaped li>button { grid-template-columns:minmax(0,1fr) auto; }
+.market-funnel-shaped li>button small,.market-funnel-shape { grid-column:1/-1; }
+.market-funnel-shape { display:grid;justify-items:center;height:18px;background:var(--tint);border-radius:5px; }
+.market-funnel-shape i { display:block;height:100%;background:var(--plum);clip-path:polygon(0 0,100% 0,97% 100%,3% 100%); }
+.market-funnel-shaped li:nth-child(2) .market-funnel-shape i { background:var(--series-secondary); }
+.market-funnel-shaped li:nth-child(3) .market-funnel-shape i { background:var(--series-accent); }
+.market-funnel-shaped li:nth-child(4) .market-funnel-shape i { background:var(--series-highlight); }
+.market-funnel-detail { padding:6px 10px;background:var(--tint); }
+.market-funnel .market-funnel-detail button { display:inline-flex;width:auto; }
+.market-channels meter,.market-opportunity-grid meter { width:100%; }
+.market-channels button { grid-template-columns:minmax(0,1fr) auto; }
+.market-channels button :is(meter,small) { grid-column:1/-1; }
+.market-opportunity-grid button { min-height:99px; }
+@media(min-width:900px){.market-opportunity-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}

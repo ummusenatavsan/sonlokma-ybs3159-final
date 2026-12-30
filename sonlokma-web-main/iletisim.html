@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SonLokma ile iletişim ve Bandırma’daki işletmeler için iş ortaklığı bilgileri.">
+  <title>İletişim | SonLokma</title>
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/images/favicon.png">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#ana-icerik">Ana içeriğe geç</a>
+  <!-- Ortak üst bilgi. Yalnızca aria-current sayfaya göre değişir. -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="SonLokma — Ana Sayfa"><img src="assets/image/logo/SonLokma_Yazisiz.png" width="1254" height="1254" alt="SonLokma"><span class="brand-name"><span>Son</span>Lokma</span></a>
+      <button type="button" class="button theme-toggle" data-theme-toggle aria-label="Gece modu" aria-pressed="false" hidden></button>
+      <div class="mobile-header-controls">
+        <button class="button mobile-account" type="button" data-account-open aria-haspopup="dialog" aria-label="Hesabım" hidden>
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/></svg>
+        </button>
+        <button class="button menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Menü" hidden>
+          <svg class="nav-icon menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          <svg class="nav-icon close-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <nav class="site-nav" id="primary-navigation" aria-label="Ana menü">
+        <ul class="site-nav-list">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="firsatlar.html">Fırsatlar</a></li>
+          <li><a href="iletisim.html" aria-current="page">İletişim</a></li>
+          <li><a href="paket.html#askida-paket">Askıda Paket</a></li>
+          <li class="desktop-account-item"><button class="button header-account" type="button" data-account-open aria-haspopup="dialog" hidden>
+            Giriş Yap / Kaydol
+          </button></li>
+          <li><a class="header-reserve" href="paket.html">Paket Ayırt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contact-page" id="ana-icerik" tabindex="-1">
+    <div class="container contact-page__intro">
+      <div class="contact-page__layout">
+        <div class="contact-page__heading">
+          <p class="contact-page__eyebrow">İLETİŞİM</p>
+          <h1>Her lokmada, sesinize kulak veriyoruz.</h1>
+          <p>Önerileriniz, geri bildirimleriniz ve yaşadığınız sorunlar bizim için değerli. SonLokma'yı birlikte geliştirelim.</p>
+          <img class="contact-mascot" src="assets/image/logo/sonlokma-dinleyen-maskot.png"
+               width="1254" height="1254" alt="" decoding="async">
+        </div>
+        <section class="contact-message" id="musteri-destek" aria-labelledby="musteri-mesaji">
+          <h2 id="musteri-mesaji">Bize yazın</h2>
+          <p id="mesaj-bilgi">Mesajınızı doğrudan ekibimize iletebilirsiniz. Yanıtımızı yazdığınız e-posta adresine göndereceğiz. Mesajınıza başka kişisel bilgiler, ödeme bilgileri veya şifre eklemeyin.</p>
+          <form class="contact-form" aria-describedby="mesaj-bilgi">
+            <fieldset disabled>
+              <div class="contact-form__field">
+                <label for="mesaj-ad-soyad">Ad Soyad</label>
+                <input id="mesaj-ad-soyad" type="text" autocomplete="name" required maxlength="120" aria-describedby="mesaj-ad-soyad-hata">
+                <span id="mesaj-ad-soyad-hata" class="contact-form__error" hidden></span>
+              </div>
+              <div class="contact-form__field">
+                <label for="mesaj-eposta">E-posta</label>
+                <input id="mesaj-eposta" type="email" autocomplete="email" required maxlength="254" aria-describedby="mesaj-eposta-hata">
+                <span id="mesaj-eposta-hata" class="contact-form__error" hidden></span>
+              </div>
+              <div class="contact-form__field">
+                <label for="mesaj-konu">Konu</label>
+                <select id="mesaj-konu" required aria-describedby="mesaj-konu-hata">
+                  <option value="">Konu seçin</option>
+                  <option>Öneri</option>
+                  <option>Geri Bildirim</option>
+                  <option>Sorun Bildirimi</option>
+                  <option>Sipariş ve Ödeme</option>
+                  <option>Askıda Paket</option>
+                  <option>İptal ve İade</option>
+                  <option>Diğer</option>
+                </select>
+                <span id="mesaj-konu-hata" class="contact-form__error" hidden></span>
+              </div>
+              <div class="contact-form__field">
+                <label for="mesaj-baslik">Mesaj başlığı</label>
+                <input id="mesaj-baslik" type="text" required maxlength="120" aria-describedby="mesaj-baslik-hata">
+                <span id="mesaj-baslik-hata" class="contact-form__error" hidden></span>
+              </div>
+              <div class="contact-form__field">
+                <label for="mesaj-metin">Mesajınız</label>
+                <textarea id="mesaj-metin" required maxlength="1000" rows="5" aria-describedby="mesaj-sayac mesaj-metin-hata"></textarea>
+                <small id="mesaj-sayac">0 / 1000 karakter</small>
+                <span id="mesaj-metin-hata" class="contact-form__error" hidden></span>
+              </div>
+              <button class="button button--primary" type="submit">Mesajı Gönder</button>
+              <p class="contact-form__status" role="status"></p>
+            </fieldset>
+          </form>
+          <noscript><p>Formu kullanmak için JavaScript’i etkinleştirin veya iletişim adresimize e-posta gönderin.</p></noscript>
+        </section>
+        <section class="contact-info" aria-labelledby="iletisim-bilgileri">
+          <h2 id="iletisim-bilgileri">İletişim bilgileri</h2>
+          <dl>
+            <dt>E-posta</dt>
+            <dd><a id="musteri-eposta" href="mailto:demo@example.invalid">demo@example.invalid</a></dd>
+            <dt>Konum</dt>
+            <dd>Bandırma, Balıkesir</dd>
+            <dt hidden>Instagram</dt>
+            <dd><a class="instagram-link" href="https://www.instagram.com/sonlokmacom/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @sonlokmacom (yeni sekmede açılır)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5.8"/><circle cx="12" cy="12" r="4.8"/><circle cx="18" cy="6" r="1.25" fill="currentColor" stroke="none"/></svg>@sonlokmacom</a></dd>
+          </dl>
+        </section>
+      </div>
+    </div>
+    <section class="partnership" id="is-ortakligi" aria-labelledby="ortaklik-baslik">
+      <div class="container partnership__intro">
+        <p class="partnership__eyebrow">İŞ ORTAKLIĞI</p>
+        <h2 id="ortaklik-baslik">İşletmenizi SonLokma’ya taşıyın.</h2>
+        <p>Gün sonu ürünlerinizi öğrencilerle buluşturun, israfı azaltın ve yeni müşterilere ulaşın.</p>
+        <a class="button button--primary" href="#ortaklik-basvuru">Başvuru Yap</a>
+      </div>
+      <figure class="partnership-gallery">
+        <div class="partnership-gallery__viewport" id="ortaklik-gorselleri" role="region"
+             aria-label="İş ortaklığı görselleri" tabindex="0">
+          <div class="partnership-gallery__track">
+            <ul class="partnership-gallery__list" role="list">
+            <li><img src="assets/image/is-ortakligi/kafe-sunum.png" width="1254" height="1254" decoding="async" alt="Bir kafe çalışanı SonLokma kutusunu sunuyor"></li>
+            <li><img src="assets/image/is-ortakligi/tabela.png" width="1254" height="1254" decoding="async" alt="İşletme girişinde SonLokma tabelası"></li>
+            <li><img src="assets/image/is-ortakligi/kahve-vitrini.png" width="1254" height="1254" decoding="async" alt="Kahve tezgâhında SonLokma kutusu"></li>
+            <li><img src="assets/image/is-ortakligi/kafe-tezgahi.png" width="1254" height="1254" decoding="async" alt="Kafe tezgâhında SonLokma sunumu"></li>
+            <li><img src="assets/image/is-ortakligi/kafe-vitrini.png" width="1254" height="1254" decoding="async" alt="Sıcak ışıklı kafe vitrini"></li>
+            <li><img src="assets/image/is-ortakligi/meze-kutusu.png" width="1254" height="1254" decoding="async" alt="İşletmeci SonLokma meze kutusunu gösteriyor"></li>
+            <li><img src="assets/image/is-ortakligi/teslim-tezgahi.png" width="1254" height="1254" decoding="async" alt="SonLokma paket teslim tezgâhı"></li>
+            <li><img src="assets/image/is-ortakligi/sonlokmaya-davet.png" width="1254" height="1254" decoding="async" alt="İşletmede SonLokma kutulu karşılama"></li>
+            </ul>
+          </div>
+        </div>
+      </figure>
+      <div class="container partnership__details">
+        <ul class="partnership__benefits" aria-label="İş ortaklığı avantajları">
+          <li>Gün sonu ürünlerinizi değerlendirin.</li>
+          <li>Yeni öğrenci kitlesine ulaşın.</li>
+          <li>Sürdürülebilir bir geleceğe katkı sağlayın.</li>
+        </ul>
+        <section class="partnership__application" aria-labelledby="ortaklik-basvuru">
+          <h3 id="ortaklik-basvuru" tabindex="-1">İş ortaklığı başvurusu</h3>
+          <p id="ortaklik-demo">Başvuru adımlarını inceleyebilirsiniz. Seçimleriniz gönderilmez.</p>
+          <form class="partnership-form" aria-describedby="ortaklik-demo">
+            <fieldset disabled>
+              <div class="partnership-form__fields">
+                <label>İşletme adı
+                  <select required><option value="">İşletme seçin</option><option>Mahalle Fırını</option><option>Kampüs Kafe</option><option>Sahil Lokantası</option></select>
+                </label>
+                <label>İşletme kategorisi
+                  <select required><option value="">Kategori seçin</option><option>Fırın</option><option>Öğün</option><option>Tatlı</option></select>
+                </label>
+                <label>Yetkili kişi
+                  <select required><option value="">Yetkili seçin</option><option>İşletme sahibi</option></select>
+                </label>
+                <label>E-posta adresi
+                  <select required><option value="">E-posta seçin</option><option>isletme@example.com</option></select>
+                </label>
+              </div>
+              <button class="button button--primary" type="submit">Başvuruyu Ön İzle</button>
+            </fieldset>
+          </form>
+          <div class="partnership-form__preview" hidden>
+            <h4 tabindex="-1">Başvuru ön izlemesi</h4>
+            <dl class="transaction-rows"></dl>
+          </div>
+        </section>
+        <section class="partnership__faq" aria-labelledby="ortaklik-sss">
+          <h3 id="ortaklik-sss">İş ortaklığı hakkında sık sorulan sorular</h3>
+          <details><summary>SonLokma iş ortağı nasıl olabilirim?</summary><p>Başvuru alımı açıldığında bu sayfadan başvurabilirsiniz.</p></details>
+          <details><summary>Hangi işletmeler başvurabilir?</summary><p>Model, Bandırma’daki fırın, pastane, kafe, restoran ve benzeri yerel gıda işletmelerine yöneliktir.</p></details>
+          <details><summary>Hangi ürünleri değerlendirebilirim?</summary><p>Gün sonunda kalan, güvenli biçimde saklanmış ve tüketime uygun fırın ürünleri, öğünler ve tatlılar değerlendirilebilir. Paket içeriği ve alerjen bilgileri işletme tarafından doğrulanmalıdır.</p></details>
+          <details><summary>Paket fiyatları nasıl belirlenir?</summary><p>Gün sonu paketlerinin öğrencilere indirimli sunulması planlanıyor.</p></details>
+          <details><summary>Öğrenciler paketlerini nasıl teslim alır?</summary><p>Tasarlanan akışta öğrenci paketi ayırtır ve belirtilen teslim aralığında ilgili işletmeden alır.</p></details>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-brand">
+      <a class="footer-logo" href="index.html"><img src="assets/image/logo/SonLokma_Yazisiz.png" width="1254" height="1254" alt="SonLokma ana sayfası"></a>
+      <p class="footer-brand__slogan">Günün sonunda, güzel bir fırsat.</p>
+    </div>
+    <div class="container footer-inner">
+      <nav aria-labelledby="footer-baglantilar">
+        <h2 id="footer-baglantilar">Hızlı Bağlantılar</h2>
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="firsatlar.html">Fırsatlar</a></li>
+          <li><a href="paket.html#paket-ayirt">Paket Ayırt</a></li>
+          <li><a href="iletisim.html#is-ortakligi">İş Ortağımız Ol</a></li>
+        </ul>
+      </nav>
+      <section aria-labelledby="footer-iletisim">
+        <h2 id="footer-iletisim">İletişim ve Sosyal Medya</h2>
+        <ul class="footer-contact">
+          <li><a href="mailto:demo@example.invalid">demo@example.invalid</a></li>
+          <li>Bandırma, Balıkesir</li>
+          <li><a class="instagram-link" href="https://www.instagram.com/sonlokmacom/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @sonlokmacom (yeni sekmede açılır)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5.8"/><circle cx="12" cy="12" r="4.8"/><circle cx="18" cy="6" r="1.25" fill="currentColor" stroke="none"/></svg>@sonlokmacom</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-politikalar">
+        <h2 id="footer-politikalar">Politikalar</h2>
+        <ul>
+          <li><button class="footer-policy" type="button" data-policy="guvenlik" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>Gıda Güvenliği Politikası</button></li>
+          <li><button class="footer-policy" type="button" data-policy="surdurulebilirlik" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>Sürdürülebilirlik Politikası</button></li>
+          <li><button class="footer-policy" type="button" data-policy="gizlilik" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>Gizlilik ve Kişisel Veriler</button></li>
+          <li><button class="footer-policy" type="button" data-policy="kosullar" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>Kullanım Koşulları</button></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-destek">
+        <h2 id="footer-destek">Müşteri Hizmetleri</h2>
+        <ul>
+          <li><button class="footer-policy" type="button" data-policy="sss" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>Sıkça Sorulan Sorular</button></li>
+          <li><button class="footer-policy" type="button" data-policy="askida" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>Askıda Paket</button></li>
+          <li><button class="footer-policy" type="button" data-policy="iade" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>İptal ve İade Talebi</button></li>
+          <li><button class="footer-policy" type="button" data-policy="teslim" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>Sipariş ve Teslim Alma</button></li>
+          <li><a href="iletisim.html#musteri-destek">Yardım ve Destek</a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="container footer-bottom">
+      <p>© SonLokma</p>
+      <p>Gıdaya değer, geleceğe katkı.</p>
+    </div>
+  </footer>
+
+  <dialog class="policy-dialog" id="politika-penceresi" aria-labelledby="politika-baslik">
+    <div class="policy-dialog__header">
+      <h2 id="politika-baslik">SonLokma politikaları</h2>
+      <form method="dialog">
+        <button class="button policy-dialog__close" type="submit" aria-label="Kapat" autofocus>×</button>
+      </form>
+    </div>
+    <p id="politika-notu" hidden></p>
+    <div class="policy-dialog__copy" data-policy-copy></div>
+  </dialog>
+
+  <dialog class="account-dialog" id="hesap" aria-labelledby="hesap-baslik">
+    <div class="account-dialog__header">
+      <img src="assets/image/logo/SonLokma_Yazisiz.png" width="1254" height="1254" alt="">
+      <h2 id="hesap-baslik">SonLokma Hesabı</h2>
+      <button class="button account-dialog__close" type="button" data-account-close aria-label="Kapat" autofocus>×</button>
+    </div>
+    <div class="account-dialog__body" data-account-scroll>
+      <div data-account-content></div>
+    </div>
+  </dialog>
+</body>
+</html>

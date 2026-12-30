@@ -1,0 +1,222 @@
+[
+  {
+    "id": "B001",
+    "ad": "KÖRFEZ ARTİZAN FIRIN",
+    "kategori": "Fırın Paketleri",
+    "adres": "Haydarçavuş Mahallesi, Cumhuriyet Meydanı No: 23, 10200 Bandırma / Balıkesir",
+    "adresDogrulamaDurumu": "doğrulanmadı",
+    "enlem": null,
+    "boylam": null,
+    "telefon": null,
+    "calismaSaatleri": null,
+    "dogrulamaDurumu": "doğrulanmadı",
+    "urunIdleri": [
+      "P001"
+    ],
+    "temsiliHarita": {
+      "enlem": 40.354875,
+      "boylam": 27.970277,
+      "puan": 4.9
+    }
+  },
+  {
+    "id": "B002",
+    "ad": "TRAKYA BÖREK VE PİDE SALONU",
+    "kategori": "Fırın Paketleri",
+    "adres": "Paşabayır Mahallesi, Mehmetçik Caddesi No: 18, 10200 Bandırma / Balıkesir",
+    "adresDogrulamaDurumu": "doğrulanmadı",
+    "enlem": null,
+    "boylam": null,
+    "telefon": null,
+    "calismaSaatleri": null,
+    "dogrulamaDurumu": "doğrulanmadı",
+    "urunIdleri": [
+      "P002"
+    ],
+    "temsiliHarita": {
+      "enlem": 40.348102,
+      "boylam": 27.963849,
+      "puan": 4.4
+    }
+  },
+  {
+    "id": "B003",
+    "ad": "MARMARA TAŞ FIRIN",
+    "kategori": "Fırın Paketleri",
+    "adres": "Paşakent Mahallesi, 100. Yıl Caddesi No: 42, 10200 Bandırma / Balıkesir",
+    "adresDogrulamaDurumu": "doğrulanmadı",
+    "enlem": null,
+    "boylam": null,
+    "telefon": null,
+    "calismaSaatleri": null,
+    "dogrulamaDurumu": "doğrulanmadı",
+    "urunIdleri": [
+      "P003"
+    ],
+    "temsiliHarita": {
+      "enlem": 40.34455,
+      "boylam": 27.95114,
+      "puan": 4.7
+    }
+  },
+  {
+    "id": "B004",
+    "ad": "EGE ESİNTİSİ MEZE EVİ",
+    "kategori": "Öğün Paketleri",
+    "adres": "Sunullah Mahallesi, Hürriyet Caddesi No: 16, 10200 Bandırma / Balıkesir",
+    "adresDogrulamaDurumu": "doğrulanmadı",
+    "enlem": null,
+    "boylam": null,
+    "telefon": null,
+    "calismaSaatleri": null,
+    "dogrulamaDurumu": "doğrulanmadı",
+    "urunIdleri": [
+      "P004"
+    ],
+    "temsiliHarita": {
+      "enlem": 40.346088,
+      "boylam": 27.971761,
+      "puan": 4.8
+    }
+  },
+  {
+    "id": "B005",
+    "ad": "BANDIRMA SOFRA EV YEMEKLERİ",
+    "kategori": "Öğün Paketleri",
+    "adres": "İhsaniye Mahallesi, Atatürk Caddesi No: 35, 10200 Bandırma / Balıkesir",
+    "adresDogrulamaDurumu": "doğrulanmadı",
+    "enlem": null,
+    "boylam": null,
+    "telefon": null,
+    "calismaSaatleri": null,
+    "dogrulamaDurumu": "doğrulanmadı",
+    "urunIdleri": [
+      "P005"
+    ],
+    "temsiliHarita": {
+      "enlem": 40.349382,
+      "boylam": 27.98661,
+      "puan": 4.5
+    }
+  },
+  {
+    "id": "B006",
+    "ad": "FİTBİTE KITCHEN BANDIRMA",
+    "kategori": "Öğün Paketleri",
+    "adres": "17 Eylül Mahallesi, Üniversite Caddesi No: 27, 10200 Bandırma / Balıkesir",
+    "adresDogrulamaDurumu": "doğrulanmadı",
+    "enlem": null,
+    "boylam": null,
+    "telefon": null,
+    "calismaSaatleri": null,
+    "dogrulamaDurumu": "doğrulanmadı",
+    "urunIdleri": [
+      "P006"
+    ],
+    "temsiliHarita": {
+      "enlem": 40.34822,
+      "boylam": 27.978945,
+      "puan": 4.6
+    }
+  },
+  {
+    "id": "B007",
+    "ad": "CAMPUS CORNER BITE",
+    "kategori": "Öğün Paketleri",
+    "adres": "600 Evler Mahallesi, Üniversite Caddesi No: 54, 10200 Bandırma / Balıkesir",
+    "adresDogrulamaDurumu": "doğrulanmadı",
+    "enlem": null,
+    "boylam": null,
+    "telefon": null,
+    "calismaSaatleri": null,
+    "dogrulamaDurumu": "doğrulanmadı",
+    "urunIdleri": [
+      "P010"
+    ],
+    "temsiliHarita": {
+      "enlem": 40.336267,
+      "boylam": 27.989349,
+      "puan": 4.7
+    }
+  },
+  {
+    "id": "B008",
+    "ad": "ROAST AND BITE BANDIRMA",
+    "kategori": "Tatlı Paketleri",
+    "adres": "Levent Mahallesi, Sahil Caddesi No: 12, 10200 Bandırma / Balıkesir",
+    "adresDogrulamaDurumu": "doğrulanmadı",
+    "enlem": null,
+    "boylam": null,
+    "telefon": null,
+    "calismaSaatleri": null,
+    "dogrulamaDurumu": "doğrulanmadı",
+    "urunIdleri": [
+      "P007"
+    ],
+    "temsiliHarita": {
+      "enlem": 40.35865,
+      "boylam": 27.99606,
+      "puan": 4.6
+    }
+  },
+  {
+    "id": "B009",
+    "ad": "TARİHİ BANDIRMA TATLICISI",
+    "kategori": "Tatlı Paketleri",
+    "adres": "Dere Mahallesi, İstiklal Caddesi No: 8, 10200 Bandırma / Balıkesir",
+    "adresDogrulamaDurumu": "doğrulanmadı",
+    "enlem": null,
+    "boylam": null,
+    "telefon": null,
+    "calismaSaatleri": null,
+    "dogrulamaDurumu": "doğrulanmadı",
+    "urunIdleri": [
+      "P008"
+    ],
+    "temsiliHarita": {
+      "enlem": 40.350747,
+      "boylam": 27.969417,
+      "puan": 4.6
+    }
+  },
+  {
+    "id": "B010",
+    "ad": "ONYEDİ EYLÜL PASTANESİ",
+    "kategori": "Tatlı Paketleri",
+    "adres": "17 Eylül Mahallesi, İnönü Caddesi No: 31, 10200 Bandırma / Balıkesir",
+    "adresDogrulamaDurumu": "doğrulanmadı",
+    "enlem": null,
+    "boylam": null,
+    "telefon": null,
+    "calismaSaatleri": null,
+    "dogrulamaDurumu": "doğrulanmadı",
+    "urunIdleri": [
+      "P009"
+    ],
+    "temsiliHarita": {
+      "enlem": 40.346146,
+      "boylam": 27.97935,
+      "puan": 4.8
+    }
+  },
+  {
+    "id": "B011",
+    "ad": "LİMAN COFFEE",
+    "kategori": "Tatlı Paketleri",
+    "adres": "Haydarçavuş Mahallesi, Liman Caddesi No: 6, 10200 Bandırma / Balıkesir",
+    "adresDogrulamaDurumu": "doğrulanmadı",
+    "enlem": null,
+    "boylam": null,
+    "telefon": null,
+    "calismaSaatleri": null,
+    "dogrulamaDurumu": "doğrulanmadı",
+    "urunIdleri": [
+      "P011"
+    ],
+    "temsiliHarita": {
+      "enlem": 40.352999,
+      "boylam": 27.971038,
+      "puan": 4.7
+    }
+  }
+]

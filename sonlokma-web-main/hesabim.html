@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Öğrenci Hesabım | SonLokma</title>
+  <link rel="icon" href="assets/images/favicon.png">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/student-dashboard.css">
+  <script src="js/script.js" defer></script>
+  <script type="module" src="js/student-dashboard.js"></script>
+</head>
+<body class="student-dashboard">
+  <a class="skip-link" href="#student-page">Ana içeriğe geç</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="SonLokma — Ana Sayfa"><img src="assets/image/logo/SonLokma_Yazisiz.png" width="1254" height="1254" alt="SonLokma"><span class="brand-name"><span>Son</span>Lokma</span></a>
+      <button type="button" class="button theme-toggle" data-theme-toggle aria-label="Gece modu" aria-pressed="false" hidden></button>
+      <div class="mobile-header-controls">
+        <button class="button mobile-account" type="button" data-account-open aria-haspopup="dialog" aria-label="Hesabım" hidden>
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/></svg>
+        </button>
+        <button class="button menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Menü" hidden>
+          <svg class="nav-icon menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          <svg class="nav-icon close-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <nav class="site-nav" id="primary-navigation" aria-label="Ana menü">
+        <ul class="site-nav-list">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="firsatlar.html">Fırsatlar</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+          <li><a href="paket.html#askida-paket">Askıda Paket</a></li>
+          <li class="desktop-account-item"><button class="button header-account" type="button" data-account-open aria-haspopup="dialog" hidden>
+            Giriş Yap / Kaydol
+          </button></li>
+          <li><a class="header-reserve" href="paket.html">Paket Ayırt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container student-page" id="student-page" tabindex="-1">
+    <nav class="student-breadcrumb" aria-label="Sayfa konumu">
+      <ol><li><a href="index.html">Ana Sayfa</a></li><li aria-current="page">Hesabım</li></ol>
+    </nav>
+    <h1 id="student-page-title" tabindex="-1">Hesabım</h1>
+    <div class="student-gate" id="student-gate">
+    <p role="status" id="student-gate-status">Hesabın doğrulanıyor…</p>
+    <a class="button button--primary" href="index.html" id="student-home" hidden>SonLokma’ya dön</a>
+    <noscript><p>Öğrenci panelini açmak için JavaScript’i etkinleştir.</p><a href="index.html">Ana sayfa</a></noscript>
+    </div>
+
+  <div class="student-shell" id="student-shell" hidden>
+    <div class="student-menu-row">
+      <button class="button" id="student-menu" type="button" aria-controls="student-sidebar" aria-expanded="false">Hesap Menüsü</button>
+    </div>
+    <aside class="student-sidebar" id="student-sidebar" aria-label="Öğrenci hesabı">
+      <div class="student-identity">
+        <span class="student-avatar" data-student="initial" aria-hidden="true"></span>
+        <div><strong data-student="name"></strong><span data-student="institution"></span></div>
+      </div>
+      <nav aria-label="Hesap bölümleri" id="student-nav"></nav>
+      <div class="student-sidebar-end">
+        <button class="button student-logout" type="button" data-logout>Çıkış Yap</button>
+      </div>
+    </aside>
+
+    <div class="student-main" id="student-main">
+      <p id="student-status" role="status"></p>
+      <section data-view="genel-bakis" aria-labelledby="overview-title">
+        <h2 id="overview-title" tabindex="-1" class="student-view-title">Genel Bakış</h2>
+        <div class="student-welcome">
+          <div>
+            <p class="student-kicker" data-student="greeting"></p>
+            <h2>Her lokma, yeni bir fırsat.</h2>
+            <p>Gün sonu paketlerini keşfet, sevdiğin lezzetlere ulaş ve gıdanın değerini koru.</p>
+            <a class="button button--primary" href="firsatlar.html">Fırsatları Keşfet</a>
+          </div>
+          <img src="assets/image/logo/SonLokma_Yazisiz.png" width="210" height="210" alt="">
+        </div>
+        <section class="student-card" aria-labelledby="rights-title" id="student-rights">
+          <h2 id="rights-title">Günlük Paket Hakkın</h2>
+          <strong role="status">Paket hakkın kontrol ediliyor…</strong>
+          <p></p>
+        </section>
+        <section class="student-verification student-card" aria-labelledby="overview-document-title">
+          <span class="student-icon" data-verification-icon></span>
+          <div>
+            <h2 id="overview-document-title">Öğrenci hesabı</h2>
+            <p data-verification-summary>Paket ayırtmak için belge yüklemen gerekmiyor.</p>
+          </div>
+          <span class="student-verification__status" data-verification-label>Üyelik onaylandı</span>
+        </section>
+        <dl class="student-kpis">
+          <div class="student-card"><span class="student-icon" data-icon="package"></span><dt>Kurtarılan Paket</dt><dd data-stat="packages">0</dd><small>Teslim alınan paketler</small></div>
+          <div class="student-card"><span class="student-icon" data-icon="badge"></span><dt>Kazanılan Rozet</dt><dd data-stat="badges">0</dd><small>Hesabına tanımlanan rozetler</small></div>
+          <div class="student-card"><span class="student-icon" data-icon="coupon"></span><dt>Aktif Kupon</dt><dd data-stat="coupons">0</dd><small>Kullanıma hazır kuponlar</small></div>
+        </dl>
+        <div class="student-overview-grid">
+          <div class="student-card student-level" data-progress>
+            <h2>Rozet ilerlemesi</h2>
+            <div class="student-level-details"><span class="student-medal" data-level-mark></span><div><strong data-level-name></strong><p data-level-next></p></div></div>
+            <progress max="3" value="0" aria-label="Bir sonraki rozete ilerleme"></progress>
+            <span data-level-count></span>
+            <a class="text-link" href="#rozetler">Tüm Rozetlerimi Gör</a>
+          </div>
+          <div class="student-card student-assistant">
+            <span class="student-icon" data-icon="spark"></span>
+            <h2>Bugün ne yemek istersin?</h2>
+            <p>Bütçene, tercihlerine ve teslim alma saatine uygun fırsatları keşfet.</p>
+            <a class="button button--primary" href="#asistan">Paket Asistanını Aç</a>
+          </div>
+        </div>
+        <section aria-labelledby="recent-title">
+          <div class="student-section-heading"><h2 id="recent-title">Son Siparişlerim</h2><a class="text-link" href="#siparisler">Tümünü Gör</a></div>
+          <div class="student-card student-empty" id="recent-empty"><img src="assets/image/logo/SonLokma_Yazisiz.png" alt="" width="64" height="64"><p>Henüz siparişin bulunmuyor.</p></div>
+          <div class="student-records" id="recent-records"></div>
+        </section>
+      </section>
+
+      <section data-view="siparisler" aria-labelledby="orders-title" hidden>
+        <h2 id="orders-title" tabindex="-1" class="student-view-title">Geçmiş Siparişlerim</h2>
+        <fieldset class="student-filter" data-filter><legend>Sipariş durumu</legend>
+          <label><input type="radio" name="orders" value="all" checked data-empty="Henüz siparişin bulunmuyor.">Tümü</label>
+          <label><input type="radio" name="orders" value="active" data-empty="Aktif siparişin bulunmuyor.">Aktif Siparişler</label>
+          <label><input type="radio" name="orders" value="picked_up" data-empty="Tamamlanan siparişin bulunmuyor.">Tamamlananlar</label>
+          <label><input type="radio" name="orders" value="cancelled" data-empty="İptal edilen siparişin bulunmuyor.">İptal Edilenler</label>
+          <p role="status" class="student-card student-empty" data-filter-result>
+            <img src="assets/image/logo/SonLokma_Yazisiz.png" alt="" width="64" height="64">
+            <span data-order-empty-message>Henüz siparişin bulunmuyor.</span>
+          </p>
+        </fieldset>
+        <div class="student-records" id="order-records"></div>
+      </section>
+      <section data-view="asistan" aria-labelledby="assistant-title" hidden>
+        <h2 id="assistant-title" tabindex="-1" class="student-view-title">Yapay Zekâ Paket Asistanı</h2>
+        <form id="student-search" class="student-card student-assistant">
+          <div class="finder-intro">
+            <img src="assets/image/logo/SonLokma_Yazisiz.png" width="72" height="72" alt="">
+            <div><h2>Bugün canın ne çekiyor?</h2>
+              <p>Bütçeni, kaç paket istediğini ve teslim saatini yaz.</p>
+            </div>
+          </div>
+          <label for="assistant-prompt">Paket tercihin</label>
+          <textarea id="assistant-prompt" rows="2" required maxlength="1000" placeholder="200 TL’ye kadar iki paket tatlı istiyorum."></textarea>
+          <div class="finder-examples" aria-label="Hızlı seçimler" role="group">
+            <button type="button">100 TL’ye kadar tatlı</button>
+            <button type="button">İki paket simit</button>
+            <button type="button">18.00–20.00 arası öğün</button>
+          </div>
+          <div class="finder-actions">
+            <button type="submit" class="button button--primary">Bana Paket Öner</button>
+            <button type="reset" class="text-link" hidden>Yeni Öneri Al</button>
+          </div>
+        </form>
+        <div id="assistant-filters" hidden></div>
+        <p id="assistant-status" role="status"></p>
+        <div id="assistant-results" aria-label="Paket önerileri" hidden></div>
+      </section>
+      <section data-view="rozetler" aria-labelledby="badges-title" hidden>
+        <h2 id="badges-title" tabindex="-1" class="student-view-title">Rozetlerim</h2>
+        <div class="student-card student-level" data-progress>
+          <h2>Seviye ilerlemesi</h2>
+          <div class="student-level-details"><span class="student-medal" data-level-mark></span><div><strong data-level-name></strong><p data-level-next></p></div></div>
+          <progress max="3" value="0" aria-label="Bir sonraki rozete ilerleme"></progress>
+          <span data-level-count></span>
+        </div>
+        <ul class="student-badges" id="student-badges"></ul>
+      </section>
+      <section data-view="kuponlar" aria-labelledby="coupons-title" hidden>
+        <h2 id="coupons-title" tabindex="-1" class="student-view-title">Kuponlarım</h2>
+        <fieldset class="student-filter" data-filter><legend>Kupon durumu</legend>
+          <label><input type="radio" name="coupons" value="active" checked data-empty="Aktif kuponun bulunmuyor.">Aktif Kuponlar</label>
+          <label><input type="radio" name="coupons" value="used" data-empty="Kullanılan kuponun bulunmuyor.">Kullanılan Kuponlar</label>
+          <label><input type="radio" name="coupons" value="expired" data-empty="Süresi dolan kuponun bulunmuyor.">Süresi Dolan Kuponlar</label>
+          <p role="status" class="student-card student-empty" data-filter-result>Aktif kuponun bulunmuyor.</p>
+        </fieldset>
+        <div class="student-records" id="coupon-records"></div>
+        <a class="text-link" href="#rozetler">Rozet ödüllerini gör</a>
+      </section>
+      <section data-view="bildirimler" aria-labelledby="notifications-title" hidden>
+        <h2 id="notifications-title" tabindex="-1" class="student-view-title">Bildirimler</h2>
+        <label class="student-field" for="notice-filter">Bildirim kategorisi
+          <select id="notice-filter"><option value="">Tümü</option><option>Hesap</option><option>Öğrenci Doğrulama</option><option>Sipariş</option><option>Rozet</option><option>Kupon</option><option>Sistem</option></select>
+        </label>
+        <p id="notice-status" role="status"></p>
+        <ul class="student-notices" id="student-notices"></ul>
+      </section>
+      <section data-view="ayarlar" aria-labelledby="settings-title" hidden>
+        <h2 id="settings-title" tabindex="-1" class="student-view-title">Hesap Ayarlarım</h2>
+        <div class="student-settings">
+          <section class="student-card"><h2>Kişisel Bilgiler</h2><dl>
+            <dt>Ad ve soyad</dt><dd data-student="name"></dd>
+            <dt>Üniversite</dt><dd data-student="institution"></dd>
+            <dt>Okul e-posta adresi</dt><dd data-student="email"></dd>
+          </dl></section>
+          <section class="student-card" aria-labelledby="student-document-title">
+            <div class="student-verification">
+              <span class="student-icon" data-verification-icon></span>
+              <div>
+                <h2 id="student-document-title">Öğrenci hesabı</h2>
+                <p data-verification-summary>Paket ayırtmak için belge yüklemen gerekmiyor.</p>
+              </div>
+              <span class="student-verification__status" data-verification-label>Üyelik onaylandı</span>
+            </div>
+            <dl>
+              <dt>Öğrenci belgesi</dt><dd data-student="verification"></dd>
+              <dt>Son yükleme tarihi</dt><dd data-student="applied"></dd>
+              <dt data-decision-reason hidden>Ret gerekçesi</dt><dd data-decision-reason data-student="reason" hidden></dd>
+            </dl>
+            <a class="text-link" href="index.html#ogrenci-belgesi" data-document hidden>Belge Yükle</a>
+          </section>
+          <section class="student-card"><h2>Hesap Güvenliği</h2><div class="student-actions">
+            <button class="button button--primary" type="button" id="student-change-password">Şifre Değiştir</button>
+            <button class="button" type="button" data-logout>Güvenli Çıkış Yap</button>
+          </div></section>
+          <section class="student-card"><h2>Gizlilik</h2><ul>
+            <li><a class="text-link" href="#politika-penceresi" data-policy="kosullar" aria-controls="politika-penceresi" aria-haspopup="dialog">Kullanım Koşulları</a></li>
+            <li><a class="text-link" href="#politika-penceresi" data-policy="gizlilik" aria-controls="politika-penceresi" aria-haspopup="dialog">KVKK Aydınlatma Metni</a></li>
+            <li><a class="text-link" href="iletisim.html#musteri-destek">Gizlilik ve hesap işlemleri</a></li>
+          </ul></section>
+        </div>
+      </section>
+    </div>
+  </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-brand">
+      <a class="footer-logo" href="index.html"><img src="assets/image/logo/SonLokma_Yazisiz.png" width="1254" height="1254" alt="SonLokma ana sayfası"></a>
+      <p class="footer-brand__slogan">Günün sonunda, güzel bir fırsat.</p>
+    </div>
+    <div class="container footer-inner">
+      <nav aria-labelledby="footer-baglantilar">
+        <h2 id="footer-baglantilar">Hızlı Bağlantılar</h2>
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="firsatlar.html">Fırsatlar</a></li>
+          <li><a href="paket.html#paket-ayirt">Paket Ayırt</a></li>
+          <li><a href="iletisim.html#is-ortakligi">İş Ortağımız Ol</a></li>
+        </ul>
+      </nav>
+      <section aria-labelledby="footer-iletisim">
+        <h2 id="footer-iletisim">İletişim ve Sosyal Medya</h2>
+        <ul class="footer-contact">
+          <li><a href="mailto:demo@example.invalid">demo@example.invalid</a></li>
+          <li>Bandırma, Balıkesir</li>
+          <li><a class="instagram-link" href="https://www.instagram.com/sonlokmacom/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @sonlokmacom (yeni sekmede açılır)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5.8"/><circle cx="12" cy="12" r="4.8"/><circle cx="18" cy="6" r="1.25" fill="currentColor" stroke="none"/></svg>@sonlokmacom</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-politikalar">
+        <h2 id="footer-politikalar">Politikalar</h2>
+        <ul>
+          <li><button class="footer-policy" type="button" data-policy="guvenlik" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>Gıda Güvenliği Politikası</button></li>
+          <li><button class="footer-policy" type="button" data-policy="surdurulebilirlik" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>Sürdürülebilirlik Politikası</button></li>
+          <li><button class="footer-policy" type="button" data-policy="gizlilik" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>Gizlilik ve Kişisel Veriler</button></li>
+          <li><button class="footer-policy" type="button" data-policy="kosullar" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>Kullanım Koşulları</button></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-destek">
+        <h2 id="footer-destek">Müşteri Hizmetleri</h2>
+        <ul>
+          <li><button class="footer-policy" type="button" data-policy="sss" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>Sıkça Sorulan Sorular</button></li>
+          <li><button class="footer-policy" type="button" data-policy="askida" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>Askıda Paket</button></li>
+          <li><button class="footer-policy" type="button" data-policy="iade" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>İptal ve İade Talebi</button></li>
+          <li><button class="footer-policy" type="button" data-policy="teslim" aria-haspopup="dialog" aria-controls="politika-penceresi" disabled>Sipariş ve Teslim Alma</button></li>
+          <li><a href="iletisim.html#musteri-destek">Yardım ve Destek</a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="container footer-bottom">
+      <p>© SonLokma</p>
+      <p>Gıdaya değer, geleceğe katkı.</p>
+    </div>
+  </footer>
+
+  <dialog class="policy-dialog" id="politika-penceresi" aria-labelledby="politika-baslik">
+    <div class="policy-dialog__header">
+      <h2 id="politika-baslik">SonLokma politikaları</h2>
+      <form method="dialog">
+        <button class="button policy-dialog__close" type="submit" aria-label="Kapat" autofocus>×</button>
+      </form>
+    </div>
+    <p id="politika-notu" hidden></p>
+    <div class="policy-dialog__copy" data-policy-copy></div>
+  </dialog>
+
+  <dialog class="account-dialog" id="hesap" aria-labelledby="hesap-baslik">
+    <div class="account-dialog__header">
+      <img src="assets/image/logo/SonLokma_Yazisiz.png" width="1254" height="1254" alt="">
+      <h2 id="hesap-baslik">SonLokma Hesabı</h2>
+      <button class="button account-dialog__close" type="button" data-account-close aria-label="Kapat" autofocus>×</button>
+    </div>
+    <div class="account-dialog__body" data-account-scroll>
+      <div data-account-content></div>
+    </div>
+  </dialog>
+
+  <dialog class="student-password-dialog" id="student-password" aria-labelledby="student-password-title">
+    <form id="student-password-form">
+      <h2 id="student-password-title">Şifre Değiştir</h2>
+      <label class="student-field">Mevcut şifre<input name="current" type="password" autocomplete="current-password" required></label>
+      <label class="student-field">Yeni şifre<input name="password" type="password" autocomplete="new-password" minlength="8" aria-describedby="student-password-rules" required></label>
+      <p id="student-password-rules">En az 8 karakter, büyük ve küçük harf, rakam ve özel karakter kullan.</p>
+      <label class="student-field">Yeni şifre tekrarı<input name="confirmation" type="password" autocomplete="new-password" required></label>
+      <p id="student-password-status" role="status"></p>
+      <div class="student-actions"><button class="button" id="student-password-close" type="button">Vazgeç</button><button class="button button--primary" type="submit">Yeni Şifreyi Kaydet</button></div>
+    </form>
+  </dialog>
+  <template id="student-notice-template">
+    <li class="student-card student-notice">
+      <span class="student-icon" data-icon="bell"></span>
+      <div><p data-notice-category></p><h2 data-notice-title></h2><p data-notice-detail></p><time></time></div>
+      <div><span data-notice-state></span><button class="button" type="button" data-notice-read>Okundu Olarak İşaretle</button></div>
+    </li>
+  </template>
+  <template id="student-record-template">
+    <article class="student-card student-record">
+      <img alt="" width="160" height="120" loading="lazy" hidden>
+      <h2></h2><dl></dl><div class="student-actions"></div>
+    </article>
+  </template>
+  <dialog class="student-password-dialog" id="student-order-detail" aria-labelledby="student-order-title">
+    <h2 id="student-order-title">Sipariş Detayı</h2>
+    <dl></dl>
+    <form method="dialog"><button class="button">Kapat</button></form>
+  </dialog>
+</body>
+</html>
