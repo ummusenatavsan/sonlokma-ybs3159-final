@@ -15,7 +15,7 @@ Yerel işletmeler satış fazlası ürünlerini indirimli paketlere dönüştür
 ![Python](https://img.shields.io/badge/Python-Tkinter-C4422A?logo=python&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Gemini-REST_API-C4422A?logo=googlegemini&logoColor=white)
 
-**[▶ Tanıtım filmi · 2:11](docs/SonLokma.mp4)　 · 　[Demoyu çalıştır](#kurulum)　 · 　[CO-STAR istem kitapçığı](docs/istem-kitapcigi.md)**
+**[▶ Tanıtım filmi · 2:00](docs/SonLokma.mp4)　 · 　[Demoyu çalıştır](#kurulum)　 · 　[CO-STAR istem kitapçığı](docs/istem-kitapcigi.md)**
 
 [Bağlantılar](#bağlantılar) · [Proje](#proje) · [Ekranlar](#ekranlar) · [Mimari](#mimari) · [Teknolojiler](#teknolojiler) · [Testler](#testler) · [Belgeler](#belgeler) · [Ekip](#ekip-null)
 
@@ -35,7 +35,7 @@ Yerel işletmeler satış fazlası ürünlerini indirimli paketlere dönüştür
 | Lokma Dostu · masaüstü uygulaması | [Paket Asistanı](SonLokma-Paket-Asistani/) · [Kurulum](#kurulum) |
 | Birlikte çalışan yerel demo | [Web kataloğu](http://127.0.0.1:5173/sonlokma-web-main/index.html) · [CRM girişi](http://127.0.0.1:5173/) · Önce [demo sunucusunu başlatın](#kurulum) |
 
-[Tanıtım filminin](docs/SonLokma.mp4) 00:51’den sonraki bölümünde yerel demoda webden seçilen paketin asistana ve CRM’e nasıl ulaştığını görebilirsiniz.
+[Tanıtım filminde](docs/SonLokma.mp4) 00:39’da Rustik Lokma paketinin içeriğini, 00:51’de Bandırma haritasını, 01:01’de Askıda Paket’i, 01:11’de Lokma Dostu’nu ve 01:30’da CRM ekranlarını görebilirsiniz.
 
 ## Proje
 
