@@ -30,12 +30,12 @@ Yerel işletmeler satış fazlası ürünlerini indirimli paketlere dönüştür
 
 | Ne | Adres |
 | --- | --- |
-| Ziyaretçi sitesi · masaüstü ve mobil | [sonlokma-sunum.netlify.app](https://sonlokma-sunum.netlify.app) · Netlify girişi gerekir |
-| SonLokma CRM | [sonlokma-crm.onrender.com](https://sonlokma-crm.onrender.com) · Personel girişi gerekir |
+| Ziyaretçi sitesi · masaüstü ve mobil | [sonlokma.netlify.app](https://sonlokma.netlify.app/) |
+| SonLokma CRM | [sonlokma-crm.onrender.com/giris](https://sonlokma-crm.onrender.com/giris) · Personel girişi gerekir |
 | Lokma Dostu · masaüstü uygulaması | [Paket Asistanı](SonLokma-Paket-Asistani/) · [Kurulum](#kurulum) |
 | Birlikte çalışan yerel demo | [Web kataloğu](http://127.0.0.1:5173/sonlokma-web-main/index.html) · [CRM girişi](http://127.0.0.1:5173/) · Önce [demo sunucusunu başlatın](#kurulum) |
 
-Canlı adresler sunum sürümüne aittir. [Tanıtım filminin](docs/SonLokma.mp4) 00:51’den sonraki bölümünde yerel demoda webden seçilen paketin asistana ve CRM’e nasıl ulaştığını görebilirsiniz.
+[Tanıtım filminin](docs/SonLokma.mp4) 00:51’den sonraki bölümünde yerel demoda webden seçilen paketin asistana ve CRM’e nasıl ulaştığını görebilirsiniz.
 
 ## Proje
 
@@ -269,8 +269,6 @@ Gemini servis testlerinde örnek API yanıtları kullanılır. Canlı model eri�
 | **Sude AFACAN** | **Tanıtım filmi ve yapay zekâ uygulaması** · Filmin hazırlanması, Lokma Dostu masaüstü arayüzü, bütçe ve teslim saati filtreleri, Gemini destekli paket önerileri ve anahtarsız örnek yanıt akışı. |
 | **Belinay ŞAHİN** | CRM geliştirme, Deep Research ve CO-STAR istemlerinin düzenlenmesi. |
 | **İpek TOPAL** | CRM geliştirme, Deep Research ve CO-STAR istemlerinin düzenlenmesi. |
-
-**Belinay ve İpek’in ortak çalışması** öğrenci ve işletme kayıtlarının yönetimini, rezervasyon ve Askıda Paket takibini, pazarlama ve müşteri hizmetleri ekranlarını, analitik raporları ve bu alanlara yönelik araştırma ve istem düzenlemelerini kapsar.
 
 <div align="center">
 
