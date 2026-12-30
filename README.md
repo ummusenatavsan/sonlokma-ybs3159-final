@@ -15,9 +15,9 @@ Yerel işletmeler satış fazlası ürünlerini indirimli paketlere dönüştür
 ![Python](https://img.shields.io/badge/Python-Tkinter-C4422A?logo=python&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Gemini-REST_API-C4422A?logo=googlegemini&logoColor=white)
 
-**[▶ Tanıtım filmi · 2:11](https://github.com/ummusenatavsan/sonlokma-ybs3159-final/releases/download/v1.0.0/SonLokma_Tanitim.mp4)　 · 　[Demo kurulumu](#kurulum)　 · 　[CO-STAR kitapçığı](docs/istem-kitapcigi.pdf)　 · 　[Teslim dosyaları](https://github.com/ummusenatavsan/sonlokma-ybs3159-final/releases/tag/v1.0.0)**
+**[▶ Tanıtım filmi · 2:11](docs/SonLokma.mp4)　 · 　[Demoyu çalıştır](#kurulum)　 · 　[CO-STAR istem kitapçığı](docs/istem-kitapcigi.md)**
 
-[Erişim](#erişim) · [Ekranlar](#ekranlar) · [Mimari](#mimari) · [Teknolojiler](#teknolojiler) · [Testler](#testler) · [Belgeler](#belgeler) · [Ekip](#ekip)
+[Bağlantılar](#bağlantılar) · [Proje](#proje) · [Ekranlar](#ekranlar) · [Mimari](#mimari) · [Teknolojiler](#teknolojiler) · [Testler](#testler) · [Belgeler](#belgeler) · [Ekip](#ekip-null)
 
 <img src="docs/img/web.jpg" width="100%" alt="SonLokma ana sayfasında fırsatları keşfetme ve askıda paket bırakma seçenekleri">
 
@@ -26,29 +26,55 @@ Yerel işletmeler satış fazlası ürünlerini indirimli paketlere dönüştür
 > [!NOTE]
 > **YBS3159 final projesi** · Yerel demo yalnızca sentetik verilerle çalışır. Gerçek sipariş, para transferi veya ödeme işlemi yapılmaz.
 
-## Erişim
+## Bağlantılar
 
-| Uygulama | Bağlantı | Erişim koşulu |
+| Ne | Adres |
+| --- | --- |
+| Ziyaretçi sitesi · masaüstü ve mobil | [sonlokma-sunum.netlify.app](https://sonlokma-sunum.netlify.app) · Netlify girişi gerekir |
+| SonLokma CRM | [sonlokma-crm.onrender.com](https://sonlokma-crm.onrender.com) · Personel girişi gerekir |
+| Lokma Dostu · masaüstü uygulaması | [Paket Asistanı](SonLokma-Paket-Asistani/) · [Kurulum](#kurulum) |
+| Birlikte çalışan yerel demo | [Web kataloğu](http://127.0.0.1:5173/sonlokma-web-main/index.html) · [CRM girişi](http://127.0.0.1:5173/) · Önce [demo sunucusunu başlatın](#kurulum) |
+
+Canlı adresler sunum sürümüne aittir. [Tanıtım filminin](docs/SonLokma.mp4) 00:51’den sonraki bölümünde yerel demoda webden seçilen paketin asistana ve CRM’e nasıl ulaştığını görebilirsiniz.
+
+## Proje
+
+Bandırma’da bir fırının kapanış saatinde elinde kalan ürünler, bir öğrencinin akşam öğününe dönüşebilir. **SonLokma**, işletmenin paket içeriğini ve indirimli fiyatını öğrenciye gösterir. Öğrenci bütçesine ve teslim saatine göre bir paket seçer. **Askıda Paket** seçeneğiyle bir başka öğrencinin paketine katkıda bulunabilir.
+
+| Parça | Ne yapar? | Nerede? |
 | --- | --- | --- |
-| Web kataloğu | [Netlify sunumu ↗](https://sonlokma-sunum.netlify.app) | Yetkili Netlify hesabı |
-| SonLokma CRM | [Yönetici paneli ↗](https://sonlokma-crm.onrender.com) | Personel hesabı |
-| Web + Paket Asistanı + CRM | [Yerel demo](#kurulum) | Kurulumda oluşturulan demo hesabı. API anahtarı gerekmez. |
-
-Canlı adresler sunum sürümüne aittir. Üç uygulama arasındaki veri akışını denemek için yerel demoyu kullanın. [Tanıtım filminde](docs/SonLokma.mp4) 00:51’den itibaren aynı akışı ekranlar üzerinden izleyebilirsiniz.
+| **Ziyaretçi sitesi** | Masaüstü ve telefonda ürünleri, fiyatları, olası alerjenleri ve Bandırma haritasını gösterir. | [Web sayfaları](sonlokma-web-main/) · [Katalog](sonlokma-web-main/data/urunler.json) |
+| **Rezervasyon ve Askıda Paket** | Paket uygunluğunu, siparişleri ve askıda paketlerin tahsis durumunu takip eder. | [Sipariş akışı](sonlokma-web-main/js/orders.js) · [Tahsis kuralları](server/suspendedAllocation.ts) |
+| **Lokma Dostu** | Bütçe ve saate uyan paketleri süzer, tercihe göre gerekçeli bir öneri sunar. | [Masaüstü uygulaması](SonLokma-Paket-Asistani/src/app.py) · [Gemini servisi](SonLokma-Paket-Asistani/src/gemini_service.py) |
+| **SonLokma CRM** | Yönetici, pazarlama ve destek ekiplerine rollerine uygun müşteri, işletme, kampanya ve teslimat görünümleri sunar. | [CRM modülleri](src/modules/) · [Yetki matrisi](docs/yetki-matrisi.md) |
+| **Sunucu ve veri katmanı** | Yerel demoda web seçimi ile asistan önerisini paylaşır. Supabase kurulumunda oturumları ve veri erişimini denetler. | [Node.js API](server/) · [PostgreSQL](supabase/) · [Sentetik veri](scripts/data/) |
 
 ## Ekranlar
 
-### Web kataloğu
+### Web sitesi · Masaüstü
 
-Öğrenciler fırın, öğün ve tatlı paketlerini liste veya harita üzerinden keşfeder. Paket kartında fiyatı, içeriği ve olası alerjenleri inceleyebilirler.
+Ana sayfadan fırsatlara geçin, ürün kartını açın ve paketi sunan işletmeyi haritada bulun. Görselleri tam boyutta incelemek için üzerlerine tıklayabilirsiniz.
 
-[![Fırsatlar sayfasında paket kategorileri, ürünler ve asistana gönderme alanı](docs/img/firsatlar.jpg)](docs/img/firsatlar.jpg)
+| Ana sayfa | Fırsatlar |
+| :---: | :---: |
+| [![Ana sayfada paket keşfi](docs/img/web.jpg)](docs/img/web.jpg) | [![Fırsatlar ve kategori filtreleri](docs/img/firsatlar.jpg)](docs/img/firsatlar.jpg) |
+| **Rustik Lokma · Paket detayı** | **Bandırma · İşletme haritası** |
+| [![Paket içeriği, alerjenler ve fiyatı](docs/img/web-detay.jpg)](docs/img/web-detay.jpg) | [![Haritadaki işletme konumları](docs/img/web-harita.jpg)](docs/img/web-harita.jpg) |
 
-### Mobil web
+### Web sitesi · Mobil
 
-| Ana sayfa | Fırsatlar | Bir kutunun yolculuğu |
-| :---: | :---: | :---: |
-| [![Mobil ana sayfa](docs/img/mobil.jpg)](docs/img/mobil.jpg) | [![Mobil paket seçimi](docs/img/mobil-firsatlar.jpg)](docs/img/mobil-firsatlar.jpg) | [![Mobil marka hikâyesi](docs/img/mobil-hikaye.jpg)](docs/img/mobil-hikaye.jpg) |
+| Ana sayfa | Fırsatlar | Paket detayı | İşletme haritası |
+| :---: | :---: | :---: | :---: |
+| [![Mobil ana sayfa](docs/img/mobil.jpg)](docs/img/mobil.jpg) | [![Mobil fırsatlar](docs/img/mobil-firsatlar.jpg)](docs/img/mobil-firsatlar.jpg) | [![Mobil Rustik Lokma detayı](docs/img/mobil-detay.jpg)](docs/img/mobil-detay.jpg) | [![Mobil Bandırma haritası](docs/img/mobil-harita.jpg)](docs/img/mobil-harita.jpg) |
+
+<details>
+<summary><strong>Bir Kutunun Yolculuğu · Masaüstü ve mobil görünümü karşılaştır</strong></summary>
+
+| Masaüstü | Mobil |
+| :---: | :---: |
+| [![Masaüstünde marka hikâyesi](docs/img/web-hikaye.jpg)](docs/img/web-hikaye.jpg) | <img src="docs/img/mobil-hikaye.jpg" alt="Mobilde marka hikâyesi" width="220"> |
+
+</details>
 
 ### Lokma Dostu · Masaüstü Paket Asistanı
 
@@ -83,26 +109,64 @@ Yönetici, pazarlama ve destek ekiplerinin görebildiği veriler [yetki matrisin
 
 ## Mimari
 
-Yerel demoda web, masaüstü ve CRM aynı paket kimliklerini kullanır. Sunucu başlangıçta 11 ürünün adını ve fiyatını CRM kayıtlarıyla karşılaştırır.
+### Yerel demo · Webden CRM’e
+
+Üç uygulama aynı paket kimliklerini kullanır. [Node.js sunucusu](server/packageDemo.ts) başlarken katalogdaki 11 paketin adını ve satış fiyatını sentetik CRM kayıtlarıyla karşılaştırır. Eşleşmeyen bir paket varsa demo başlatılmaz.
+
+```mermaid
+sequenceDiagram
+    participant W as Web kataloğu
+    participant N as Node.js API
+    participant A as Lokma Dostu
+    participant C as CRM Genel Bakış
+    W->>N: Rustik Lokma seçimi (P001)
+    N-->>W: Seçim kaydedildi
+    A->>N: Açılışta kataloğu ve seçimi getir
+    N-->>A: 11 paket ve seçili P001
+    A->>A: Bütçe ve saat filtresi uygula
+    alt Gemini anahtarı ve geçerli yanıt var
+        A->>A: Modelin seçimini uygun listede doğrula
+    else Anahtarsız örnek modu veya servis hatası
+        A->>A: Yerel kurallarla paket öner
+    end
+    A->>N: Önerilen paket kimliği (örneğin P003)
+    C->>N: Seçimi ve öneriyi oku
+    N-->>C: Rustik Lokma ve Kahvaltı Lokması
+```
+
+| Adım | Veri ve işlem | Kaynak |
+| --- | --- | --- |
+| **1 · Seçim** | Web, `POST /api/demo/packages` ile paket kimliğini gönderir. Yeni seçim önceki öneriyi temizler. | [Web bağlantısı](sonlokma-web-main/js/demo.js) |
+| **2 · Filtreleme** | Asistan açılışta `GET /api/demo/packages` çağrısıyla listeyi okur. Seçili paket ilk sıraya alınır. Bütçe ve saat koşulları tüm paketlere uygulanır. | [Bağlantı](SonLokma-Paket-Asistani/src/bridge.py) · [Filtreler](SonLokma-Paket-Asistani/src/filter_engine.py) |
+| **3 · Öneri** | Asistan, önerilen paketin kimliğini sunucuya gönderir. Öğrencinin tercih metni ve Gemini anahtarı CRM’e aktarılmaz. | [Öneri motoru](SonLokma-Paket-Asistani/src/mock_assistant.py) |
+| **4 · İzleme** | Yönetici ekranı yaklaşık 2,5 saniyede bir güncellenir. Seçim ve öneri satış, stok veya komisyon kaydı oluşturmaz. | [Genel Bakış](src/modules/overview/OverviewPage.tsx) |
+
+Yerel sunucu yalnızca aynı bilgisayardan gelen demo isteklerini kabul eder. Son seçim ve öneri tek kullanıcı için bellekte tutulur. Sunucu yeniden başlatıldığında sıfırlanır. Demo teslim aralığı 18.00–20.00’dır.
+
+### Supabase sunumu · Oturum ve veri erişimi
 
 ```mermaid
 flowchart TD
-    W["Web kataloğu"] -->|Seçilen paket| API["Yerel Node.js API"]
-    DB[("Sentetik CRM verisi")] -->|Ürün ve fiyat kontrolü| API
-    API -->|Katalog ve web seçimi| A["Paket Asistanı"]
-    A -->|Uygun paketler| M["Gemini veya yerel kural motoru"]
-    M -->|Gerekçeli öneri| A
-    A -->|Önerilen paket kimliği| API
-    API -->|Seçim ve öneri| C["CRM Genel Bakış"]
+    W["Web sitesi · Netlify"] -->|Yetkili işlem akışı| RPC["Web RPC işlevleri"]
+    W --> AUTH["Supabase Auth"]
+    UI["React CRM · Render"] -->|Personel oturumu| API["Node.js API"]
+    API --> AUTH
+    API -->|Rol kontrolü| R["CRM RPC işlevleri"]
+    RPC --> DB[("PostgreSQL")]
+    R --> DB
+    DB -->|İzinli kayıtlar| V["CRM raporları"]
+    V --> Y["Yönetici · Genel Bakış"]
+    V --> P["Pazarlama · Toplu sonuçlar"]
+    V --> D["Destek · İzinli talepler"]
     classDef plum fill:#4A2848,color:#FFF5E8,stroke:#4A2848
     classDef cream fill:#FFF5E8,color:#4A2848,stroke:#C4422A
-    class API,C plum
-    class W,DB,A,M cream
+    class DB,API,AUTH plum
+    class W,UI,RPC,R,V,Y,P,D cream
 ```
 
-**Yerel demo** tek kullanıcı içindir. `/api/demo/packages` son seçimi ve öneriyi bellekte tutar. Sunucu yeniden başlayınca ikisi de sıfırlanır. Teslim aralığı demo boyunca 18.00–20.00 olarak sabittir.
+Netlify sunumu salt okunur katalog olarak yapılandırılmıştır. Şemadaki web işlemleri, üyelik ve işlem yetkileri açılan kurulumlarda kullanılabilir. CRM, [personel oturumunu](server/supabaseAuth.ts) sunucuda doğrular. Tarihsel sentetik kayıtlarla web olayları kaynaklarına göre ayrılır. Standart siparişlerde teslim ve simüle ödeme teyidi finansal göstergelere yansır.
 
-**Supabase sunumu** üyelik, personel oturumu ve işlem kayıtları için ayrı yapılandırma kullanır. [Yayın kılavuzu](docs/yayinlama-kilavuzu.md) ve [veri modeli](docs/supabase-veri-modeli.md) bu kurulumu açıklar.
+[Mimari belgesi](docs/mimari.md) · [Veri modeli](docs/supabase-veri-modeli.md) · [Satır düzeyinde erişim kuralları](docs/rls-politika-matrisi.md) · [Yayın kılavuzu](docs/yayinlama-kilavuzu.md)
 
 ## Teknolojiler
 
@@ -190,27 +254,29 @@ Gemini servis testlerinde örnek API yanıtları kullanılır. Canlı model eri�
 
 | Konu | Kaynaklar |
 | --- | --- |
-| Final teslimi | [Tanıtım videosu](docs/SonLokma.mp4) · [İstem kitapçığı PDF](docs/istem-kitapcigi.pdf) · [Markdown](docs/istem-kitapcigi.md) |
+| Proje anlatımı | [Tanıtım videosu](docs/SonLokma.mp4) · [CO-STAR istem kitapçığı](docs/istem-kitapcigi.md) |
 | Kullanım | [CRM kılavuzu](docs/crm-kullanici-kilavuzu.md) · [Paket Asistanı](SonLokma-Paket-Asistani/README.md) |
 | Sistem tasarımı | [Mimari](docs/mimari.md) · [ER diyagramı](docs/er-diyagrami.md) · [İş kuralları](docs/is-kurallari.md) |
 | Veri | [Veri sözlüğü](docs/veri-sozlugu.md) · [Sentetik veri raporu](docs/sentetik-veri-raporu.md) · [Üretim betiği](scripts/data/generate-seed.mjs) |
 | Analitik | [RFM segmentleri](docs/rfm-segment-kurallari.md) · [Kohort analizi](docs/kohort-hesaplama-sozlesmesi.md) · [Senaryolar](docs/senaryo-formulleri.md) |
 | Güvenlik | [Rol ve yetkiler](docs/yetki-matrisi.md) · [RLS politikaları](docs/rls-politika-matrisi.md) · [Yayın kılavuzu](docs/yayinlama-kilavuzu.md) |
 
-## Ekip
+## Ekip null
 
-| Ekip üyesi | Sorumluluk |
+| Üye | Görev dağılımı |
 | --- | --- |
-| **Ümmü Sena Tavşan** | Web sitesi tasarımı |
-| **Sude Afacan** | Tanıtım filmi ve yapay zekâ uygulaması |
-| **Belinay Şahin** | CRM |
-| **İpek Topal** | CRM |
+| **Ümmü Sena TAVŞAN** | **Web sitesi tasarımı** · Ana sayfa, fırsatlar, ürün detayları ve harita ekranlarının masaüstü ve mobil tasarımı. Web arayüzüne yönelik CO-STAR istemlerinin düzenlenmesi. |
+| **Sude AFACAN** | **Tanıtım filmi ve yapay zekâ uygulaması** · Filmin hazırlanması, Lokma Dostu masaüstü arayüzü, bütçe ve teslim saati filtreleri, Gemini destekli paket önerileri ve anahtarsız örnek yanıt akışı. |
+| **Belinay ŞAHİN** | CRM geliştirme, Deep Research ve CO-STAR istemlerinin düzenlenmesi. |
+| **İpek TOPAL** | CRM geliştirme, Deep Research ve CO-STAR istemlerinin düzenlenmesi. |
+
+**Belinay ve İpek’in ortak çalışması** öğrenci ve işletme kayıtlarının yönetimini, rezervasyon ve Askıda Paket takibini, pazarlama ve müşteri hizmetleri ekranlarını, analitik raporları ve bu alanlara yönelik araştırma ve istem düzenlemelerini kapsar.
 
 <div align="center">
 
 <img src="assets/brand/kutu-slogan.webp" alt="SonLokma kutusu" width="230">
 
-**SonLokma · Bandırma · YBS3159**
+**SonLokma · null · Bandırma · YBS3159**
 
 [Başa dön ↑](#günün-sonunda-güzel-bir-fırsat)
 
