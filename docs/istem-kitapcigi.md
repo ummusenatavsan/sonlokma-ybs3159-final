@@ -1,4 +1,10 @@
-# SonLokma – Görsel ve CO-STAR istemleri
+# SonLokma – CO-STAR İstem Kitapçığı
+
+## Kapsam ve kayıt düzeni
+
+İlk bölümde özgün dosyadaki görsel istemleri ve I01–I10 web geliştirme istemleri kaynak sırasıyla yer alır. Ardından Paket Asistanı’nın sistem istemi ve koddan çıkarılan kullanıcı istemi şablonu gelir. E01–E06, teslim sırasında proje belgelerinden yeniden oluşturulan örneklerdir. Bu sıralama geliştirme tarihlerini göstermez.
+
+**Özgün hazırlık notu**
 
 Hafta 9 hazırlık belgesi. İstemler Hafta 10 ve sonraki geliştirme aşamalarında çalıştırılacaktır. Kaynak: Hafta 9 Case Study, s.4–25; SonLokma Veri Kataloğu, s.1–5. Beş sayfa ve galeri yerine harita uyarlaması, 11 paket/dört kategori, pilot fiyat kullanımı ve ChatGPT tercihi öğretmenin örneğinden sapmalardır; onay gerektirir. Backend ve EXE daha sonraki kapsamdır. Kontrast ekran görüntüsündeki mürdüm/krem oranı 11,53:1; eski belgede 11,54 yazıyor, ekran görüntüsü esas alınır.
 
@@ -16,7 +22,9 @@ Use the supplied scene references. Create a silent 8–12 second 16:9 seamless l
 ### STYLE LOCK – all 11 package photos
 Photorealistic 4:3 editorial food photography. Use the supplied SonLokma reference box as an immutable visual template: same open kraft cardboard box, original orange/plum SonLokma wordmark and winking Lokma Dostu mascot on front, same coral/orange/yellow/plum corner arcs, plain lid, same camera angle (approximately 45 degrees), cream tabletop, warm natural light and neutral striped liner. Only replace food contents. No business name or logo, extra food, beverages, prices, labels or watermark. Preserve food counts. Use food-safe inner containers for wet foods. Target 1600×1200 WebP under 250 KB, no stretching. AI concept imagery only. Use the approved first image as reference for all others; verify each result visually.
 
-| ID / file under assets/images/urunler/ | DISH (append to STYLE LOCK) |
+## Ürün görselleri, hikâye ve rozetler
+
+| ID/ file under assets/images/urunler/ | DISH (append to STYLE LOCK) |
 |---|---|
 | slk-101.webp | Four sesame simit rings, three dill and cheese poğaça buns, two açma pastries. |
 | slk-102.webp | Two chocolate layer cake slices, three eclairs, four assorted dry pastry cookies. |
@@ -37,7 +45,6 @@ Photorealistic warm editorial scene of a fictional local bakery worker handing t
 Create seven separate transparent PNG icons, 512×512, consistent rounded flat vector style, no external branding, legible at small sizes. Business badges: Zero Waste Ambassador (star/leaf, plum background yellow icon), Trusted Merchant (shield/check, yellow background plum icon), Student Friendly (graduation cap, cream background plum icon). Student badges: New Rescuer (sprout), Sustainable Student (croissant), Bandırma Taste Hunter (flame), Bandırma Rescuer Legend (trophy). Use only original brand palette; render Turkish badge names as accessible HTML labels, not baked text. Save under assets/images/rozetler/ with agreed filenames. Student icon choices are design decisions, not catalog requirements.
 
 ## 10 CO-STAR geliştirme istemi
-
 
 ## I01 – Tasarım sistemi ve iskelet
 
@@ -79,7 +86,6 @@ Henüz hero, kart, harita veya form uygulama; backend veya yayın yok.
 **Kabul kriterleri**
 Beş bağımsız lang="tr" HTML; gerçek bağlantılar; ortak CSS; 320 px taşma yok; mürdüm/krem en az 4,5:1; tasarım belgeli.
 
-
 ## I02 – Header, navbar ve logo
 
 **C – Context / Bağlam**
@@ -119,7 +125,6 @@ Mobil menü I03; href="#" yok; logoyu yeniden çizme.
 
 **Kabul kriterleri**
 Beş header aynı; logo index.html; alt SonLokma; tek aria-current; Hesabım hesabim.html; sticky başlıkları örtmez; 1024 px üstünde taşma yok.
-
 
 ## I03 – Mobil navigasyon
 
@@ -161,7 +166,6 @@ role=menu/menuitem kullanma; masaüstünü bozma.
 **Kabul kriterleri**
 390 px aç/kapa ve aria-expanded doğru; Escape/odak dönüşü; mantıklı Tab; 320 px taşma yok; masaüstü değişmedi.
 
-
 ## I04 – Hero ve CTA
 
 **C – Context / Bağlam**
@@ -201,7 +205,6 @@ Diğer sayfalara dokunma; hero lazy yüklenmez; eksik dosyaya yer tutucu, sahte 
 
 **Kabul kriterleri**
 Tek h1; doğru CTA; normal metin 4,5:1 büyük başlık 3:1; 320/390 px taşma yok; odak görünür; video durdurulabilir.
-
 
 ## I05 – Hikâye ve ikincil CTA
 
@@ -243,7 +246,6 @@ Hero ve header değişmez; ödül, gerçek etki sayısı veya stok fotoğraf uyd
 **Kabul kriterleri**
 h1→h2; anlamlı alt metin; mobil taşma yok; CTA doğru; reduced-motion korunur.
 
-
 ## I06 – Fırsat kartları ve detay
 
 **C – Context / Bağlam**
@@ -283,7 +285,6 @@ Fiyatları pilot olarak etiketle; gerçek işlem yok; alerjen ve fotoğraf uyuş
 
 **Kabul kriterleri**
 11 kart, dört kategori; filtre ve arama doğru; boş sonuç mesajı; Tab/Enter ve üç kapanış yolu; odak geri döner; konsol hatası yok.
-
 
 ## I07 – Bandırma haritası ve liste eşleşmesi (galeri yerine)
 
@@ -325,7 +326,6 @@ Harita sağlayıcısı seçimi ve harici kütüphane onay gerektirir; anahtar g�
 **Kabul kriterleri**
 Mobil geçiş klavyeyle çalışır; adres listesi erişilebilir; seçilen ID doğru; hata durumunda liste görünür; 320 px taşma yok.
 
-
 ## I08 – Hesap formları, rozetler ve askıda ürün ön yüzü
 
 **C – Context / Bağlam**
@@ -366,7 +366,6 @@ Kişisel veri toplama/saklama, gerçek giriş, ödeme veya rezervasyon yok. Back
 **Kabul kriterleri**
 Boş/yanlış e-posta/parola uyuşmazlığı anlaşılır; klavye ve aria-live çalışır; sahte onay yok; rozet eşikleri doğru; askıda yararlanma mahremiyeti korunur.
 
-
 ## I09 – Footer ve koyu zeminde logo
 
 **C – Context / Bağlam**
@@ -406,7 +405,6 @@ Sahte adres, telefon, saat, sosyal link veya href="#" yok.
 
 **Kabul kriterleri**
 Footer beş sayfada aynı; kontrast ≥4,5:1; linkler header ile aynı; mobil taşma yok.
-
 
 ## I10 – Kalite ve erişilebilirlik denetimi
 
@@ -467,3 +465,158 @@ Bandırma’da kendisine uygun gün sonu paketi arayan üniversite öğrencileri
 
 ### RESPONSE
 Yalnızca onerilen_paket, gerekce ve teslim_bilgisi alanlarını içeren JSON döndür. onerilen_paket alanında listedeki paket adını aynen kullan. Verilmeyen ürün, içerik, fiyat, saat veya işletme bilgisi ekleme.
+
+## Paket Asistanı – Kullanıcı istemi
+
+**Koddan çıkarılan şablon**
+SonLokma-Paket-Asistani/src/gemini_service.py dosyasındaki build_user_prompt işlevi paket satırını her uygun paket için tekrarlar. Tercih boşsa “(Özel bir tercih belirtilmedi)” metnini kullanır.
+
+UYGUN GÜN SONU PAKETLERİ (Yalnızca aşağıdaki listeden bir paket seçebilirsin):
+
+- Paket Adı: {p.name} | Kategori: {p.category} | İçerik: {p.contents} | Fiyat: {p.price:.0f} TL | Teslim Saat Aralığı: {p.start_time} - {p.end_time}
+
+ÖĞRENCİ KRİTERLERİ:
+
+- Öğrencinin Bütçesi: {budget:.0f} TL
+- Öğrencinin Teslim Alabileceği Saat: {selected_time}
+- Öğrencinin Özel Tercihi: "{pref_text}"
+
+Lütfen sistem talimatındaki JSON formatında tek bir öneri döndür.
+
+## E01 – Deep Research ve pilot araştırması
+
+**Sonradan hazırlanan örnek**
+Bu istem proje belgelerine dayanır. Geliştirme sırasında kullanıldığı doğrulanmamıştır.
+
+**C – Context / Bağlam**
+Bandırma’da öğrencilerin bütçesi ile işletmelerin gün sonunda satamadığı ürünler arasında nasıl bir ilişki kurulabileceğini araştırıyoruz. SonLokma verileri sentetiktir.
+
+**O – Objective / Amaç**
+Gıda israfı, öğrenci erişimi ve indirimli paket modelleri için kanıt topla. Türkiye geneli bulguların Bandırma’ya aktarılabilirliğini ayrı değerlendir. Öğrenciler ve işletmeler için pilotta sınanacak birer hipotez kur.
+
+**S – Style / Üslup**
+Her bulguyu kurum, yayın yılı, coğrafya, ölçü birimi ve doğrudan kaynak bağlantısıyla tabloya yerleştir. Önceliği resmî verilere ve hakemli çalışmalara ver.
+
+**T – Tone / Ton**
+Temkinli yaz. Yerel veri yoksa bunu belirt. Paket sayısını kanıtsız biçimde kilogram veya karbon tasarrufuna dönüştürme.
+
+**A – Audience / Hedef kitle**
+Pilotun kapsamını belirleyecek ekip ve ders değerlendirme kurulu.
+
+**R – Response / Çıktı**
+Bir sayfalık bulgu özeti, kaynak tablosu ve iki pilot testi sun. Her test için ölçütü, veri toplama yolunu ve hangi sonucun hipotezi çürüteceğini yaz.
+
+## E02 – PostgreSQL şeması ve veri erişimi
+
+**Sonradan hazırlanan örnek**
+Bu istem proje belgelerine dayanır. Geliştirme sırasında kullanıldığı doğrulanmamıştır.
+
+**C – Context / Bağlam**
+Web müşterileri ile CRM personeli farklı yetkilere sahip. Standart rezervasyon, askıda katkı ve fiziksel teslim farklı olayları temsil ediyor.
+
+**O – Objective / Amaç**
+supabase/migrations ve sonlokma-web-main/supabase altındaki SQL dosyalarını incele. İşletme, paket, rezervasyon, kalem ve teslim ilişkilerini çıkar. Bir askıda paketin aynı anda iki kişiye tahsis edilmesini önleyen koşulları denetle.
+
+**S – Style / Üslup**
+Tablo ve anahtar adlarını SQL’den aynen al. Web ve CRM şemalarını ayrı çiz. Satır düzeyi güvenliği, sunucu kontrolünü ve işlem bütünlüğünü ayrı sütunlarda göster.
+
+**T – Tone / Ton**
+Teknik ve kesin yaz. Tasarım önerilerini mevcut kurallardan ayır.
+
+**A – Audience / Hedef kitle**
+Veritabanı geliştiricileri ve erişim kontrollerini inceleyen ekip.
+
+**R – Response / Çıktı**
+Mermaid ER diyagramı, rol ve işlem matrisi, eksik kısıtlar için öneri ve geri alınabilir test senaryoları ver. İki eşzamanlı tahsis isteğinde beklenen sonucu belirt. Canlı veritabanına yazma.
+
+## E03 – Sentetik veri üretimi ve doğrulama
+
+**Sonradan hazırlanan örnek**
+Bu istem proje belgelerine dayanır. Geliştirme sırasında kullanıldığı doğrulanmamıştır.
+
+**C – Context / Bağlam**
+scripts/data/generate-seed.mjs ve docs/sentetik-veri-raporu.md başlangıç noktalarıdır. Katalogda 11 işletme ve 11 paket bulunuyor.
+
+**O – Objective / Amaç**
+Mevcut sentetik kayıtları koruyarak toplam 800 öğrenci ve 2.500 benzersiz rezervasyon hedefle. Üretimi sabit bir başlangıç değeriyle tekrarlanabilir kıl. İptal, teslim, kampanya ve askıda katkı ilişkilerini denetle.
+
+**S – Style / Üslup**
+Tutarları kuruş cinsinden işle. Kaynak ve üretilen kayıtları ayırt et. Her kontrolü beklenen değer, ölçülen değer ve sonuç olarak göster.
+
+**T – Tone / Ton**
+Ölçülebilir ve açık yaz. Gerçek iletişim bilgisi kullanma. Çalıştırılmayan testleri belirt.
+
+**A – Audience / Hedef kitle**
+CRM analistleri ve veri setini yeniden üretecek geliştiriciler.
+
+**R – Response / Çıktı**
+Üretim parametrelerini, örnek JSON yapısını ve doğrulama komutlarını ver. node scripts/data/validate-seed.mjs ile yabancı anahtarlar, zaman sırası ve tutar tutarlılığını denetle. Rezervasyon sayısıyla fiziksel teslim sayısının neden farklı olabileceğini açıkla.
+
+## E04 – CRM ve sunucu yetkileri
+
+**Sonradan hazırlanan örnek**
+Bu istem proje belgelerine dayanır. Geliştirme sırasında kullanıldığı doğrulanmamıştır.
+
+**C – Context / Bağlam**
+SonLokma CRM’de yönetici, pazarlama ve destek personeli aynı kayıtları farklı kapsamlarla görür. Yetkiler docs/yetki-matrisi.md belgesinde tanımlıdır.
+
+**O – Objective / Amaç**
+React ve TypeScript arayüzündeki Genel Bakış, Öğrenciler ve Destek ekranlarını sunucudaki izinlerle eşleştir. Pazarlama için izinli kitleyi, destek için görev kapsamındaki kayıtları göster. Pasif hesapları ve tanımsız izinleri reddet.
+
+**S – Style / Üslup**
+Her ekran için rol, görünür alan, izin verilen eylem ve sunucu kontrolünü eşleştir. Boş sonuç, oturum süresi dolması ve yetki reddi durumlarını ayır.
+
+**T – Tone / Ton**
+Personelin anlayacağı kısa Türkçe mesajlar kullan. Hata metinlerinde kişisel bilgi gösterme.
+
+**A – Audience / Hedef kitle**
+CRM personeli, arayüz geliştiricileri ve sunucu ekibi.
+
+**R – Response / Çıktı**
+Dosya bazlı uygulama planı, üç rol için örnek ekran akışı ve olumlu ve olumsuz testler ver. Doğrudan API isteğinde de aynı yetkinin uygulandığını denetle. node scripts/test-demo-auth.mjs sonuçlarını raporla.
+
+## E05 – CRM analitiği ve karar desteği
+
+**Sonradan hazırlanan örnek**
+Bu istem proje belgelerine dayanır. Geliştirme sırasında kullanıldığı doğrulanmamıştır.
+
+**C – Context / Bağlam**
+CRM, sentetik rezervasyonlardan öğrenci davranışını ve teslimatları özetliyor. Askıda teslimler ile ücretli işlemler farklı göstergelere giriyor.
+
+**O – Objective / Amaç**
+docs/kpi-sozlugu.md ve docs/analitik-stratejisi.md üzerinden RFM, ilk ücretli teslim kohortu ve What-if senaryosunu tasarla. İptal edilmiş bir rezervasyonun ve askıda teslimin hangi hesaplara gireceğini göster.
+
+**S – Style / Üslup**
+Her gösterge için kaynak, kesim tarihi, filtre, pay ve paydayı belirt. Gözlenmeyen dönem ile sıfır değerini ayrı göster. Senaryo sonuçlarını başlangıç değerleriyle yan yana ver.
+
+**T – Tone / Ton**
+Yorumları veri sınırlarıyla birlikte sun. Sentetik eğilimlerden gerçek satış tahmini çıkarma.
+
+**A – Audience / Hedef kitle**
+Yönetici ve pazarlama ekipleri.
+
+**R – Response / Çıktı**
+KPI tablosu, örnek bir öğrenci hesabı, kohort tablosu ve tek değişkenli senaryo üret. Senaryonun kaynak kayıtları değiştirmediğini kontrol et. Her görselin hangi kararı desteklediğini bir cümleyle açıkla.
+
+## E06 – Tanıtım filmi ve kurgu
+
+**Sonradan hazırlanan örnek**
+Bu istem proje belgelerine dayanır. Geliştirme sırasında kullanıldığı doğrulanmamıştır.
+
+**C – Context / Bağlam**
+SonLokma’nın öğrenciden işletmeye uzanan kullanım akışını iki dakikada anlatacağız. Kullanılabilecek malzemeler docs/img görselleri ve sentetik demo ekranlarıdır.
+
+**O – Objective / Amaç**
+00:00–00:39 arasında sorunu ve fırsatları tanıt. 00:39’da Rustik Lokma detayını, 00:51’de haritayı, 01:01’de Askıda Paket’i, 01:11’de Lokma Dostu’nu ve 01:30’da CRM’i göster. Son bölümde proje adını ve demo bilgisini görünür tut.
+
+**S – Style / Üslup**
+Her sahnede tek eyleme odaklan. Mobil metinleri okunacak boyutta göster. Kısa altyazılar kullan ve ekran kaydında oturum bilgilerini gizle.
+
+**T – Tone / Ton**
+Öğrenciye yakın, sıcak ve doğrudan konuş. Gerçek ödeme, canlı stok veya doğrulanmış çevresel etki iddiasında bulunma.
+
+**A – Audience / Hedef kitle**
+Projeyi ilk kez gören öğrenciler, yerel işletmeler ve ders jürisi.
+
+**R – Response / Çıktı**
+Başlangıç, bitiş, görüntü, anlatım ve altyazı sütunları olan bir çekim planı ver. Toplam süreyi 120 saniye olarak doğrula. Son karede verilerin sentetik olduğunu belirt.
